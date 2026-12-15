@@ -260,8 +260,92 @@ header {
 .notes-input:focus { outline: none; border-color: var(--accent); background: var(--card-bg); box-shadow: 0 0 0 2px var(--accent-light); }
 .notes-input::placeholder { color: var(--text-light); }
 
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
+/* ===== Import Modal ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  z-index: 500; justify-content: center; align-items: center; padding: 20px;
+}
+.modal-overlay.visible { display: flex; }
+.modal {
+  background: var(--card-bg); border-radius: 12px; max-width: 560px; width: 100%;
+  max-height: 85vh; overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.modal-header {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.modal-close { font-size: 20px; cursor: pointer; color: var(--text-light); border: none; background: none; }
+.modal-close:hover { color: var(--text); }
+.modal-body { padding: 20px 24px; }
+
+.import-tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+.import-tab {
+  padding: 8px 16px; font-size: 13px; cursor: pointer; border: 1px solid var(--border);
+  border-radius: 8px 8px 0 0; background: var(--bg); color: var(--text-secondary); transition: all 0.15s;
+}
+.import-tab.active { background: var(--card-bg); color: var(--accent); border-bottom-color: var(--card-bg); font-weight: 500; }
+.import-tab:hover:not(.active) { color: var(--accent); }
+
+.import-panel { display: none; }
+.import-panel.active { display: block; }
+
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: 10px; padding: 32px 20px;
+  text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 12px;
+}
+.upload-zone:hover, .upload-zone.dragover { border-color: var(--accent); background: var(--accent-light); }
+.upload-zone-icon { font-size: 28px; color: var(--text-light); margin-bottom: 8px; }
+.upload-zone-text { font-size: 14px; color: var(--text-secondary); }
+.upload-zone-hint { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+.url-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.url-input {
+  flex: 1; padding: 8px 12px; font-size: 14px; border: 1px solid var(--border);
+  border-radius: 8px; outline: none; transition: border-color 0.2s;
+}
+.url-input:focus { border-color: var(--accent); }
+
+.import-preview {
+  background: var(--bg); border-radius: 8px; padding: 16px; margin-top: 12px;
+  border: 1px solid var(--border);
+}
+.preview-field { margin-bottom: 10px; }
+.preview-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 3px; }
+.preview-input {
+  width: 100%; padding: 7px 10px; font-size: 13px; border: 1px solid var(--border);
+  border-radius: 6px; outline: none; transition: border-color 0.2s; font-family: inherit;
+}
+.preview-input:focus { border-color: var(--accent); }
+.preview-select { width: 100%; padding: 7px 10px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; }
+.preview-textarea {
+  width: 100%; min-height: 60px; padding: 7px 10px; font-size: 13px; border: 1px solid var(--border);
+  border-radius: 6px; resize: vertical; font-family: inherit; outline: none;
+}
+.preview-textarea:focus { border-color: var(--accent); }
+.preview-status { font-size: 12px; color: var(--text-light); margin-bottom: 8px; }
+.preview-status.processing { color: var(--accent); }
+.preview-status.done { color: var(--tag-nev); }
+.preview-status.error { color: #ef4444; }
+
+.modal-footer {
+  padding: 12px 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+.modal-btn {
+  padding: 8px 18px; font-size: 14px; font-weight: 500; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--text-secondary); transition: all 0.15s;
+}
+.modal-btn:hover { border-color: var(--accent); color: var(--accent); }
+.modal-btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.modal-btn.primary:hover { background: #1d4ed8; }
+.modal-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== User-added badge ===== */
+.user-badge {
+  font-size: 10px; color: #8b5cf6; background: #f5f3ff; padding: 1px 6px;
+  border-radius: 4px; font-weight: 600; margin-left: 6px;
+}
   .sidebar { position: fixed; left: 0; top: 0; z-index: 300; box-shadow: 2px 0 12px rgba(0,0,0,0.15); }
   .header-inner { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
   .header-title { font-size: 16px; }
@@ -278,7 +362,7 @@ header {
 
 <div class="app-layout">
   <!-- Sidebar -->
-  <aside class="sidebar collapsed" id="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="sidebar-trigger" onclick="toggleSidebar()">&#9776;</div>
     <div class="sidebar-content">
       <div class="sidebar-title">
@@ -295,6 +379,7 @@ header {
       <div class="header-inner">
         <div class="header-title" data-i18n="title">Automotive Industry Research Reports</div>
         <div class="header-right">
+          <button class="header-btn" onclick="openImportModal()" data-i18n="addReport">+ Add Report</button>
           <button class="header-btn" onclick="exportNotes()" data-i18n="exportNotes">Export Notes</button>
           <label class="header-btn" for="importFile" data-i18n="importNotes">Import Notes</label>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importNotes(this.files[0])">
@@ -310,9 +395,9 @@ header {
       <div class="filter-row">
         <span class="time-label" data-i18n="timeRange">Time Range</span>
         <div class="filter-group" id="timeFilters">
-          <span class="filter-tag active" data-time="1m" data-i18n="lastMonth">Last Month</span>
+          <span class="filter-tag" data-time="1m" data-i18n="lastMonth">Last Month</span>
           <span class="filter-tag" data-time="3m" data-i18n="last3Months">Last 3 Months</span>
-          <span class="filter-tag" data-time="all" data-i18n="allTime">All Time</span>
+          <span class="filter-tag active" data-time="all" data-i18n="allTime">All Time</span>
         </div>
         <div class="time-divider"></div>
         <select class="month-dropdown" id="monthFilter" onchange="setMonthFilter(this.value)">
@@ -340,6 +425,110 @@ header {
   </div>
 </div>
 
+<!-- Import Modal -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" data-i18n="importReport">Import Report</span>
+      <button class="modal-close" onclick="closeImportModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="import-tabs">
+        <div class="import-tab active" onclick="switchImportTab('pdf')" data-i18n="tabPdf">PDF</div>
+        <div class="import-tab" onclick="switchImportTab('word')" data-i18n="tabWord">Word</div>
+        <div class="import-tab" onclick="switchImportTab('url')" data-i18n="tabUrl">URL</div>
+      </div>
+
+      <!-- PDF Panel -->
+      <div class="import-panel active" id="panel-pdf">
+        <div class="upload-zone" id="pdfDropZone" onclick="document.getElementById('pdfFileInput').click()">
+          <div class="upload-zone-icon">&#128196;</div>
+          <div class="upload-zone-text" data-i18n="dropPdf">Click or drag PDF file here</div>
+          <div class="upload-zone-hint" data-i18n="dropPdfHint">Browser-side extraction, no upload to server</div>
+        </div>
+        <input type="file" id="pdfFileInput" accept=".pdf" style="display:none" onchange="handleFileSelect(this.files[0], 'pdf')">
+      </div>
+
+      <!-- Word Panel -->
+      <div class="import-panel" id="panel-word">
+        <div class="upload-zone" id="wordDropZone" onclick="document.getElementById('wordFileInput').click()">
+          <div class="upload-zone-icon">&#128221;</div>
+          <div class="upload-zone-text" data-i18n="dropWord">Click or drag .docx file here</div>
+          <div class="upload-zone-hint" data-i18n="dropWordHint">Browser-side extraction, no upload to server</div>
+        </div>
+        <input type="file" id="wordFileInput" accept=".docx" style="display:none" onchange="handleFileSelect(this.files[0], 'word')">
+      </div>
+
+      <!-- URL Panel -->
+      <div class="import-panel" id="panel-url">
+        <div class="url-input-row">
+          <input type="text" class="url-input" id="urlInput" placeholder="https://..." data-i18n-placeholder="urlPlaceholder">
+          <button class="header-btn" onclick="handleUrlImport()" data-i18n="fetchUrl">Fetch</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-light);margin-bottom:8px;" data-i18n="urlHint">Paste a report URL. If CORS blocks auto-fetch, you can paste content manually below.</div>
+        <textarea class="preview-textarea" id="urlContentInput" style="min-height:80px;" placeholder="Paste report content here if auto-fetch fails..." data-i18n-placeholder="pasteContent"></textarea>
+        <button class="header-btn" style="margin-top:8px;" onclick="parsePastedContent()" data-i18n="parseContent">Parse Content</button>
+      </div>
+
+      <!-- Preview & Edit -->
+      <div class="import-preview" id="importPreview" style="display:none;">
+        <div class="preview-status" id="previewStatus"></div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="source">Source</div>
+          <input type="text" class="preview-input" id="pf-source" placeholder="e.g. McKinsey, ICCT, ...">
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="date">Date</div>
+          <input type="text" class="preview-input" id="pf-date" placeholder="YYYY-MM-DD">
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="title">Title</div>
+          <input type="text" class="preview-input" id="pf-title" placeholder="Report title">
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="topics">Topics</div>
+          <select class="preview-select" id="pf-topics" multiple size="4">
+            <option value="Vehicle Industry">Vehicle Industry</option>
+            <option value="NEV+Battery">NEV+Battery</option>
+            <option value="ICV+ADAS">ICV+ADAS</option>
+            <option value="Customers">Customers</option>
+            <option value="Macro Economy">Macro Economy</option>
+            <option value="Other Relevant Industry">Other</option>
+          </select>
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="keywords">Keywords</div>
+          <input type="text" class="preview-input" id="pf-keywords" placeholder="keyword1; keyword2; ...">
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="keyTakeaways">Key Takeaways</div>
+          <textarea class="preview-textarea" id="pf-takeaways" placeholder="Summary following: [Source] based on [data] finds [finding] and concludes [conclusion]"></textarea>
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="link">Link</div>
+          <input type="text" class="preview-input" id="pf-link" placeholder="https://...">
+        </div>
+        <div class="preview-field">
+          <div class="preview-label" data-i18n="language">Language</div>
+          <select class="preview-select" id="pf-lang">
+            <option value="EN">EN</option>
+            <option value="CN">CN</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn" onclick="closeImportModal()" data-i18n="cancel">Cancel</button>
+      <button class="modal-btn primary" id="confirmAddBtn" onclick="confirmAddReport()" disabled data-i18n="addReportBtn">Add Report</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
 <script>
 const i18n = {
   en: {
@@ -372,7 +561,34 @@ const i18n = {
     saved: 'Saved',
     importSuccess: 'Notes imported successfully',
     importError: 'Import failed. Please check the file format.',
-    editedLocally: 'Edited'
+    editedLocally: 'Edited',
+    addReport: '+ Add Report',
+    importReport: 'Import Report',
+    tabPdf: 'PDF',
+    tabWord: 'Word',
+    tabUrl: 'URL',
+    dropPdf: 'Click or drag PDF file here',
+    dropPdfHint: 'Browser-side extraction, no upload to server',
+    dropWord: 'Click or drag .docx file here',
+    dropWordHint: 'Browser-side extraction, no upload to server',
+    urlPlaceholder: 'https://...',
+    fetchUrl: 'Fetch',
+    urlHint: 'Paste a report URL. If CORS blocks auto-fetch, you can paste content manually below.',
+    pasteContent: 'Paste report content here if auto-fetch fails...',
+    parseContent: 'Parse Content',
+    title: 'Title',
+    topics: 'Topics',
+    language: 'Language',
+    cancel: 'Cancel',
+    addReportBtn: 'Add Report',
+    processing: 'Processing...',
+    extracted: 'Content extracted. Please review and edit fields below.',
+    extractFailed: 'Extraction failed. Please fill fields manually.',
+    fetchFailed: 'Auto-fetch blocked by CORS. Paste content manually below.',
+    fetchSuccess: 'Content fetched. Review and edit below.',
+    addedSuccessfully: 'Report added successfully',
+    fillRequired: 'Please fill in at least Title and Source',
+    userAdded: 'User'
   },
   zh: {
     title: '汽车行业研究报告追踪',
@@ -404,7 +620,34 @@ const i18n = {
     saved: '已保存',
     importSuccess: '备注导入成功',
     importError: '导入失败，请检查文件格式',
-    editedLocally: '已编辑'
+    editedLocally: '已编辑',
+    addReport: '+ 添加报告',
+    importReport: '导入报告',
+    tabPdf: 'PDF',
+    tabWord: 'Word',
+    tabUrl: '链接',
+    dropPdf: '点击或拖拽 PDF 文件到此处',
+    dropPdfHint: '浏览器本地解析，不上传到服务器',
+    dropWord: '点击或拖拽 .docx 文件到此处',
+    dropWordHint: '浏览器本地解析，不上传到服务器',
+    urlPlaceholder: 'https://...',
+    fetchUrl: '获取',
+    urlHint: '粘贴报告链接。如果自动获取被CORS拦截，可在下方手动粘贴内容。',
+    pasteContent: '如果自动获取失败，在此粘贴报告内容...',
+    parseContent: '解析内容',
+    title: '标题',
+    topics: '主题',
+    language: '语言',
+    cancel: '取消',
+    addReportBtn: '添加报告',
+    processing: '正在解析...',
+    extracted: '内容已提取，请检查并编辑下方字段。',
+    extractFailed: '提取失败，请手动填写。',
+    fetchFailed: '自动获取被CORS拦截，请在下方手动粘贴内容。',
+    fetchSuccess: '内容已获取，请检查并编辑。',
+    addedSuccessfully: '报告添加成功',
+    fillRequired: '请至少填写标题和来源',
+    userAdded: '手动'
   }
 };
 
@@ -440,7 +683,7 @@ const topicCssClass = {
 
 let currentLang = 'en';
 let currentTopic = 'all';
-let currentTimeFilter = '1m';
+let currentTimeFilter = 'all';
 let currentMonth = 'all';
 let searchQuery = '';
 let reports = [];
@@ -457,9 +700,19 @@ async function loadReports() {
     const response = await fetch('reports.json');
     if (!response.ok) throw new Error('HTTP ' + response.status);
     reports = await response.json();
+    // Merge user-added reports from localStorage
+    const userReports = getUserReports();
+    if (userReports.length) {
+      const existingLinks = new Set(reports.map(r => r.link));
+      userReports.forEach(ur => {
+        if (!existingLinks.has(ur.link)) reports.push(ur);
+      });
+    }
     reports.sort((a, b) => new Date(b.date) - new Date(a.date));
     populateMonthFilter();
     setLang('en');
+    setupDragDrop('pdfDropZone', 'pdf');
+    setupDragDrop('wordDropZone', 'word');
   } catch(err) {
     document.getElementById('reportList').innerHTML =
       '<div style="text-align:center;padding:60px 20px;color:var(--text-light);line-height:2;">' +
@@ -620,6 +873,7 @@ function renderReports() {
       <div class="report-meta">
         <span><strong>${i18n[currentLang].source}:</strong> ${r.source}</span>
         <span class="report-lang ${r.lang}">${r.lang}</span>
+        ${r.userAdded ? `<span class="user-badge">${i18n[currentLang].userAdded}</span>` : ''}
         ${isEdited ? `<span class="edit-badge visible">${i18n[currentLang].editedLocally}</span>` : ''}
       </div>
       <div class="report-keywords"><strong>${i18n[currentLang].keywords}:</strong> ${keywords}</div>
@@ -802,6 +1056,290 @@ function importNotes(file) {
   };
   reader.readAsText(file);
   document.getElementById('importFile').value = '';
+}
+
+// ===== Import Modal =====
+function openImportModal() {
+  document.getElementById('importModal').classList.add('visible');
+  document.getElementById('importPreview').style.display = 'none';
+  document.getElementById('confirmAddBtn').disabled = true;
+  resetPreviewFields();
+}
+function closeImportModal() {
+  document.getElementById('importModal').classList.remove('visible');
+}
+function switchImportTab(tab) {
+  document.querySelectorAll('.import-tab').forEach(t => t.classList.toggle('active', t.textContent.trim().toLowerCase().includes(tab) || (tab === 'pdf' && t.textContent.trim() === 'PDF') || (tab === 'word' && t.textContent.trim() === 'Word') || (tab === 'url' && (t.textContent.trim() === 'URL' || t.textContent.trim() === '链接'))));
+  document.querySelectorAll('.import-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+function resetPreviewFields() {
+  ['pf-source','pf-date','pf-title','pf-keywords','pf-takeaways','pf-link'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  const sel = document.getElementById('pf-topics'); if (sel) Array.from(sel.options).forEach(o => o.selected = false);
+  const lang = document.getElementById('pf-lang'); if (lang) lang.value = 'EN';
+}
+function setPreviewStatus(text, type) {
+  const el = document.getElementById('previewStatus');
+  el.textContent = text;
+  el.className = 'preview-status ' + (type || '');
+}
+function showPreview() {
+  document.getElementById('importPreview').style.display = 'block';
+  document.getElementById('confirmAddBtn').disabled = false;
+}
+
+// Auto-classify topics from text
+function autoClassifyTopics(text) {
+  const t = text.toLowerCase();
+  const topics = [];
+  const kw = {
+    'Vehicle Industry': ['vehicle', 'automotive', 'oem', 'passenger', 'commercial', 'auto industry', 'car market', 'sales', 'export', 'assembly', 'dealer', '整车', '汽车行业', '乘用车', '商用车', '销量', '出口', '经销商'],
+    'NEV+Battery': ['battery', 'electric vehicle', 'ev ', 'bev', 'phev', 'nev', 'lithium', 'charging', 'solid-state', '钠离子', '固态电池', '动力电池', '新能源', '充电', '锂电'],
+    'ICV+ADAS': ['autonomous', 'adas', 'intelligent', 'connected', 'smart cabin', 'self-driving', 'robotaxi', '自动驾驶', '智能网联', '智能座舱', '车联网', '辅助驾驶'],
+    'Customers': ['consumer', 'customer', 'survey', 'buyer', 'preference', '消费者', '用户', '调研', '购车'],
+    'Macro Economy': ['gdp', 'inflation', 'economic', 'trade', 'tariff', 'policy', 'subsidy', '宏观经济', '经济', '贸易', '关税', '补贴', '政策'],
+    'Other Relevant Industry': ['supply chain', 'aftermarket', 'supplier', 'retail', '供应链', '后市场', '零部件', '零售']
+  };
+  for (const [topic, words] of Object.entries(kw)) {
+    if (words.some(w => t.includes(w))) topics.push(topic);
+  }
+  return topics.length ? topics : ['Other Relevant Industry'];
+}
+
+// Extract date from text
+function autoExtractDate(text) {
+  const patterns = [
+    /20\d{2}[-./](\d{1,2})[-./](\d{1,2})/,
+    /(\d{1,2})[-./](\d{1,2})[-./]20\d{2}/,
+    /(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+20\d{2}/i,
+  ];
+  for (const p of patterns) {
+    const m = text.match(p);
+    if (m) {
+      let d = new Date(m[0]);
+      if (!isNaN(d)) return d.toISOString().slice(0, 10);
+      // Try to normalize
+      const s = m[0].replace(/\./g, '-').replace(/\//g, '-');
+      d = new Date(s);
+      if (!isNaN(d)) return d.toISOString().slice(0, 10);
+    }
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
+// Detect language
+function detectLangFromText(text) {
+  const chineseChars = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  return chineseChars > text.length * 0.15 ? 'CN' : 'EN';
+}
+
+// Handle file selection (PDF or Word)
+async function handleFileSelect(file, type) {
+  if (!file) return;
+  setPreviewStatus(i18n[currentLang].processing, 'processing');
+  try {
+    let text = '';
+    if (type === 'pdf') {
+      text = await extractPdfText(file);
+    } else if (type === 'word') {
+      text = await extractWordText(file);
+    }
+    if (text && text.length > 20) {
+      fillPreviewFromText(text, file.name);
+      setPreviewStatus(i18n[currentLang].extracted, 'done');
+    } else {
+      setPreviewStatus(i18n[currentLang].extractFailed, 'error');
+      // Pre-fill title from filename
+      const name = file.name.replace(/\.(pdf|docx)$/i, '');
+      document.getElementById('pf-title').value = name;
+      showPreview();
+    }
+  } catch(e) {
+    console.error('Extraction error:', e);
+    setPreviewStatus(i18n[currentLang].extractFailed + ': ' + e.message, 'error');
+    const name = file.name.replace(/\.(pdf|docx)$/i, '');
+    document.getElementById('pf-title').value = name;
+    showPreview();
+  }
+}
+
+// Extract text from PDF using PDF.js
+async function extractPdfText(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let text = '';
+  const maxPages = Math.min(pdf.numPages, 10);
+  for (let i = 1; i <= maxPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    text += content.items.map(item => item.str).join(' ') + '\n';
+  }
+  return text;
+}
+
+// Extract text from Word using Mammoth.js
+async function extractWordText(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  const result = await mammoth.extractRawText({ arrayBuffer });
+  return result.value || '';
+}
+
+// Fill preview fields from extracted text
+function fillPreviewFromText(text, filename) {
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 5);
+  // Title: first meaningful line (usually the title)
+  let title = lines[0] || filename.replace(/\.(pdf|docx)$/i, '');
+  if (title.length > 200) title = title.substring(0, 200);
+  document.getElementById('pf-title').value = title;
+
+  // Date
+  document.getElementById('pf-date').value = autoExtractDate(text);
+
+  // Topics
+  const topics = autoClassifyTopics(text);
+  const sel = document.getElementById('pf-topics');
+  Array.from(sel.options).forEach(o => o.selected = topics.includes(o.value));
+
+  // Keywords: extract from first 500 chars
+  const kwText = text.substring(0, 1000);
+  const lang = detectLangFromText(text);
+  document.getElementById('pf-lang').value = lang;
+
+  // Takeaways: first 2-3 sentences or first paragraph after title
+  const bodyText = lines.slice(1, 6).join(' ').substring(0, 500);
+  document.getElementById('pf-takeaways').value = bodyText;
+
+  // Source: try to find org name in first few lines
+  const orgPatterns = ['McKinsey', 'KPMG', 'BCG', 'Deloitte', 'PwC', 'Roland Berger', 'Bain',
+    'ICCT', 'ACEA', 'CAAM', 'Bloomberg', 'Morgan Stanley', ' Goldman', 'CICC',
+    '中信', '招商', '东吴', '华安', '国金', '中金', '德勤', '麦肯锡', '罗兰贝格'];
+  let source = '';
+  for (const org of orgPatterns) {
+    if (text.includes(org)) { source = org; break; }
+  }
+  if (!source) {
+    // Try to extract from filename
+    source = filename.replace(/\.(pdf|docx)$/i, '').split(/[-_]/)[0];
+  }
+  document.getElementById('pf-source').value = source;
+
+  showPreview();
+}
+
+// Handle URL import
+async function handleUrlImport() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) return;
+  setPreviewStatus(i18n[currentLang].processing, 'processing');
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const html = await resp.text();
+    const text = htmlToText(html);
+    if (text.length > 20) {
+      fillPreviewFromText(text, url);
+      document.getElementById('pf-link').value = url;
+      setPreviewStatus(i18n[currentLang].fetchSuccess, 'done');
+    } else {
+      throw new Error('No content');
+    }
+  } catch(e) {
+    setPreviewStatus(i18n[currentLang].fetchFailed, 'error');
+    document.getElementById('pf-link').value = url;
+    showPreview();
+  }
+}
+
+// Parse pasted content
+function parsePastedContent() {
+  const text = document.getElementById('urlContentInput').value.trim();
+  if (!text || text.length < 20) return;
+  setPreviewStatus(i18n[currentLang].processing, 'processing');
+  try {
+    fillPreviewFromText(text, 'pasted-content');
+    const url = document.getElementById('urlInput').value.trim();
+    if (url) document.getElementById('pf-link').value = url;
+    setPreviewStatus(i18n[currentLang].extracted, 'done');
+  } catch(e) {
+    setPreviewStatus(i18n[currentLang].extractFailed, 'error');
+  }
+}
+
+// Simple HTML to text
+function htmlToText(html) {
+  // Remove scripts and styles
+  html = html.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '');
+  html = html.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '');
+  // Get title
+  const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
+  let title = titleMatch ? titleMatch[1].trim() : '';
+  // Get meta description
+  const descMatch = html.match(/<meta[^>]*name=["']description["'][^>]*content=["'](.*?)["']/i);
+  let desc = descMatch ? descMatch[1].trim() : '';
+  // Strip tags
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  const bodyText = (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim().substring(0, 3000);
+  return (title + '\n' + desc + '\n' + bodyText).trim();
+}
+
+// Confirm add report
+function confirmAddReport() {
+  const title = document.getElementById('pf-title').value.trim();
+  const source = document.getElementById('pf-source').value.trim();
+  if (!title || !source) {
+    alert(i18n[currentLang].fillRequired);
+    return;
+  }
+  const sel = document.getElementById('pf-topics');
+  const topics = Array.from(sel.selectedOptions).map(o => o.value);
+  if (!topics.length) topics.push('Other Relevant Industry');
+
+  const report = {
+    date: document.getElementById('pf-date').value.trim() || new Date().toISOString().slice(0, 10),
+    topics: topics,
+    title: title,
+    source: source,
+    keywords: document.getElementById('pf-keywords').value.trim(),
+    takeaways: document.getElementById('pf-takeaways').value.trim(),
+    lang: document.getElementById('pf-lang').value,
+    link: document.getElementById('pf-link').value.trim(),
+    userAdded: true
+  };
+
+  // Save to localStorage
+  const userReports = getUserReports();
+  userReports.unshift(report);
+  localStorage.setItem('user-reports', JSON.stringify(userReports));
+
+  // Merge into reports array
+  reports.unshift(report);
+  reports.sort((a, b) => new Date(b.date) - new Date(a.date));
+  populateMonthFilter();
+
+  closeImportModal();
+  renderReports();
+  alert(i18n[currentLang].addedSuccessfully);
+}
+
+function getUserReports() {
+  try {
+    return JSON.parse(localStorage.getItem('user-reports') || '[]');
+  } catch(e) { return []; }
+}
+
+// Drag & drop support
+function setupDragDrop(zoneId, type) {
+  const zone = document.getElementById(zoneId);
+  if (!zone) return;
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) handleFileSelect(e.dataTransfer.files[0], type);
+  });
 }
 
 // ===== Event listeners =====
