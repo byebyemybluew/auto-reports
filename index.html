@@ -33,71 +33,63 @@ body {
   font-size: 15px;
 }
 
-/* ===== App Layout ===== */
-.app-layout { width: 100%; }
+/* ===== App Layout — classic flex side-by-side (like VS Code / WorkBuddy) ===== */
+.app-layout { display: flex; height: 100vh; overflow: hidden; }
 
-/* ===== Sidebar (overlay drawer, does NOT push content) ===== */
+/* ===== Sidebar ===== */
 .sidebar {
-  position: fixed;
-  left: 0; top: 0;
-  width: 280px;
-  height: 100vh;
-  background: var(--card-bg);
+  width: 280px; flex-shrink: 0;
+  background: #f1f5f9;
   border-right: 1px solid var(--border);
-  overflow-y: auto;
-  z-index: 300;
-  transition: transform 0.3s ease;
-  box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+  height: 100vh; overflow-y: auto;
+  transition: width 0.25s ease;
+  display: flex; flex-direction: column;
 }
-.sidebar.collapsed { transform: translateX(-100%); box-shadow: none; }
+.sidebar.collapsed { width: 48px; }
 .sidebar.collapsed .sidebar-content { display: none; }
+.sidebar.collapsed .sidebar-header-title { display: none; }
+.sidebar.collapsed .sidebar-header { justify-content: center; }
 
-.sidebar-trigger {
-  position: fixed;
-  left: 0; top: 0;
+.sidebar-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 10px; border-bottom: 1px solid var(--border);
+  background: var(--card-bg); position: sticky; top: 0; z-index: 10;
+  min-height: 52px;
+}
+.sidebar-toggle-btn {
   display: flex; align-items: center; justify-content: center;
-  width: 36px; height: 100vh;
-  cursor: pointer; font-size: 16px;
-  color: var(--text-light);
-  background: transparent;
-  z-index: 250;
-  transition: all 0.2s;
-  writing-mode: vertical-rl;
+  width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
+  border: none; background: none; color: var(--text-secondary); font-size: 16px;
+  flex-shrink: 0; transition: all 0.15s;
 }
-.sidebar-trigger:hover { color: var(--accent); }
-.sidebar.open .sidebar-trigger { display: none; }
-.sidebar-trigger:hover { color: var(--accent); background: var(--accent-light); }
-
-.sidebar-content { padding: 12px; }
-.sidebar-title {
+.sidebar-toggle-btn:hover { background: var(--accent-light); color: var(--accent); }
+.sidebar-header-title {
   font-size: 13px; font-weight: 600; color: var(--text);
-  margin-bottom: 10px; padding: 0 4px;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
 }
-.sidebar-close-btn {
-  margin-left: auto; border: none; background: none; font-size: 18px;
-  color: var(--text-light); cursor: pointer; padding: 0 4px;
-}
-.sidebar-close-btn:hover { color: var(--text); }
-.sidebar-title { display: flex; align-items: center; gap: 8px; }
+.sidebar-header-count { font-size: 11px; color: var(--text-light); font-weight: 400; }
+
+.sidebar-content { padding: 8px; flex: 1; }
 
 .sidebar-nav-item {
-  padding: 8px 10px; border-radius: 6px; cursor: pointer;
-  font-size: 12.5px; color: var(--text-secondary); margin-bottom: 3px;
-  transition: all 0.15s; border-left: 3px solid transparent;
+  padding: 7px 10px; border-radius: 6px; cursor: pointer;
+  font-size: 12px; color: var(--text-secondary); margin-bottom: 2px;
+  transition: all 0.12s; border-left: 3px solid transparent;
 }
-.sidebar-nav-item:hover { background: var(--accent-light); color: var(--accent); }
+.sidebar-nav-item:hover { background: var(--card-bg); color: var(--text); }
 .sidebar-nav-item.active {
-  background: var(--accent-light); border-left-color: var(--accent);
-  color: var(--accent); font-weight: 500;
+  background: var(--card-bg); border-left-color: var(--accent); color: var(--accent); font-weight: 500;
 }
 .sidebar-nav-date { font-size: 10px; color: var(--text-light); margin-bottom: 1px; }
 .sidebar-nav-title {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  line-height: 1.35;
 }
 
-/* ===== Main Area (always full width) ===== */
-.main-area { width: 100%; }
+/* ===== Main Area — takes remaining space ===== */
+.main-area {
+  flex: 1; min-width: 0; overflow-y: auto; height: 100vh;
+}
 
 /* ===== Header ===== */
 header {
@@ -107,10 +99,10 @@ header {
   box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 }
 .header-inner {
-  max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+  padding: 14px 28px;
   display: flex; justify-content: space-between; align-items: center;
 }
-.header-title { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+.header-title { font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; }
 .header-right { display: flex; align-items: center; gap: 10px; }
 .header-btn {
   padding: 6px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
@@ -128,7 +120,7 @@ header {
 .lang-btn:not(.active):hover { background: var(--accent-light); color: var(--accent); }
 
 /* ===== Filters ===== */
-.filter-bar { max-width: 1000px; margin: 0 auto; padding: 16px 24px 0; }
+.filter-bar { padding: 16px 28px 0; }
 .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -160,7 +152,7 @@ header {
 .result-count { font-size: 13px; color: var(--text-light); margin-left: auto; }
 
 /* ===== Report List ===== */
-.report-list { max-width: 1000px; margin: 0 auto; padding: 0 24px 40px; }
+.report-list { padding: 0 28px 40px; }
 
 .report-card {
   background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
@@ -376,14 +368,15 @@ header {
 
 <div class="app-layout">
   <!-- Sidebar -->
-  <aside class="sidebar open" id="sidebar">
-    <div class="sidebar-trigger" onclick="toggleSidebar()">&#9776; Reports</div>
-    <div class="sidebar-content">
-      <div class="sidebar-title">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle sidebar">&#9776;</button>
+      <span class="sidebar-header-title">
         <span data-i18n="reportsList">Reports</span>
-        <span class="count" id="sidebarCount"></span>
-        <button class="sidebar-close-btn" onclick="toggleSidebar()" title="Close">&times;</button>
-      </div>
+        <span class="sidebar-header-count" id="sidebarCount"></span>
+      </span>
+    </div>
+    <div class="sidebar-content">
       <div id="sidebarNav"></div>
     </div>
   </aside>
@@ -862,14 +855,12 @@ function restoreHiddenReports() {
 
 // ===== Sidebar =====
 function toggleSidebar() {
-  const sb = document.getElementById('sidebar');
-  sb.classList.toggle('collapsed');
-  sb.classList.toggle('open');
+  document.getElementById('sidebar').classList.toggle('collapsed');
 }
 
 function renderSidebar(filtered) {
   const nav = document.getElementById('sidebarNav');
-  document.getElementById('sidebarCount').textContent = filtered.length;
+  document.getElementById('sidebarCount').textContent = '(' + filtered.length + ')';
   nav.innerHTML = filtered.map((r, i) => {
     const title = L(r, 'title');
     return `<div class="sidebar-nav-item" onclick="scrollToReport('report-${i}')">` +
