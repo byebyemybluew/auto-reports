@@ -34,35 +34,38 @@ body {
 }
 
 /* ===== App Layout ===== */
-.app-layout { display: flex; min-height: 100vh; }
+.app-layout { width: 100%; }
 
-/* ===== Sidebar ===== */
+/* ===== Sidebar (overlay drawer, does NOT push content) ===== */
 .sidebar {
+  position: fixed;
+  left: 0; top: 0;
   width: 280px;
-  flex-shrink: 0;
+  height: 100vh;
   background: var(--card-bg);
   border-right: 1px solid var(--border);
-  height: 100vh;
-  position: sticky;
-  top: 0;
   overflow-y: auto;
-  transition: width 0.3s ease;
-  z-index: 150;
+  z-index: 300;
+  transition: transform 0.3s ease;
+  box-shadow: 2px 0 12px rgba(0,0,0,0.08);
 }
-.sidebar.collapsed { width: 40px; }
+.sidebar.collapsed { transform: translateX(-100%); box-shadow: none; }
 .sidebar.collapsed .sidebar-content { display: none; }
 
 .sidebar-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 48px;
-  cursor: pointer;
-  font-size: 18px;
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border);
+  position: fixed;
+  left: 0; top: 0;
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 100vh;
+  cursor: pointer; font-size: 16px;
+  color: var(--text-light);
+  background: transparent;
+  z-index: 250;
+  transition: all 0.2s;
+  writing-mode: vertical-rl;
 }
+.sidebar-trigger:hover { color: var(--accent); }
+.sidebar.open .sidebar-trigger { display: none; }
 .sidebar-trigger:hover { color: var(--accent); background: var(--accent-light); }
 
 .sidebar-content { padding: 12px; }
@@ -71,7 +74,12 @@ body {
   margin-bottom: 10px; padding: 0 4px;
   display: flex; justify-content: space-between; align-items: center;
 }
-.sidebar-title .count { font-size: 12px; color: var(--text-light); font-weight: 400; }
+.sidebar-close-btn {
+  margin-left: auto; border: none; background: none; font-size: 18px;
+  color: var(--text-light); cursor: pointer; padding: 0 4px;
+}
+.sidebar-close-btn:hover { color: var(--text); }
+.sidebar-title { display: flex; align-items: center; gap: 8px; }
 
 .sidebar-nav-item {
   padding: 8px 10px; border-radius: 6px; cursor: pointer;
@@ -88,8 +96,8 @@ body {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 
-/* ===== Main Area ===== */
-.main-area { flex: 1; min-width: 0; }
+/* ===== Main Area (always full width) ===== */
+.main-area { width: 100%; }
 
 /* ===== Header ===== */
 header {
@@ -162,7 +170,14 @@ header {
 
 .report-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
 .report-topics { display: flex; gap: 6px; flex-wrap: wrap; }
+.report-header-right { display: flex; align-items: center; gap: 8px; }
 .report-date { font-size: 13px; color: var(--text-light); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.delete-btn {
+  font-size: 14px; color: var(--text-light); cursor: pointer; background: none;
+  border: none; padding: 2px 6px; border-radius: 4px; transition: all 0.15s; line-height: 1;
+}
+.delete-btn:hover { color: #ef4444; background: #fef2f2; }
 
 /* Topic tags - fixed CSS class names */
 .topic-tag {
@@ -346,7 +361,6 @@ header {
   font-size: 10px; color: #8b5cf6; background: #f5f3ff; padding: 1px 6px;
   border-radius: 4px; font-weight: 600; margin-left: 6px;
 }
-  .sidebar { position: fixed; left: 0; top: 0; z-index: 300; box-shadow: 2px 0 12px rgba(0,0,0,0.15); }
   .header-inner { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
   .header-title { font-size: 16px; }
   .header-right { flex-wrap: wrap; gap: 6px; }
@@ -362,12 +376,13 @@ header {
 
 <div class="app-layout">
   <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-trigger" onclick="toggleSidebar()">&#9776;</div>
+  <aside class="sidebar open" id="sidebar">
+    <div class="sidebar-trigger" onclick="toggleSidebar()">&#9776; Reports</div>
     <div class="sidebar-content">
       <div class="sidebar-title">
         <span data-i18n="reportsList">Reports</span>
         <span class="count" id="sidebarCount"></span>
+        <button class="sidebar-close-btn" onclick="toggleSidebar()" title="Close">&times;</button>
       </div>
       <div id="sidebarNav"></div>
     </div>
@@ -379,6 +394,7 @@ header {
       <div class="header-inner">
         <div class="header-title" data-i18n="title">Automotive Industry Research Reports</div>
         <div class="header-right">
+          <button class="header-btn" onclick="restoreHiddenReports()" data-i18n="restoreReports">Restore</button>
           <button class="header-btn" onclick="openImportModal()" data-i18n="addReport">+ Add Report</button>
           <button class="header-btn" onclick="exportNotes()" data-i18n="exportNotes">Export Notes</button>
           <label class="header-btn" for="importFile" data-i18n="importNotes">Import Notes</label>
@@ -588,7 +604,13 @@ const i18n = {
     fetchSuccess: 'Content fetched. Review and edit below.',
     addedSuccessfully: 'Report added successfully',
     fillRequired: 'Please fill in at least Title and Source',
-    userAdded: 'User'
+    userAdded: 'User',
+    deleteReport: 'Delete',
+    confirmDelete: 'Delete this report? It will be hidden from the list.',
+    deleted: 'Report deleted',
+    restoreReports: 'Restore hidden reports',
+    noHidden: 'No hidden reports to restore',
+    noHiddenZh: ''
   },
   zh: {
     title: '汽车行业研究报告追踪',
@@ -647,7 +669,13 @@ const i18n = {
     fetchSuccess: '内容已获取，请检查并编辑。',
     addedSuccessfully: '报告添加成功',
     fillRequired: '请至少填写标题和来源',
-    userAdded: '手动'
+    userAdded: '手动',
+    deleteReport: '删除',
+    confirmDelete: '确认删除此报告？删除后将从列表中隐藏。',
+    deleted: '已删除',
+    restoreReports: '恢复已隐藏的报告',
+    noHidden: '没有已隐藏的报告可恢复',
+    noHiddenZh: ''
   }
 };
 
@@ -794,7 +822,10 @@ function populateMonthFilter() {
 
 function getFilteredReports() {
   const cutoff = getTimeCutoff();
+  const hidden = getHiddenReports();
   return reports.filter(r => {
+    const rid = getReportId(r);
+    if (hidden.includes(rid)) return false;
     const topicMatch = currentTopic === 'all' || r.topics.includes(currentTopic);
     const timeMatch = !cutoff || new Date(r.date) >= cutoff;
     const monthMatch = currentMonth === 'all' || r.date.substring(0, 7) === currentMonth;
@@ -808,9 +839,32 @@ function getFilteredReports() {
   });
 }
 
+// ===== Delete / Hide reports =====
+function getHiddenReports() {
+  try { return JSON.parse(localStorage.getItem('hidden-reports') || '[]'); }
+  catch(e) { return []; }
+}
+
+function deleteReport(rid) {
+  if (!confirm(i18n[currentLang].confirmDelete)) return;
+  const hidden = getHiddenReports();
+  if (!hidden.includes(rid)) hidden.push(rid);
+  localStorage.setItem('hidden-reports', JSON.stringify(hidden));
+  renderReports();
+}
+
+function restoreHiddenReports() {
+  const hidden = getHiddenReports();
+  if (!hidden.length) { alert(i18n[currentLang].noHidden); return; }
+  localStorage.removeItem('hidden-reports');
+  renderReports();
+}
+
 // ===== Sidebar =====
 function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('collapsed');
+  const sb = document.getElementById('sidebar');
+  sb.classList.toggle('collapsed');
+  sb.classList.toggle('open');
 }
 
 function renderSidebar(filtered) {
@@ -867,7 +921,10 @@ function renderReports() {
     return `<div class="report-card" id="report-${i}">
       <div class="report-header">
         <div class="report-topics">${topicTags}</div>
-        <div class="report-date">${r.date}</div>
+        <div class="report-header-right">
+          <div class="report-date">${r.date}</div>
+          <button class="delete-btn" onclick="deleteReport('${rid}')" title="${i18n[currentLang].deleteReport}">&times;</button>
+        </div>
       </div>
       <div class="report-title">${title}</div>
       <div class="report-meta">
