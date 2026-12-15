@@ -9,7 +9,10 @@
     "keywords": "China Auto Outlook; Intelligent Driving; NEV Penetration; Auto Exports; Components",
     "takeaways": "Based on China's vehicle sales data, export trends and OEM competitive analysis, China Merchants Securities finds that the automotive industry is stabilizing with structural optimization. Chinese brand passenger vehicle market share reached 74.5% in January-October 2026, with exports remaining the key growth engine and NEV penetration surpassing 60% domestically. The report concludes that 2026 marks the transition from \"technology validation\" to \"commercial closed-loop\" for intelligent driving, with smart cabins entering the \"AI agent + cabin-driving integration\" stage and Robotaxi unit economics turning positive.",
     "lang": "CN",
-    "link": "https://data.eastmoney.com/report/zw_strategy.jshtml?encodeUrl=RemqBSJpRp%2FQWFHKL38YEQq6hx%2FK20yQSsg4PTF2T10%3D"
+    "link": "https://data.eastmoney.com/report/zw_strategy.jshtml?encodeUrl=RemqBSJpRp%2FQWFHKL38YEQq6hx%2FK20yQSsg4PTF2T10%3D",
+    "title_zh": "汽车行业2027年投资策略：智能驾驶，电动未来",
+    "keywords_zh": "中国汽车展望；智能驾驶；新能源渗透率；汽车出口；零部件",
+    "takeaways_zh": "招商证券基于中国汽车销量数据、出口趋势及车企竞争分析发现，汽车行业正趋于企稳并出现结构性优化。2026年1-10月中国品牌乘用车市场份额达74.5%，出口仍是核心增长引擎，国内新能源渗透率已超60%。报告认为2026年标志着智能驾驶从技术验证向商业闭环的转折，智能座舱进入AI智能体+舱驾融合阶段，Robotaxi单均经济模型开始转正。"
   },
   {
     "date": "2026-12-12",
@@ -21,7 +24,10 @@
     "keywords": "Battery Demand; Global EV Sales; Energy Storage; Sodium-ion; Solid-state Battery",
     "takeaways": "Based on global EV sales forecasts, battery demand modeling and supply chain analysis, Soochow Securities expects global EV sales to grow 11% to 24.55 million units in 2027, with corresponding power battery demand rising 14.5% to 2,041 GWh. Overseas markets will be the primary growth source. Global energy storage battery demand is projected to grow 32% to 1,456 GWh. The report concludes that sodium-ion battery industrialization is accelerating with costs already at 0.4 RMB/Wh, while solid-state batteries are entering small-scale production and vehicle demonstration phases in 2027.",
     "lang": "CN",
-    "link": "https://pdf.dfcfw.com/pdf/H3_AP202612121832660916_1.pdf"
+    "link": "https://pdf.dfcfw.com/pdf/H3_AP202612121832660916_1.pdf",
+    "title_zh": "锂电池2027年度策略：增长驱动多元化",
+    "keywords_zh": "电池需求；全球电动汽车销量；储能；钠离子电池；固态电池",
+    "takeaways_zh": "东吴证券基于全球电动汽车销量预测、电池需求建模及供应链分析，预计2027年全球电动汽车销量增长11%至2455万辆，对应动力电池需求增长14.5%至2041GWh，海外市场将是主要增长来源。全球储能电池需求预计增长32%至1456GWh。报告认为钠离子电池产业化正在加速，成本已达0.4元/Wh，固态电池2027年进入小批量量产和装车示范阶段。"
   },
   {
     "date": "2026-12-08",
@@ -33,7 +39,10 @@
     "keywords": "China Auto Exports; Overseas Market Share; Trade Barriers; Overseas Localization; OEM Profitability",
     "takeaways": "Based on global vehicle sales data, regional market forecasts and an analysis of Chinese OEMs' overseas operations, Hua'an Securities expects Chinese automakers' overseas sales to grow 21.3% in 2027, significantly outpacing the 4.9% growth projected for overseas automotive markets. The report argues that this growth will be driven primarily by market share gains rather than overall market expansion. However, rising trade barriers and localization requirements are making vehicle exports alone less sustainable. Drawing on Toyota's globalization experience, the report concludes that Chinese automakers' long-term competitiveness and profitability will increasingly depend on localized manufacturing, regional supply chains, distribution and aftersales networks, and stronger brand and financing capabilities.",
     "lang": "CN",
-    "link": "https://pdf.dfcfw.com/pdf/H3_AP202612091832533152_1.pdf"
+    "link": "https://pdf.dfcfw.com/pdf/H3_AP202612091832533152_1.pdf",
+    "title_zh": "中国汽车出口：市场份额持续提升，政策驱动下盈利分化",
+    "keywords_zh": "中国汽车出口；海外市场份额；贸易壁垒；海外本地化；车企盈利能力",
+    "takeaways_zh": "华安证券基于全球汽车销量数据、区域市场预测及中国车企海外运营分析，预计2027年中国车企海外销量增长21.3%，远超海外汽车市场4.9%的增速预期。报告认为增长主要来自市场份额提升而非整体市场扩张。但贸易壁垒和本地化要求日益升高，单纯出口模式不可持续。参考丰田全球化经验，报告认为中国车企的长期竞争力和盈利能力将越来越依赖本地化制造、区域供应链、销售售后网络及品牌金融能力。"
   },
   {
     "date": "2026-12-07",
@@ -45,7 +54,10 @@
     "keywords": "EV Profitability; Battery Cost; Structural Design; China Cost Advantage; Material Cost Reduction",
     "takeaways": "Based on cost analysis across Chinese and international OEMs, McKinsey finds that EV cost structure is determined at the product definition, vehicle architecture, and core technology selection stages, not at manufacturing or supplier negotiation. Chinese OEMs hold a 25-40% battery pack cost advantage over Western OEMs, driven by platform scale effects, simplified architecture, low-cost battery chemistry, and supply chain integration. The report proposes ten structural design measures that can reduce vehicle material costs by 10-25% without sacrificing performance, concluding that EV profitability depends on front-end design decisions rather than back-end cost-cutting.",
     "lang": "EN",
-    "link": "https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/"
+    "link": "https://www.mckinsey.com/industries/automotive-and-assembly/our-insights/",
+    "title_zh": "打造盈利的电动汽车：降低材料成本的十大结构化设计策略",
+    "keywords_zh": "电动汽车盈利能力；电池成本；结构化设计；中国成本优势；材料降本",
+    "takeaways_zh": "麦肯锡基于中外车企成本分析发现，电动汽车的成本结构在产品定义、整车架构和核心技术选型阶段就已决定，而非制造或供应商谈判阶段。中国车企在电池包成本上较西方车企低25-40%，优势来自平台规模效应、简化架构、低成本电池化学方案和供应链整合。报告提出十项结构化设计措施，可在不牺牲性能的前提下将整车材料成本降低10-25%，结论是电动汽车盈利能力取决于前端设计决策而非后端降本。"
   },
   {
     "date": "2026-12-07",
@@ -57,7 +69,10 @@
     "keywords": "China Auto Outlook; NEV Penetration; Overseas Localization; OEM Competition; Industry Profitability",
     "takeaways": "Based on China's vehicle sales trends, replacement-demand modeling, new-model pipelines and overseas market analysis, CMB International expects the domestic passenger-vehicle retail decline to narrow to 2.5% in 2027, while wholesale sales return to 3.3% growth, supported by continued overseas expansion. NEV penetration is forecast to reach 67.4% of retail sales, while Chinese brands continue gaining share in both mainstream and premium segments. Regulatory intervention may prevent further escalation of price competition, but reduced subsidies, higher battery taxes and lower export rebates could pressure OEM margins in 1H27 before a potential recovery in 2H27. Despite tightening trade barriers, Chinese automakers are expected to sustain overseas growth through localized production, strategic partnerships and stronger product competitiveness.",
     "lang": "CN",
-    "link": "https://www.cmbi.com.hk/article/13953.html?lang=cn"
+    "link": "https://www.cmbi.com.hk/article/13953.html?lang=cn",
+    "title_zh": "中国汽车2027年展望：国内韧性，海外新增长",
+    "keywords_zh": "中国汽车展望；新能源渗透率；海外本地化；车企竞争；行业盈利能力",
+    "takeaways_zh": "招银国际基于中国汽车销量趋势、置换需求建模、新车型管线及海外市场分析，预计2027年国内乘用车零售降幅收窄至2.5%，批发销量恢复3.3%增长，受海外扩张持续支撑。新能源渗透率预计达零售的67.4%，中国品牌在主流和高端细分市场持续扩大份额。监管干预可能阻止价格竞争进一步升级，但补贴退坡、电池税收提高和出口退税下调可能在2027上半年挤压车企利润，下半年有望恢复。尽管贸易壁垒收紧，中国车企预计通过本地化生产、战略合作和更强产品竞争力维持海外增长。"
   },
   {
     "date": "2026-12-02",
@@ -69,7 +84,10 @@
     "keywords": "Automotive Transformation; AI Adoption; Digital Trust; Ecosystem; Geopolitical Risk",
     "takeaways": "Based on a survey of 775 automotive executives across OEMs, suppliers, dealers and mobility service providers, KPMG finds that 52% of executives see continuous transformation as the industry norm rather than a project with an end date. Only 36% of AI and software plans have moved beyond pilot stage, while 50% believe digital trust will determine winners in the next three years. Only 5% feel fully prepared for geopolitical and regulatory pressures. Value creation from external ecosystems is expected to rise from 30% today to 44% in three years. The report identifies 53 \"front-runners\" that act earlier on the same value shifts, concluding that the gap between leaders and followers is not in seeing the future but in acting earlier.",
     "lang": "EN",
-    "link": "https://kpmg.com/xx/en/what-we-do/industries/automotive.html"
+    "link": "https://kpmg.com/xx/en/what-we-do/industries/automotive.html",
+    "title_zh": "第26届全球汽车高管调研：驾驭新常态",
+    "keywords_zh": "汽车转型；AI应用；数字信任；生态系统；地缘政治风险",
+    "takeaways_zh": "毕马威基于对775位汽车高管（涵盖整车厂、供应商、经销商和出行服务商）的调研发现，52%的高管认为持续转型已成为行业常态而非有终点的项目。仅36%的AI和软件计划已超越试点阶段，50%认为数字信任将在未来三年决定胜负，仅5%认为自己完全准备好应对地缘政治和监管压力。外部生态系统创造的价值预计从当前的30%升至三年后的44%。报告识别出53家先行者，它们在相同价值转变上行动更早，结论是领先者与追随者的差距不在于看到未来，而在于更早行动。"
   },
   {
     "date": "2026-12-02",
@@ -82,7 +100,10 @@
     "keywords": "EU Industrial Accelerator Act; Local Content; Made in Europe; EV Subsidies; Trade Barriers",
     "takeaways": "Based on vehicle-level data from five automakers covering 40% of the EU market, BCG finds that only 29% of BEVs and PHEVs currently sold in the EU would meet the \"Made in Europe\" local content requirements under the proposed Industrial Accelerator Act. The report concludes that the EU's local content thresholds for non-battery components (70%), battery components, and materials are too stringent for existing supply chains to meet within the proposed transition period, meaning the policy would constrain European OEMs before it constrains Chinese competitors.",
     "lang": "EN",
-    "link": "https://www.acea.auto/news/press-release/"
+    "link": "https://www.acea.auto/news/press-release/",
+    "title_zh": "评估IAA拟议本地含量要求的可行性",
+    "keywords_zh": "欧盟工业加速器法案；本地含量；欧洲制造；电动汽车补贴；贸易壁垒",
+    "takeaways_zh": "波士顿咨询基于五家车企（覆盖欧盟市场40%）的车辆级数据发现，目前欧盟销售的BEV和PHEV中仅29%能满足拟议工业加速器法案下欧洲制造本地含量要求。报告认为欧盟对非电池零部件（70%）、电池零部件和材料的本地含量门槛对现有供应链而言过于严苛，在拟议过渡期内无法达到，意味着该政策将先约束欧洲车企，然后才会约束中国竞争对手。"
   },
   {
     "date": "2026-12-01",
@@ -94,7 +115,10 @@
     "keywords": "China Auto Outlook; Passenger Vehicle Sales; Auto Exports; OEM Competition; Intelligent Driving",
     "takeaways": "Based on China's passenger-vehicle sales, export data and OEM financial performance, the report finds that domestic demand weakened in 2026 as purchase incentives faded, while strong export growth helped sustain production. The domestic market is expected to recover gradually in 2027 as the impact of earlier stimulus measures diminishes and replacement demand returns. Chinese automakers are also expected to maintain overseas growth, supported by competitive products, expanding local production and improving brand positioning. Meanwhile, industry competition may ease as regulatory measures discourage excessive price competition, while advances in autonomous driving and AI create new opportunities for automotive technology development and commercialization.",
     "lang": "CN",
-    "link": "https://pdf.dfcfw.com/pdf/H3_AP202612021832278410_1.pdf"
+    "link": "https://pdf.dfcfw.com/pdf/H3_AP202612021832278410_1.pdf",
+    "title_zh": "中国汽车行业2027年展望：市场复苏、竞争格局改善与AI驱动转型",
+    "keywords_zh": "中国汽车展望；乘用车销量；汽车出口；车企竞争；智能驾驶",
+    "takeaways_zh": "国金证券基于中国乘用车销量、出口数据及车企财务表现发现，2026年国内需求因购车补贴退坡而走弱，但强劲的出口增长支撑了产量。预计2027年国内市场将随前期刺激效应消退和置换需求回归而逐步复苏。中国车企预计维持海外增长，受产品竞争力、本地化生产扩张和品牌定位提升支撑。行业竞争可能因监管措施抑制过度价格战而缓和，自动驾驶和AI进步为汽车技术开发和商业化创造新机遇。"
   },
   {
     "date": "2026-12-01",
@@ -106,7 +130,10 @@
     "keywords": "NEV Supply Chain; China Auto Exports; Overseas Localization; Battery Manufacturing; Trade Barriers",
     "takeaways": "Based on global EV market data, industry developments and supply-chain analysis, the report finds that NEV growth is becoming increasingly uneven across regions, with Chinese manufacturers relying more heavily on exports as domestic demand weakens. China's competitive advantage remains rooted in its integrated ecosystem of materials processing, battery manufacturing and vehicle production, which is likely to sustain its global leadership despite growing overseas production. However, trade restrictions, localization requirements and changing incentives are making international expansion more complex. The report concludes that long-term competitiveness will depend not simply on export volumes or production capacity, but on building commercially viable overseas operations, reliable supplier networks and effective aftersales support.",
     "lang": "EN",
-    "link": "https://ustlfsci.hkust.edu.hk/sites/default/files/2026-11/GSCR2026_EV.pdf"
+    "link": "https://ustlfsci.hkust.edu.hk/sites/default/files/2026-11/GSCR2026_EV.pdf",
+    "title_zh": "全球新能源汽车供应链报告",
+    "keywords_zh": "新能源汽车供应链；中国汽车出口；海外本地化；电池制造；贸易壁垒",
+    "takeaways_zh": "香港科大利丰供应链研究院基于全球电动汽车市场数据、行业动态及供应链分析发现，新能源汽车增长在区域间日益不均衡，中国制造商在国内需求走弱时更依赖出口。中国的竞争优势仍根植于材料加工、电池制造和整车生产的整合生态系统，尽管海外生产增长，这一优势可能维持其全球领先地位。但贸易限制、本地化要求和激励政策变化使国际扩张更加复杂。报告认为长期竞争力不仅取决于出口量或产能，更取决于建立商业上可行的海外运营、可靠供应商网络和有效售后支持。"
   },
   {
     "date": "2026-11-25",
@@ -118,7 +145,10 @@
     "keywords": "NEV Retail; Sales Service; Customer Experience; Direct Sales; Dealer Network",
     "takeaways": "Based on more than 1,300 mystery-shopper visits covering 42 NEV brands and channel systems, the study evaluates retail sales-service capability through SOP compliance, Net Service Satisfaction (NSS) and Moments of Truth (MOT). Direct-sales channels outperform dealer channels in SOP execution and customer satisfaction, but both models achieve less than 45% in MOT delivery, showing that personalized reception, scenario-based product explanation and tailored test-drive routes remain weak. The report concludes that improvement requires stronger product knowledge and needs diagnosis, consistent service for walk-in customers, demand-based test drives, and tighter store-level management through training, process checks, digital tracking and accountability.",
     "lang": "CN",
-    "link": "https://weibo.com/ttarticle/p/show?id=2309405369074586091777"
+    "link": "https://weibo.com/ttarticle/p/show?id=2309405369074586091777",
+    "title_zh": "2026年新能源零售服务能力研究",
+    "keywords_zh": "新能源零售；销售服务；客户体验；直营；经销商网络",
+    "takeaways_zh": "该研究基于覆盖42个新能源品牌和渠道体系的1300余次暗访，通过SOP执行率、净服务满意度（NSS）和关键时刻（MOT）评估零售服务能力。直营渠道在SOP执行和客户满意度上优于经销商渠道，但两种模式的MOT达成率均低于45%，表明个性化接待、场景化产品讲解和定制试驾路线仍是薄弱环节。报告认为改进需强化产品知识和需求诊断、对自然进店客户的一致性服务、需求导向试驾，以及通过培训、流程检查、数字化追踪和问责加强门店管理。"
   },
   {
     "date": "2026-11-17",
@@ -130,7 +160,10 @@
     "keywords": "Market Contraction; NEV Penetration; Domestic Brands",
     "takeaways": "Based on passenger-vehicle registration data from January to October 2026, the report finds that China's market is contracting overall while electrification and domestic-brand penetration continue to rise. The simultaneous decline in total demand and shift toward NEVs and local brands indicates that the market has entered a phase of intense competition for share rather than broad-based volume growth.",
     "lang": "EN",
-    "link": "https://pdf.dfcfw.com/pdf/H3_AP202611171831783786_1.pdf"
+    "link": "https://pdf.dfcfw.com/pdf/H3_AP202611171831783786_1.pdf",
+    "title_zh": "2026年中国乘用车市场数据洞察报告",
+    "keywords_zh": "市场收缩；新能源渗透率；自主品牌",
+    "takeaways_zh": "该报告基于2026年1-10月乘用车上险数据发现，中国市场总量收缩的同时电气化和自主品牌渗透率持续上升。总需求下滑与向新能源和本土品牌转移同时发生，表明市场已进入以份额争夺为主的激烈竞争阶段，而非总量增长。"
   },
   {
     "date": "2026-11-17",
@@ -142,7 +175,10 @@
     "keywords": "AI; Advanced Manufacturing; Smart Overcapacity",
     "takeaways": "China's closely connected engineering, supplier and manufacturing ecosystem is shortening commercialization cycles and could expand frontier-industry markets from $1.4 trillion in 2025 to $3.2 trillion by 2030. However, weak domestic demand, trade restrictions and excessive investment risk creating \"smart overcapacity,\" where faster innovation and higher productivity intensify competition without producing stronger profits. Sustainable value creation will therefore depend on whether technological gains are matched by demand growth, capacity discipline and access to global markets.",
     "lang": "EN",
-    "link": "https://www.morganstanley.com/insights/articles/china-frontier-industries-tech-stocks-outlook-2030"
+    "link": "https://www.morganstanley.com/insights/articles/china-frontier-industries-tech-stocks-outlook-2030",
+    "title_zh": "重塑中国经济与市场的前沿产业",
+    "keywords_zh": "AI；先进制造；智能产能过剩",
+    "takeaways_zh": "摩根士丹利发现，中国紧密连接的工程、供应商和制造生态系统正在缩短商业化周期，可能将前沿产业市场规模从2025年的1.4万亿美元扩大到2030年的3.2万亿美元。但国内需求疲软、贸易限制和过度投资风险可能造成智能产能过剩——即更快的创新和更高的生产率加剧竞争但不产生更强利润。可持续的价值创造取决于技术进步是否能与需求增长、产能纪律和全球市场准入相匹配。"
   },
   {
     "date": "2026-11-12",
@@ -154,7 +190,10 @@
     "keywords": "Aftermarket Services; AI Operations; Customer Retention",
     "takeaways": "Based on 12 Chinese aftermarket cases, the casebook finds that competition is shifting from network expansion and parts sales toward standardized services, store-level profitability and AI-enabled operations. As independent platforms gain control of more post-sale customer touchpoints, OEMs may need stronger connected-data services and more flexible service formats to retain customers. NEVs create a capability gap in the independent aftermarket, with only 20k-30k repair stores nationwide currently qualified to undertake NEV three-electric-system repairs.",
     "lang": "CN",
-    "link": "http://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447539&type=10004"
+    "link": "http://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447539&type=10004",
+    "title_zh": "2026年中国连锁经营协会汽车后市场创新案例集",
+    "keywords_zh": "后市场服务；AI运营；客户留存",
+    "takeaways_zh": "该案例集基于12个中国后市场案例发现，竞争正从网络扩张和配件销售转向标准化服务、门店盈利能力和AI赋能运营。随着独立平台控制更多售后客户触点，整车厂可能需要更强的车联数据服务和更灵活的服务业态来留住客户。新能源汽车在独立后市场造成能力缺口，全国仅2-3万家维修店具备新能源三电系统维修资质。"
   },
   {
     "date": "2026-11-12",
@@ -166,7 +205,10 @@
     "keywords": "Domestic Demand; Auto Exports; Market Recovery",
     "takeaways": "The analysis finds that China's high NEV penetration is being driven partly by a sharper contraction in ICE demand, while exports are losing momentum. Domestic weakness is therefore likely to persist into 2027 with fewer external buffers.",
     "lang": "EN",
-    "link": "https://www.icis.com/explore/resources/news/2026/11/12/11241560/insight-china-domestic-auto-demand-to-stay-weak-into-2027-exports-to-weaken/"
+    "link": "https://www.icis.com/explore/resources/news/2026/11/12/11241560/insight-china-domestic-auto-demand-to-stay-weak-into-2027-exports-to-weaken/",
+    "title_zh": "洞察：中国国内汽车需求将延续疲软至2027年；出口走弱",
+    "keywords_zh": "国内需求；汽车出口；市场复苏",
+    "takeaways_zh": "分析发现，中国高新能源渗透率部分由燃油车需求更大幅收缩驱动，同时出口正在失去动力。国内疲软因此可能持续到2027年，外部缓冲减少。"
   },
   {
     "date": "2026-11-11",
@@ -178,7 +220,10 @@
     "keywords": "Globalization; Localization; Automotive Ecosystem",
     "takeaways": "By examining global NEV and intelligent-driving trends, emerging overseas markets, new mobility ecosystems and localization requirements, the white paper finds that product exports and overseas capacity expansion alone can no longer support sustainable growth. Chinese automakers need to move from selling vehicles abroad to operating locally, combining region-specific products, local supply chains, lifecycle customer services, digital infrastructure and locally empowered teams.",
     "lang": "CN",
-    "link": "https://www.deloitte.com/cn/zh/Industries/automotive/perspectives/auto-tech-overseas-whitepaper.html"
+    "link": "https://www.deloitte.com/cn/zh/Industries/automotive/perspectives/auto-tech-overseas-whitepaper.html",
+    "title_zh": "从出海到全球化：中国汽车行业的新征程",
+    "keywords_zh": "全球化；本地化；汽车生态系统",
+    "takeaways_zh": "德勤通过考察全球新能源和智能驾驶趋势、新兴海外市场、新型出行生态及本地化要求发现，仅靠产品出口和海外产能扩张已无法支撑可持续增长。中国车企需要从卖车到海外转向在本地运营，结合区域化产品、本地供应链、全生命周期客户服务、数字基础设施和本地化授权团队。"
   },
   {
     "date": "2026-11-11",
@@ -190,7 +235,10 @@
     "keywords": "Chinese OEMs; European Market; Competition",
     "takeaways": "The report compares how Chinese OEMs enter Europe and finds no single expansion model; strategies differ in positioning, technology, and localization. Long-term success depends on moving from market entry to deeper local integration.",
     "lang": "EN",
-    "link": "https://www.deloitte.com/de/de/Industries/automotive/research/chinese-oems-in-europe.html"
+    "link": "https://www.deloitte.com/de/de/Industries/automotive/research/chinese-oems-in-europe.html",
+    "title_zh": "进入欧洲市场：没有单一的中国模式",
+    "keywords_zh": "中国车企；欧洲市场；竞争",
+    "takeaways_zh": "报告比较了中国车企进入欧洲的不同方式，发现不存在单一扩张模式；各企业在定位、技术和本地化上策略各异。长期成功取决于从市场准入走向更深层次的本地整合。"
   },
   {
     "date": "2026-11-06",
@@ -202,7 +250,10 @@
     "keywords": "Automotive Suppliers; Vehicle Production; Profitability",
     "takeaways": "The report examines how slower vehicle production and margin pressure are reshaping the supplier industry. It concludes that suppliers with focused portfolios, resilient content, and credible cost programs are best positioned to outperform.",
     "lang": "EN",
-    "link": "https://www.bain.com/insights/navigating-ups-and-downs-in-the-automotive-supplier-industry-snap-chart/"
+    "link": "https://www.bain.com/insights/navigating-ups-and-downs-in-the-automotive-supplier-industry-snap-chart/",
+    "title_zh": "驾驭汽车供应商行业的起伏",
+    "keywords_zh": "汽车供应商；汽车产量；盈利能力",
+    "takeaways_zh": "报告考察了汽车产量放缓和利润压力如何重塑供应商行业。结论是拥有聚焦的产品组合、韧性含量和可信降本计划的供应商最有能力跑赢同行。"
   },
   {
     "date": "2026-11-04",
@@ -214,7 +265,10 @@
     "keywords": "In-Vehicle Connectivity; 5G; Satellite Communication; Connectivity Domain; Multi-Link Integration",
     "takeaways": "China's in-vehicle 5G penetration is expected to rise from 33.56% in August 2026 to 95% by 2030. As connected functions expand from navigation and remote control to AI cockpits, OTA and driving-data transmission, cellular, satellite and short-range technologies need to work together. The report proposes a centralized connectivity domain to manage communication resources, link switching, security and network coordination, while noting that industry-wide vehicle-level evaluation standards remain incomplete.",
     "lang": "CN",
-    "link": "https://pdf.dfcfw.com/pdf/H3_AP202611051831434154_1.pdf"
+    "link": "https://pdf.dfcfw.com/pdf/H3_AP202611051831434154_1.pdf",
+    "title_zh": "2026年车载通信能力研究报告（上篇）",
+    "keywords_zh": "车载通信；5G；卫星通信；通信域；多链路融合",
+    "takeaways_zh": "中国车载5G渗透率预计从2026年8月的33.56%上升到2030年的95%。随着网联功能从导航和远程控制扩展到AI座舱、OTA和驾驶数据传输，蜂窝、卫星和短距离技术需要协同工作。报告提出集中式通信域来管理通信资源、链路切换、安全和网络协调，同时指出行业级整车评价标准仍不完善。"
   },
   {
     "date": "2026-11-03",
@@ -226,7 +280,10 @@
     "keywords": "Autonomous Driving; Commercialization; Industry Chain",
     "takeaways": "The report tracks China's autonomous-driving industry as it moves from pilots toward scaled commercialization. Competition is shifting from technical claims to deployable products, sustainable economics, and integrated capabilities across algorithms, chips, sensors, and data.",
     "lang": "CN",
-    "link": "https://36kr.com/p/4046684874429576"
+    "link": "https://36kr.com/p/4046684874429576",
+    "title_zh": "2026年中国自动驾驶产业发展报告",
+    "keywords_zh": "自动驾驶；商业化；产业链",
+    "takeaways_zh": "报告追踪中国自动驾驶产业从试点走向规模化商业化的进程。竞争正从技术宣称转向可部署产品、可持续经济模型和跨算法、芯片、传感器与数据的整合能力。"
   },
   {
     "date": "2026-11-01",
@@ -238,7 +295,10 @@
     "keywords": "AI Data Centers; Automotive Electronics; Cost Pressure",
     "takeaways": "The study assesses how electronics inflation is raising vehicle costs and squeezing margins. Automakers should challenge supplier increases, redesign components, and diversify sourcing rather than passively absorb higher prices.",
     "lang": "EN",
-    "link": "https://content.rolandberger.com/hubfs/202610_Auto%20material%20inflation%20outlook_vOEM.pdf"
+    "link": "https://content.rolandberger.com/hubfs/202610_Auto%20material%20inflation%20outlook_vOEM.pdf",
+    "title_zh": "保护汽车利润率免受电子元件通胀侵蚀",
+    "keywords_zh": "AI数据中心；汽车电子；成本压力",
+    "takeaways_zh": "罗兰贝格评估了电子元件通胀如何抬高车辆成本并挤压利润率。车企应当挑战供应商涨价要求、重新设计零部件、多元化采购，而非被动吸收价格上涨。"
   },
   {
     "date": "2026-10-29",
@@ -250,7 +310,10 @@
     "keywords": "Smart Cabin; ADAS; User Experience",
     "takeaways": "Widespread feature adoption has intensified product homogeneity, while user expectations have shifted from feature availability to experience quality; ADAS penetration continues to rise, but satisfaction has stalled in the last 2 years and 66% of users remain concerned about safety in complex traffic situations. The study concludes that future differentiation will depend less on adding more features and more on delivering reliable driving assistance, better integrated cabin experiences and visible customer value.",
     "lang": "CN",
-    "link": "https://www.autohome.com.cn/news/202610/1318001.html"
+    "link": "https://www.autohome.com.cn/news/202610/1318001.html",
+    "title_zh": "2026年中国智能汽车发展趋势洞察：进入价值重构深水区",
+    "keywords_zh": "智能座舱；ADAS；用户体验",
+    "takeaways_zh": "汽车之家发现，功能广泛普及加剧了产品同质化，用户期望已从功能有无转向体验质量。ADAS渗透率持续上升，但满意度近两年停滞，66%用户仍担忧复杂交通场景下的安全性。研究认为未来差异化将更多取决于可靠的驾驶辅助、更好的座舱整合体验和可见的客户价值，而非堆叠更多功能。"
   },
   {
     "date": "2026-10-27",
@@ -262,7 +325,10 @@
     "keywords": "Global EV Market; China; Europe; United States; Emerging Markets",
     "takeaways": "Based on light-duty vehicle sales, production, trade and vehicle-specification data across the world's largest auto markets and 11 emerging markets, the report finds that the global EV transition is becoming increasingly uneven. China remains the largest EV market and a major source of vehicles for emerging economies, Europe continues to expand, while the United States loses momentum. The report concludes that future EV growth will increasingly depend on affordable models, supportive policy and access to Chinese-produced vehicles, particularly in emerging markets.",
     "lang": "EN",
-    "link": "https://theicct.org/publication/global-ev-market-monitor-for-light-duty-vehicles-in-key-markets-h1-2026/"
+    "link": "https://theicct.org/publication/global-ev-market-monitor-for-light-duty-vehicles-in-key-markets-h1-2026/",
+    "title_zh": "2026上半年全球轻型电动汽车关键市场监测报告",
+    "keywords_zh": "全球电动汽车市场；中国；欧洲；美国；新兴市场",
+    "takeaways_zh": "ICCT基于全球最大汽车市场和11个新兴市场的轻型车销量、产量、贸易及车辆规格数据发现，全球电动汽车转型日益不均衡。中国仍是最大电动汽车市场也是新兴经济体车辆的主要来源，欧洲持续扩张，美国失去动力。报告认为未来电动汽车增长将越来越依赖经济型车型、支持性政策和获取中国产车辆，尤其在新兴市场。"
   },
   {
     "date": "2026-10-23",
@@ -274,7 +340,10 @@
     "keywords": "Industry Governance; Intelligent Vehicles; Risk Regulation",
     "takeaways": "The study proposes a lifecycle governance framework for intelligent connected NEVs. It calls for collaborative, cross-agency, and digitally enabled regulation that can manage ecosystem risks without constraining innovation.",
     "lang": "CN",
-    "link": "https://www.wicvc.com/art/2026/10/27/art_2135_11276.html"
+    "link": "https://www.wicvc.com/art/2026/10/27/art_2135_11276.html",
+    "title_zh": "新形势下智能网联新能源汽车产业治理框架研究",
+    "keywords_zh": "产业治理；智能汽车；风险监管",
+    "takeaways_zh": "该研究提出智能网联新能源汽车的全生命周期治理框架。呼吁协作式、跨部门、数字赋能的监管，能在管理生态系统风险的同时不约束创新。"
   },
   {
     "date": "2026-10-15",
@@ -286,7 +355,10 @@
     "keywords": "EU Price Undertakings; Anti-subsidy Duties; NEV Exports; European Localization",
     "takeaways": "The EU price-undertaking mechanism could exempt eligible Chinese BEVs from countervailing duties if companies meet minimum import price and compliance requirements. The report views it as a transitional solution before localized production is established. Chinese OEMs should coordinate export and localization plans, strengthen channel-level price management, and shift competition from low prices toward product and service value.",
     "lang": "CN",
-    "link": "https://desk.sh.gov.cn/h5/pdf.html"
+    "link": "https://desk.sh.gov.cn/h5/pdf.html",
+    "title_zh": "欧盟价格承诺及其对中国新能源汽车在欧洲扩张的影响",
+    "keywords_zh": "欧盟价格承诺；反补贴税；新能源出口；欧洲本地化",
+    "takeaways_zh": "同济大学分析认为，欧盟价格承诺机制可使符合条件的中国BEV免征反补贴税，前提是企业满足最低进口价格和合规要求。报告将其视为本地化生产建立前的过渡方案。中国车企应协调出口与本地化计划，加强渠道级价格管理，将竞争从低价转向产品和服务价值。"
   },
   {
     "date": "2026-10-15",
@@ -298,7 +370,10 @@
     "keywords": "Private NEV Users; Charging Behavior",
     "takeaways": "The report uses vehicle and charging data to show that private NEV users with similar budgets have very different mobility needs. Product range, battery size, fast charging, and home-charging services should be tailored to actual usage rather than price segment alone.",
     "lang": "CN",
-    "link": "https://www.vzkoo.com/read/1191355750130001077e6a391a55.html"
+    "link": "https://www.vzkoo.com/read/1191355750130001077e6a391a55.html",
+    "title_zh": "新能源汽车大数据跟踪研究报告（2025-2026）",
+    "keywords_zh": "私人新能源用户；充电行为",
+    "takeaways_zh": "北京理工大学利用车辆和充电数据发现，预算相似的私人新能源用户出行需求差异很大。产品续航、电池容量、快充和家充服务应根据实际使用而非仅按价格段定制。"
   },
   {
     "date": "2026-10-13",
@@ -310,7 +385,10 @@
     "keywords": "Global Growth; Inflation; Outlook",
     "takeaways": "The IMF finds that global growth remains resilient but is becoming more uneven as inflation rises and policy buffers narrow. Policymakers should rebuild fiscal space, preserve stability, and use targeted support rather than broad price controls.",
     "lang": "EN",
-    "link": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
+    "link": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026",
+    "title_zh": "世界经济展望：承压下的韧性，紧迫抉择（2026年10月）",
+    "keywords_zh": "全球增长；通胀；展望",
+    "takeaways_zh": "国际货币基金组织发现，全球增长保持韧性但日益不均衡，通胀上升且政策缓冲收窄。决策者应重建财政空间、维护稳定、使用定向支持而非广泛价格管控。"
   },
   {
     "date": "2026-10-07",
@@ -322,7 +400,10 @@
     "keywords": "Overcapacity; Cost Competitiveness; Industry Consolidation",
     "takeaways": "Based on comparisons of German production, capacity utilization, costs, development cycles and global market share, the study finds that Germany's automotive decline is structural rather than cyclical. Weak plant utilization, slow vehicle development and a persistent cost disadvantage against Chinese OEMs are eroding profitability, while the former earnings cushion from China is unlikely to return. The report concludes that Germany can retain a profitable automotive core only through capacity reductions, faster development, lower complexity and consolidation across both OEM and supplier networks.",
     "lang": "EN",
-    "link": "https://mailing.rolandberger.com/hubfs/07_presse/Roland%20Berger_Germanys%20automotive%20reset.pdf"
+    "link": "https://mailing.rolandberger.com/hubfs/07_presse/Roland%20Berger_Germanys%20automotive%20reset.pdf",
+    "title_zh": "德国汽车业重置：从全球成功典范到痛苦整合",
+    "keywords_zh": "产能过剩；成本竞争力；行业整合",
+    "takeaways_zh": "罗兰贝格基于德国产量、产能利用率、成本、开发周期和全球市场份额比较发现，德国汽车业的衰退是结构性而非周期性的。工厂利用率低、车辆开发慢和对中国车企的持续成本劣势正在侵蚀盈利能力，而过去来自中国的利润缓冲不太可能回归。报告认为德国只有通过减产、加速开发、降低复杂性和跨整车厂及供应商网络的整合才能保留盈利的汽车核心。"
   },
   {
     "date": "2026-10-01",
@@ -334,7 +415,10 @@
     "keywords": "Market Competition; Intelligent Vehicles; Digitalization",
     "takeaways": "The report examines slower growth, intensifying domestic competition, and the rising complexity of intelligent vehicles. It concludes that sustainable returns will depend on product renewal, disciplined pricing, channel quality, and the ability to support multiple powertrains and software versions.",
     "lang": "CN",
-    "link": "https://www.surmeta.com/static/documents/reports/automotive-industry-2026-shenmei.pdf"
+    "link": "https://www.surmeta.com/static/documents/reports/automotive-industry-2026-shenmei.pdf",
+    "title_zh": "2026年中国汽车行业洞察研究报告",
+    "keywords_zh": "市场竞争；智能汽车；数字化",
+    "takeaways_zh": "报告考察了增长放缓、国内竞争加剧和智能汽车复杂性上升。结论是可持续回报将取决于产品更新、审慎定价、渠道质量和支撑多种动力总成及软件版本的能力。"
   },
   {
     "date": "2026-09-22",
@@ -346,7 +430,10 @@
     "keywords": "Consumer Value; Brand Perception; Smart Vehicles",
     "takeaways": "The survey finds that Chinese buyers increasingly prioritize technology and usable value over brand heritage, while BEVs and intelligent features are becoming baseline expectations. Automakers must deliver reliable technology and a clear value proposition to remain relevant.",
     "lang": "EN",
-    "link": "https://www.mckinsey.com/cn/our-insights/our-insights/value-is-the-compass-consumers-set-the-pace"
+    "link": "https://www.mckinsey.com/cn/our-insights/our-insights/value-is-the-compass-consumers-set-the-pace",
+    "title_zh": "2026年中国汽车消费者洞察：价值是指南针，消费者定节奏",
+    "keywords_zh": "消费者价值；品牌认知；智能汽车",
+    "takeaways_zh": "麦肯锡调研发现，中国购车者越来越将技术和实用价值置于品牌传承之上，BEV和智能功能正成为基线期望。车企必须提供可靠技术和清晰价值主张才能保持相关性。"
   },
   {
     "date": "2026-09-09",
@@ -358,7 +445,10 @@
     "keywords": "Light Vehicle Forecast; EV Penetration",
     "takeaways": "The report argues that the auto outlook points to stabilization rather than structural volume decline despite weak demand, Chinese competition, and margin pressure. Select companies could recover through restructuring, aftermarket exposure, and cost reduction even without a strong cyclical rebound.",
     "lang": "EN",
-    "link": "https://d3s3shtvds09gm.cloudfront.net/uploads/2026/09/Autos_Hit-the-brakes_Thematic_FINAL-FINAL_090926.pdf"
+    "link": "https://d3s3shtvds09gm.cloudfront.net/uploads/2026/09/Autos_Hit-the-brakes_Thematic_FINAL-FINAL_090926.pdf",
+    "title_zh": "汽车业是否踩刹车过猛？",
+    "keywords_zh": "轻型车预测；电动汽车渗透率",
+    "takeaways_zh": "报告认为汽车前景指向企稳而非结构性销量下滑，尽管需求疲软、中国竞争和利润压力。部分公司可能通过重组、后市场敞口和降本实现复苏，即使没有强劲的周期性反弹。"
   },
   {
     "date": "2026-03-13",
@@ -370,6 +460,9 @@
     "keywords": "Development Speed; Cost Advantage; Product Complexity",
     "takeaways": "Based on cost breakdowns and development-time benchmarks across Chinese and international manufacturers, the study finds that China's advantage is not primarily driven by low labor costs. Faster decisions, parallel hardware and software development, early supplier involvement, localized supply chains and lower product complexity allow Chinese companies to develop vehicles 25-30% faster and at 20-30% lower cost. The report concludes that Western manufacturers cannot close the gap through sourcing or labor-cost measures alone; they need to simplify products, shorten decision-making and redesign development processes around customer-relevant value.",
     "lang": "EN",
-    "link": "https://2936738.fs1.hubspotusercontent-na1.net/hubfs/2936738/07_presse/Roland%20Berger%20Report_China%20Speed.pdf"
+    "link": "https://2936738.fs1.hubspotusercontent-na1.net/hubfs/2936738/07_presse/Roland%20Berger%20Report_China%20Speed.pdf",
+    "title_zh": "中国的成本与速度优势：西方企业的警钟",
+    "keywords_zh": "开发速度；成本优势；产品复杂度",
+    "takeaways_zh": "罗兰贝格基于中外制造商的成本分解和开发时间基准发现，中国的优势主要由低劳动力成本驱动。更快的决策、软硬件并行开发、供应商早期介入、本地化供应链和更低的产品复杂度使中国企业开发车辆快25-30%、成本低20-30%。报告认为西方企业无法仅通过采购或劳动力成本措施缩小差距；需要简化产品、缩短决策链并围绕客户相关价值重新设计开发流程。"
   }
 ]
