@@ -77,21 +77,6 @@
   {
     "date": "2026-12-02",
     "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "26th Global Automotive Executive Survey: Navigating the Next Normal",
-    "source": "KPMG",
-    "keywords": "Automotive Transformation; AI Adoption; Digital Trust; Ecosystem; Geopolitical Risk",
-    "takeaways": "Based on a survey of 775 automotive executives across OEMs, suppliers, dealers and mobility service providers, KPMG finds that 52% of executives see continuous transformation as the industry norm rather than a project with an end date. Only 36% of AI and software plans have moved beyond pilot stage, while 50% believe digital trust will determine winners in the next three years. Only 5% feel fully prepared for geopolitical and regulatory pressures. Value creation from external ecosystems is expected to rise from 30% today to 44% in three years. The report identifies 53 \"front-runners\" that act earlier on the same value shifts, concluding that the gap between leaders and followers is not in seeing the future but in acting earlier.",
-    "lang": "EN",
-    "link": "https://kpmg.com/xx/en/what-we-do/industries/automotive.html",
-    "title_zh": "第26届全球汽车高管调研：驾驭新常态",
-    "keywords_zh": "汽车转型；AI应用；数字信任；生态系统；地缘政治风险",
-    "takeaways_zh": "毕马威基于对775位汽车高管（涵盖整车厂、供应商、经销商和出行服务商）的调研发现，52%的高管认为持续转型已成为行业常态而非有终点的项目。仅36%的AI和软件计划已超越试点阶段，50%认为数字信任将在未来三年决定胜负，仅5%认为自己完全准备好应对地缘政治和监管压力。外部生态系统创造的价值预计从当前的30%升至三年后的44%。报告识别出53家先行者，它们在相同价值转变上行动更早，结论是领先者与追随者的差距不在于看到未来，而在于更早行动。"
-  },
-  {
-    "date": "2026-12-02",
-    "topics": [
       "Vehicle Industry",
       "NEV+Battery"
     ],
@@ -149,6 +134,21 @@
     "title_zh": "2026年新能源零售服务能力研究",
     "keywords_zh": "新能源零售；销售服务；客户体验；直营；经销商网络",
     "takeaways_zh": "该研究基于覆盖42个新能源品牌和渠道体系的1300余次暗访，通过SOP执行率、净服务满意度（NSS）和关键时刻（MOT）评估零售服务能力。直营渠道在SOP执行和客户满意度上优于经销商渠道，但两种模式的MOT达成率均低于45%，表明个性化接待、场景化产品讲解和定制试驾路线仍是薄弱环节。报告认为改进需强化产品知识和需求诊断、对自然进店客户的一致性服务、需求导向试驾，以及通过培训、流程检查、数字化追踪和问责加强门店管理。"
+  },
+  {
+    "date": "2026-11-23",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "26th Global Automotive Executive Survey: Navigating the Next Normal",
+    "source": "KPMG",
+    "keywords": "Automotive Transformation; AI Adoption; Digital Trust; Ecosystem; Geopolitical Risk",
+    "takeaways": "Based on a survey of 775 automotive executives across OEMs, suppliers, dealers and mobility service providers, KPMG finds that 52% of executives see continuous transformation as the industry norm rather than a project with an end date. Only 36% of AI and software plans have moved beyond pilot stage, while 50% believe digital trust will determine winners in the next three years. Only 5% feel fully prepared for geopolitical and regulatory pressures. Value creation from external ecosystems is expected to rise from 30% today to 44% in three years. The report identifies 53 \"front-runners\" that act earlier on the same value shifts, concluding that the gap between leaders and followers is not in seeing the future but in acting earlier.",
+    "lang": "EN",
+    "link": "https://kpmg.com/xx/en/what-we-do/industries/automotive.html",
+    "title_zh": "第26届全球汽车高管调研：驾驭新常态",
+    "keywords_zh": "汽车转型；AI应用；数字信任；生态系统；地缘政治风险",
+    "takeaways_zh": "毕马威基于对775位汽车高管（涵盖整车厂、供应商、经销商和出行服务商）的调研发现，52%的高管认为持续转型已成为行业常态而非有终点的项目。仅36%的AI和软件计划已超越试点阶段，50%认为数字信任将在未来三年决定胜负，仅5%认为自己完全准备好应对地缘政治和监管压力。外部生态系统创造的价值预计从当前的30%升至三年后的44%。报告识别出53家先行者，它们在相同价值转变上行动更早，结论是领先者与追随者的差距不在于看到未来，而在于更早行动。"
   },
   {
     "date": "2026-11-17",
@@ -226,21 +226,6 @@
     "takeaways_zh": "德勤通过考察全球新能源和智能驾驶趋势、新兴海外市场、新型出行生态及本地化要求发现，仅靠产品出口和海外产能扩张已无法支撑可持续增长。中国车企需要从卖车到海外转向在本地运营，结合区域化产品、本地供应链、全生命周期客户服务、数字基础设施和本地化授权团队。"
   },
   {
-    "date": "2026-11-11",
-    "topics": [
-      "Competitors"
-    ],
-    "title": "Ways into the European Market: There Is No Single \"Chinese Way\"",
-    "source": "Deloitte",
-    "keywords": "Chinese OEMs; European Market; Competition",
-    "takeaways": "The report compares how Chinese OEMs enter Europe and finds no single expansion model; strategies differ in positioning, technology, and localization. Long-term success depends on moving from market entry to deeper local integration.",
-    "lang": "EN",
-    "link": "https://www.deloitte.com/de/de/Industries/automotive/research/chinese-oems-in-europe.html",
-    "title_zh": "进入欧洲市场：没有单一的中国模式",
-    "keywords_zh": "中国车企；欧洲市场；竞争",
-    "takeaways_zh": "报告比较了中国车企进入欧洲的不同方式，发现不存在单一扩张模式；各企业在定位、技术和本地化上策略各异。长期成功取决于从市场准入走向更深层次的本地整合。"
-  },
-  {
     "date": "2026-11-06",
     "topics": [
       "Vehicle Industry"
@@ -256,19 +241,19 @@
     "takeaways_zh": "报告考察了汽车产量放缓和利润压力如何重塑供应商行业。结论是拥有聚焦的产品组合、韧性含量和可信降本计划的供应商最有能力跑赢同行。"
   },
   {
-    "date": "2026-11-04",
+    "date": "2026-11-03",
     "topics": [
-      "ICV+ADAS"
+      "Competitors"
     ],
-    "title": "Research Report on In-Vehicle Connectivity Capabilities 2026 (Part I)",
-    "source": "CICV & CAICT",
-    "keywords": "In-Vehicle Connectivity; 5G; Satellite Communication; Connectivity Domain; Multi-Link Integration",
-    "takeaways": "China's in-vehicle 5G penetration is expected to rise from 33.56% in August 2026 to 95% by 2030. As connected functions expand from navigation and remote control to AI cockpits, OTA and driving-data transmission, cellular, satellite and short-range technologies need to work together. The report proposes a centralized connectivity domain to manage communication resources, link switching, security and network coordination, while noting that industry-wide vehicle-level evaluation standards remain incomplete.",
-    "lang": "CN",
-    "link": "https://pdf.dfcfw.com/pdf/H3_AP202611051831434154_1.pdf",
-    "title_zh": "2026年车载通信能力研究报告（上篇）",
-    "keywords_zh": "车载通信；5G；卫星通信；通信域；多链路融合",
-    "takeaways_zh": "中国车载5G渗透率预计从2026年8月的33.56%上升到2030年的95%。随着网联功能从导航和远程控制扩展到AI座舱、OTA和驾驶数据传输，蜂窝、卫星和短距离技术需要协同工作。报告提出集中式通信域来管理通信资源、链路切换、安全和网络协调，同时指出行业级整车评价标准仍不完善。"
+    "title": "Ways into the European Market: There Is No Single \"Chinese Way\"",
+    "source": "Deloitte",
+    "keywords": "Chinese OEMs; European Market; Competition",
+    "takeaways": "The report compares how Chinese OEMs enter Europe and finds no single expansion model; strategies differ in positioning, technology, and localization. Long-term success depends on moving from market entry to deeper local integration.",
+    "lang": "EN",
+    "link": "https://www.deloitte.com/de/de/Industries/automotive/research/chinese-oems-in-europe.html",
+    "title_zh": "进入欧洲市场：没有单一的中国模式",
+    "keywords_zh": "中国车企；欧洲市场；竞争",
+    "takeaways_zh": "报告比较了中国车企进入欧洲的不同方式，发现不存在单一扩张模式；各企业在定位、技术和本地化上策略各异。长期成功取决于从市场准入走向更深层次的本地整合。"
   },
   {
     "date": "2026-11-03",
@@ -299,6 +284,21 @@
     "title_zh": "保护汽车利润率免受电子元件通胀侵蚀",
     "keywords_zh": "AI数据中心；汽车电子；成本压力",
     "takeaways_zh": "罗兰贝格评估了电子元件通胀如何抬高车辆成本并挤压利润率。车企应当挑战供应商涨价要求、重新设计零部件、多元化采购，而非被动吸收价格上涨。"
+  },
+  {
+    "date": "2026-10-29",
+    "topics": [
+      "ICV+ADAS"
+    ],
+    "title": "Research Report on In-Vehicle Connectivity Capabilities 2026 (Part I)",
+    "source": "CICV & CAICT",
+    "keywords": "In-Vehicle Connectivity; 5G; Satellite Communication; Connectivity Domain; Multi-Link Integration",
+    "takeaways": "China's in-vehicle 5G penetration is expected to rise from 33.56% in August 2026 to 95% by 2030. As connected functions expand from navigation and remote control to AI cockpits, OTA and driving-data transmission, cellular, satellite and short-range technologies need to work together. The report proposes a centralized connectivity domain to manage communication resources, link switching, security and network coordination, while noting that industry-wide vehicle-level evaluation standards remain incomplete.",
+    "lang": "CN",
+    "link": "https://pdf.dfcfw.com/pdf/H3_AP202611051831434154_1.pdf",
+    "title_zh": "2026年车载通信能力研究报告（上篇）",
+    "keywords_zh": "车载通信；5G；卫星通信；通信域；多链路融合",
+    "takeaways_zh": "中国车载5G渗透率预计从2026年8月的33.56%上升到2030年的95%。随着网联功能从导航和远程控制扩展到AI座舱、OTA和驾驶数据传输，蜂窝、卫星和短距离技术需要协同工作。报告提出集中式通信域来管理通信资源、链路切换、安全和网络协调，同时指出行业级整车评价标准仍不完善。"
   },
   {
     "date": "2026-10-29",
@@ -361,21 +361,6 @@
     "takeaways_zh": "同济大学分析认为，欧盟价格承诺机制可使符合条件的中国BEV免征反补贴税，前提是企业满足最低进口价格和合规要求。报告将其视为本地化生产建立前的过渡方案。中国车企应协调出口与本地化计划，加强渠道级价格管理，将竞争从低价转向产品和服务价值。"
   },
   {
-    "date": "2026-10-15",
-    "topics": [
-      "NEV+Battery"
-    ],
-    "title": "New Energy Vehicle Big Data Tracking Research Report (2025-2026)",
-    "source": "Beijing Institute of Technology; National Engineering Research Center for Electric Vehicles",
-    "keywords": "Private NEV Users; Charging Behavior",
-    "takeaways": "The report uses vehicle and charging data to show that private NEV users with similar budgets have very different mobility needs. Product range, battery size, fast charging, and home-charging services should be tailored to actual usage rather than price segment alone.",
-    "lang": "CN",
-    "link": "https://www.vzkoo.com/read/1191355750130001077e6a391a55.html",
-    "title_zh": "新能源汽车大数据跟踪研究报告（2025-2026）",
-    "keywords_zh": "私人新能源用户；充电行为",
-    "takeaways_zh": "北京理工大学利用车辆和充电数据发现，预算相似的私人新能源用户出行需求差异很大。产品续航、电池容量、快充和家充服务应根据实际使用而非仅按价格段定制。"
-  },
-  {
     "date": "2026-10-13",
     "topics": [
       "Macro Economy"
@@ -391,7 +376,22 @@
     "takeaways_zh": "国际货币基金组织发现，全球增长保持韧性但日益不均衡，通胀上升且政策缓冲收窄。决策者应重建财政空间、维护稳定、使用定向支持而非广泛价格管控。"
   },
   {
-    "date": "2026-10-07",
+    "date": "2026-10-10",
+    "topics": [
+      "NEV+Battery"
+    ],
+    "title": "New Energy Vehicle Big Data Tracking Research Report (2025-2026)",
+    "source": "Beijing Institute of Technology; National Engineering Research Center for Electric Vehicles",
+    "keywords": "Private NEV Users; Charging Behavior",
+    "takeaways": "The report uses vehicle and charging data to show that private NEV users with similar budgets have very different mobility needs. Product range, battery size, fast charging, and home-charging services should be tailored to actual usage rather than price segment alone.",
+    "lang": "CN",
+    "link": "https://www.vzkoo.com/read/1191355750130001077e6a391a55.html",
+    "title_zh": "新能源汽车大数据跟踪研究报告（2025-2026）",
+    "keywords_zh": "私人新能源用户；充电行为",
+    "takeaways_zh": "北京理工大学利用车辆和充电数据发现，预算相似的私人新能源用户出行需求差异很大。产品续航、电池容量、快充和家充服务应根据实际使用而非仅按价格段定制。"
+  },
+  {
+    "date": "2026-10-06",
     "topics": [
       "Vehicle Industry"
     ],
