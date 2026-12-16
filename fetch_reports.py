@@ -91,7 +91,24 @@ AUTHORITY_DOMAINS = {
     "iea.org": "IEA",
     "oica.org": "OICA",
     "cpcaauto.com": "乘联会",
+    # --- China automotive research firms ---
+    "landroads.com": "杰兰路 (LandRoads)",
 }
+
+# WeChat official account __biz IDs that count as authority sources.
+# These are matched on the URL (not domain) so we don't whitelist ALL WeChat posts.
+WECHAT_BIZ_AUTHORS = {
+    "MzI0MjY1OTExNw==": "杰兰路 (LandRoads)",  # 杰兰路 / LandRoads 官方公众号
+}
+
+# Third-party reposts (e.g. Weibo accounts) that faithfully reproduce a
+# LandRoads report are also acceptable. A Weibo link is ONLY accepted when its
+# title/snippet clearly mentions 杰兰路 / LandRoads, so random Weibo posts are
+# never swept in. Weibo titles rarely look like formal report titles, so these
+# reposts are exempt from the strict looks_like_report() title heuristic.
+REPOST_SOURCE_KEYWORDS = ["杰兰路", "landroads", "landroad"]
+WEIBO_DOMAINS = ("weibo.com", "weibo.cn")
+REPOST_SOURCE_NAME = "杰兰路 (LandRoads)"
 
 # Keyword matrix for web-wide discovery (DuckDuckGo HTML, free, no API key).
 SEARCH_QUERIES = [
@@ -107,6 +124,12 @@ SEARCH_QUERIES = [
     "新能源汽车 研究报告 2026 pdf",
     "动力电池 行业研究报告 2026",
     "汽车出口 研究报告 2026",
+    # --- 杰兰路 / LandRoads (auto market research, publishes on WeChat) ---
+    "杰兰路 研究报告 2026",
+    "杰兰路 新能源汽车 售后 研究",
+    "杰兰路 LandRoads 汽车 研究",
+    "site:weibo.com 杰兰路 报告 2026",
+    "site:weibo.com 杰兰路 新能源汽车 研究",
 ]
 
 # A result is kept only if its title/URL looks like a formal report.
@@ -582,10 +605,41 @@ def authority_name(url):
     host = _domain_of(url)
     if not host:
         return None
+    # WeChat official accounts are identified by their unique __biz parameter,
+    # so we can accept e.g. 杰兰路 posts without whitelisting every WeChat URL.
+    if host.endswith("weixin.qq.com"):
+        for biz, name in WECHAT_BIZ_AUTHORS.items():
+            if biz in url:
+                return name
+        return None
     for domain, name in AUTHORITY_DOMAINS.items():
         if host == domain or host.endswith("." + domain):
             return name
     return None
+
+
+def authority_for_report(url, title="", snippet=""):
+    """Resolve a search result's source, including third-party reposts.
+
+    Extends authority_name() with one targeted rule: a Weibo post whose
+    title/snippet clearly references 杰兰路/LandRoads counts as a LandRoads
+    report repost. Unrelated Weibo posts are still rejected.
+    """
+    org = authority_name(url)
+    if org:
+        return org
+    host = _domain_of(url)
+    if not host:
+        return None
+    if any(host == d or host.endswith("." + d) for d in WEIBO_DOMAINS):
+        ctx = (title + " " + snippet).lower()
+        if any(k.lower() in ctx for k in REPOST_SOURCE_KEYWORDS):
+            return REPOST_SOURCE_NAME
+    return None
+
+
+def is_repost_source(org):
+    return org == REPOST_SOURCE_NAME
 
 
 def looks_like_report(title, url=""):
@@ -708,8 +762,10 @@ def keyword_to_reports(keyword, max_results=20):
     for title, link, snippet in raw:
         if len(title) < 12 or not link:
             continue
-        org = authority_name(link)
-        if not org or not looks_like_report(title, link) or link in seen:
+        org = authority_for_report(link, title, snippet)
+        # Weibo reposts skip the strict formal-title heuristic: their titles are
+        # written by third-party accounts, not the research firm itself.
+        if not org or (not is_repost_source(org) and not looks_like_report(title, link)) or link in seen:
             continue
         seen.add(link)
         date = _search_date(snippet + " " + link)
@@ -760,6 +816,10 @@ def crawl_copilot_web_search():
     today = datetime.now().strftime("%Y-%m-%d")
     cutoff = (datetime.now() - timedelta(days=DAYS_BACK)).strftime("%Y-%m-%d")
     domains = ", ".join(sorted({d for d in AUTHORITY_DOMAINS}))
+    wechat_sources = "; ".join(
+        f"{name} (WeChat official account, URL contains __biz={biz})"
+        for biz, name in WECHAT_BIZ_AUTHORS.items()
+    )
 
     prompt = f"""You are an automotive industry research analyst. Today is {today}.
 
@@ -767,6 +827,12 @@ Use your web_search tool to find the LATEST automotive industry research reports
 
 Only accept reports from these authority sources (their official domains):
 {domains}
+
+Also accept reports from these WeChat official-account publishers (their article URLs contain the given __biz id):
+{wechat_sources}
+For 杰兰路/LandRoads, search terms include "杰兰路" and "LandRoads"; their reports cover NEV brand health, after-sales service capability, and critical-parts cost studies. Their article links are on mp.weixin.qq.com with __biz=MzI0MjY1OTExNw==.
+
+Also accept detailed third-party reposts of 杰兰路/LandRoads reports on Weibo (weibo.com or weibo.cn) — articles by other accounts that faithfully reproduce a LandRoads report. Include them ONLY when the title or content clearly mentions "杰兰路" or "LandRoads"; ignore unrelated Weibo posts. Set their source to "杰兰路 (LandRoads)".
 
 Focus topics: China automotive, new energy vehicles (NEV), batteries, auto exports/overseas, intelligent connected vehicles.
 
@@ -824,7 +890,9 @@ RULES:
             continue
         link = str(it.get("link", "")).strip()
         title = str(it.get("title", "")).strip()
-        org = authority_name(link)  # whitelist check guards against hallucinated URLs
+        # Whitelist check guards against hallucinated URLs; reposts are resolved
+        # from the title/takeaways context (Weibo links + 杰兰路 keyword).
+        org = authority_for_report(link, title, str(it.get("takeaways", "")) + " " + str(it.get("title_zh", "")))
         if not link or not title or len(title) < 10 or not org:
             continue
         date = normalize_date(str(it.get("date", "")))
