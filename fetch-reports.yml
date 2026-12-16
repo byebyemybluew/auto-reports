@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      copilot-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,11 +22,21 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Run crawler
+      - name: Run crawler with Copilot AI
         run: python fetch_reports.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Commit and push
         run: |
