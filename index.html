@@ -105,6 +105,12 @@ header {
 .header-title-group { display: flex; flex-direction: column; gap: 2px; }
 .header-title { font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; }
 .header-meta { font-size: 11px; font-weight: 400; color: #94a3b8; letter-spacing: 0; }
+.sync-badge { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0; border: 1px solid transparent; }
+.sync-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; box-shadow: 0 0 0 3px rgba(0,0,0,0.04); }
+.sync-badge.sb-on { color: #15803d; background: #dcfce7; border-color: #bbf7d0; }
+.sync-badge.sb-syncing { color: #1d4ed8; background: #dbeafe; border-color: #bfdbfe; }
+.sync-badge.sb-error { color: #b91c1c; background: #fee2e2; border-color: #fecaca; }
+.sync-badge.sb-off { color: #64748b; background: #f1f5f9; border-color: #e2e8f0; }
 .header-right { display: flex; align-items: center; gap: 10px; }
 .header-btn {
   padding: 6px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
@@ -508,6 +514,7 @@ header {
       <div class="header-inner">
         <div class="header-title-group">
           <div class="header-title" data-i18n="title">Automotive Industry Research Reports</div>
+          <span class="sync-badge syncing" id="syncBadge">Syncing…</span>
           <div class="header-meta" id="headerMeta"></div>
         </div>
         <div class="header-right">
@@ -1017,7 +1024,7 @@ let lastRemoteUpdated = null;
 let syncDirty = false;
 let applyingRemote = false;
 let pushTimer = null;
-let syncStateText = '';
+let syncStateKind = 'syncing'; // 'on' | 'syncing' | 'error' | 'off'
 
 const SHARED_KEYS_EXACT = ['hidden-reports', 'purged-reports', 'user-reports'];
 function isSharedKey(k) {
@@ -1057,9 +1064,26 @@ function syncHeaders() {
     'Content-Type': 'application/json'
   };
 }
+// text/isErr kept for backward compatibility with existing call sites; the
+// canonical state is syncStateKind derived from isErr + which i18n string was passed.
 function setSyncStatus(text, isErr) {
-  syncStateText = text || '';
-  renderMeta();
+  const t = i18n[currentLang] || i18n.en;
+  if (!syncEnabled) syncStateKind = 'off';
+  else if (isErr) syncStateKind = 'error';
+  else if (text === t.syncOn) syncStateKind = 'on';
+  else if (text === t.syncing) syncStateKind = 'syncing';
+  else syncStateKind = 'syncing';
+  renderSyncBadge();
+}
+// Standalone, always-visible sync badge directly under the title.
+function renderSyncBadge() {
+  const el = document.getElementById('syncBadge');
+  if (!el) return;
+  const t = i18n[currentLang] || i18n.en;
+  const kind = syncEnabled ? syncStateKind : 'off';
+  const label = { on: t.syncOn, syncing: t.syncing, error: t.syncError, off: t.syncOff }[kind] || t.syncOff;
+  el.className = 'sync-badge sb-' + kind;
+  el.textContent = label;
 }
 async function pushState() {
   if (!syncEnabled || applyingRemote) return;
@@ -1285,7 +1309,6 @@ function renderMeta() {
   if (siteMeta.last_checked && siteMeta.last_checked !== siteMeta.last_updated) {
     text += '  ·  ' + t.lastChecked + ': ' + siteMeta.last_checked.replace(/-/g, '/');
   }
-  if (syncStateText) text += '  ·  ' + syncStateText;
   el.textContent = text;
 }
 async function loadMeta() {
@@ -1303,6 +1326,7 @@ async function loadReports() {
     // Pull the shared cloud state first so every device/user sees the same
     // notes, links, topics, statuses, takeaways and recycle bin.
     if (syncEnabled) {
+      setSyncStatus(i18n[currentLang].syncing, false);
       await pullState(true);
       // First-ever run: if cloud table is empty but this browser already has
       // local edits, seed the cloud with them so nothing is lost.
@@ -1311,6 +1335,11 @@ async function loadReports() {
         setSyncStatus(i18n[currentLang].syncing, false);
         await pushState();
       }
+      // pullState/pushState set the final status; ensure the badge reflects
+      // a successful connection even when the cloud table was simply empty.
+      if (syncStateKind === 'syncing') setSyncStatus(i18n[currentLang].syncOn, false);
+    } else {
+      setSyncStatus(i18n[currentLang].syncOff, false);
     }
     const response = await fetch('reports.json');
     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -1379,6 +1408,7 @@ function setLang(lang) {
     });
   });
   renderMeta();
+  renderSyncBadge();
   renderReports();
 }
 
