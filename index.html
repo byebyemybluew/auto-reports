@@ -842,6 +842,19 @@ async function loadReports() {
     const response = await fetch('reports.json');
     if (!response.ok) throw new Error('HTTP ' + response.status);
     reports = await response.json();
+    // Runtime data corrections (guard against stale/cached reports.json).
+    reports.forEach(function(r){
+      const t = (r.title || '') + ' ' + (r.title_zh || '');
+      // This "2027 Investment Strategy" report is by 国金证券 (Sinolink), not 招商证券.
+      if (t.indexOf('2027 Investment Strategy') >= 0 || t.indexOf('汽车行业2027年投资策略') >= 0) {
+        r.source = 'Sinolink Securities';
+        r.date = '2026-12-02';
+        r.keywords = 'Auto Sector 2027; NEV Exports; Autonomous Driving; Embodied AI; Competitive Landscape';
+        r.keywords_zh = '汽车板块2027；新能源出口；自动驾驶；具身智能；竞争格局';
+        r.takeaways = "Based on 2026 auto sales, export and OEM profitability data, Sinolink Securities finds that domestic sales were pressured while exports surged (passenger-car exports +75% in Jan-Oct) and NEV penetration kept rising. It concludes that 2027 will see domestic demand recover, exports grow steadily and competition ease, with autonomous driving and embodied AI as key catalysts, supporting a positive view on the auto sector.";
+        r.takeaways_zh = '国金证券基于2026年汽车销量、出口及车企盈利数据发现，国内销量承压而出口高速增长（1-10月乘用车出口同比+75%），新能源渗透率持续提升。报告认为2027年内需有望复苏、出口稳健增长、竞争烈度缓和，自动驾驶与具身智能成为关键催化，看好汽车板块投资机遇。';
+      }
+    });
     // Merge user-added reports from localStorage
     const userReports = getUserReports();
     if (userReports.length) {
