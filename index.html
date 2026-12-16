@@ -624,7 +624,7 @@ const i18n = {
     displayText: 'Text to display',
     displayTextHint: 'e.g. View PDF / Open in shared drive',
     address: 'Address',
-    addressHint: 'Paste a local path (D:\\...) or a web link (https://...). Clicking the link copies this address.',
+    addressHint: 'Paste a web link (https://...) to OPEN it on click, or a local path (D:\\...) / UNC (\\\\server\\...) to COPY it on click. Browsers cannot open local files directly.',
     chooseFile: 'Choose File...',
     saveLink: 'Save',
     cancelLink: 'Cancel',
@@ -706,7 +706,7 @@ const i18n = {
     displayText: '显示文字',
     displayTextHint: '例如：查看PDF / 打开共享盘文件',
     address: '链接地址',
-    addressHint: '粘贴本地路径（D:\\...）或网址（https://...）。点击链接会复制该地址。',
+    addressHint: '填网址（https://...）→ 点击直接打开；填本地路径（D:\\...）或共享盘路径（\\\\服务器\\...）→ 点击复制地址。浏览器无法直接打开本地文件，只能复制。',
     chooseFile: '选择文件...',
     saveLink: '保存',
     cancelLink: '取消',
@@ -1291,7 +1291,7 @@ function renderFilePath(rid) {
   if (fl.url) {
     const display = fl.text || fl.url;
     return label +
-      `<span class="filepath-link" id="fpl-${rid}" title="${escapeHtml(fl.url)}" onclick="copyFilePath('${rid}')">${escapeHtml(display)}</span>` +
+      `<span class="filepath-link" id="fpl-${rid}" title="${escapeHtml(fl.url)}" onclick="clickFilePath('${rid}')">${escapeHtml(display)}</span>` +
       `<button class="filepath-btn" onclick="openFileLinkModal('${rid}')" title="Edit">✎</button>`;
   }
   return label +
@@ -1369,9 +1369,22 @@ function saveFileLink() {
   const row = document.getElementById('fpr-' + rid);
   if (row) row.innerHTML = renderFilePath(rid);
 }
-function copyFilePath(rid) {
+// Smart click: web addresses open in a new tab; local/UNC paths are copied to clipboard.
+function isWebUrl(url) {
+  return /^https?:\/\//i.test(url.trim());
+}
+function clickFilePath(rid) {
   const fl = getFileLink(rid);
   if (!fl.url) { openFileLinkModal(rid); return; }
+  const url = fl.url.trim();
+
+  // Web link -> open directly in a new tab
+  if (isWebUrl(url)) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  // Local / UNC path -> browsers cannot open it, so copy it
   const done = () => {
     const el = document.getElementById('fpl-' + rid);
     if (el) {
@@ -1382,9 +1395,9 @@ function copyFilePath(rid) {
     }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(fl.url).then(done).catch(() => fallbackCopy(fl.url, done));
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
   } else {
-    fallbackCopy(fl.url, done);
+    fallbackCopy(url, done);
   }
 }
 function fallbackCopy(text, cb) {
