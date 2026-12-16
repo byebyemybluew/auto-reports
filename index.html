@@ -252,6 +252,30 @@ header {
 }
 .report-link:hover { background: var(--accent-light); text-decoration: underline; border-color: var(--accent); }
 
+/* ===== File path ===== */
+.filepath-row { margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.filepath-label { font-size: 13px; color: var(--text); font-weight: 500; white-space: nowrap; }
+.filepath-value {
+  font-size: 13px; color: var(--text-secondary); word-break: break-all;
+  font-family: 'SF Mono', 'Fira Code', monospace; padding: 6px 10px;
+  background: var(--bg); border-radius: 6px; border: 1px dashed var(--border);
+  flex: 1; min-width: 120px;
+}
+.filepath-value.empty { color: var(--text-light); font-family: inherit; }
+.filepath-input {
+  font-size: 13px; color: var(--text); word-break: break-all; padding: 6px 10px;
+  background: var(--card-bg); border: 1px solid var(--accent); border-radius: 6px;
+  font-family: 'SF Mono', 'Fira Code', monospace; flex: 1; min-width: 140px;
+}
+.filepath-input:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-light); }
+.filepath-btn {
+  font-size: 12px; cursor: pointer; padding: 6px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--card-bg); color: var(--text-secondary);
+  white-space: nowrap; transition: all 0.2s;
+}
+.filepath-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.filepath-btn.copied { color: var(--tag-nev); border-color: var(--tag-nev); }
+
 /* ===== Notes ===== */
 .report-notes { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
 .notes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -560,6 +584,10 @@ const i18n = {
     source: 'Source',
     keywords: 'Keywords',
     link: 'Link',
+    filePath: 'File Path',
+    filePlaceholder: 'Click to add a local/shared file path, e.g. D:\\Research\\report.pdf',
+    copyPath: 'Copy',
+    copied: 'Copied',
     noResults: 'No matching reports found',
     noTimeResults: 'No reports in this period. Try expanding the time range.',
     exportNotes: 'Export Notes',
@@ -625,6 +653,10 @@ const i18n = {
     source: '来源',
     keywords: '关键词',
     link: '链接',
+    filePath: '文件路径',
+    filePlaceholder: '点击添加本地/共享盘路径，如 D:\\报告\\report.pdf',
+    copyPath: '复制',
+    copied: '已复制',
     noResults: '未找到匹配的报告',
     noTimeResults: '该时间段内暂无报告，请尝试扩大时间范围',
     exportNotes: '导出备注',
@@ -701,6 +733,62 @@ const topicCssClass = {
   'Macro Economy': 'tp-macro',
   'Other Relevant Industry': 'tp-other'
 };
+
+// ===== Source organization name: EN -> ZH =====
+const sourceZh = {
+  'China Merchants Securities': '招商证券',
+  'Soochow Securities': '东吴证券',
+  "Hua'an Securities": '华安证券',
+  'McKinsey & Company': '麦肯锡',
+  'CMB International Global Markets': '招银国际',
+  'BCG / ACEA': 'BCG / 欧洲汽车工业协会',
+  'Sinolink Securities': '国金证券',
+  'HKUST Li & Fung Supply Chain Institute': '香港科技大学利丰供应链研究院',
+  'Landroads': 'Landroads',
+  'KPMG': '毕马威',
+  'AT Think Tank': 'AT智库',
+  'Morgan Stanley': '摩根士丹利',
+  'China Chain Store & Franchise Association (CCFA)': '中国连锁经营协会（CCFA）',
+  'ICIS': 'ICIS（安迅思）',
+  'Deloitte': '德勤',
+  'Bain & Company': '贝恩',
+  '36Kr Research Institute': '36氪研究院',
+  'Roland Berger': '罗兰贝格',
+  'CICV & CAICT': '中国智能网联汽车产业创新联盟 & 中国信通院',
+  'Autohome': '汽车之家',
+  'ICCT': '国际清洁交通委员会（ICCT）',
+  'MIIT Equipment Industry Development Center': '工信部装备工业发展中心',
+  'Tongji University School of Automotive Studies': '同济大学汽车学院',
+  'IMF': '国际货币基金组织（IMF）',
+  'Beijing Institute of Technology; National Engineering Research Center for Electric Vehicles': '北京理工大学 & 国家电动车辆工程研究中心',
+  'Shanghai Shenmei Information Technology Co., Ltd.': '上海申美信息技术有限公司',
+  'Edison': '爱迪生（Edison）',
+  'Goldman Sachs': '高盛',
+  'JPMorgan Chase': '摩根大通',
+  'UBS': '瑞银',
+  'PwC': '普华永道',
+  'EY': '安永',
+  'Accenture': '埃森哲',
+  'Bain': '贝恩',
+  'BCG': 'BCG（波士顿咨询）',
+  'AlixPartners': '艾睿铂',
+  'Oliver Wyman': '奥纬咨询',
+  'HSBC': '汇丰',
+  'Citi': '花旗',
+  'Bank of America': '美国银行',
+  'Barclays': '巴克莱',
+  'Deutsche Bank': '德意志银行',
+  'BlackRock': '贝莱德',
+  'CICC': '中金公司',
+  'East Money': '东方财富',
+  'CAAM (中汽协)': '中国汽车工业协会（中汽协）',
+  'ACEA': '欧洲汽车工业协会（ACEA）',
+  'IEA': '国际能源署（IEA）'
+};
+function sourceName(src) {
+  if (currentLang === 'zh') return sourceZh[src] || src;
+  return src;
+}
 
 let currentLang = 'en';
 let currentTopic = 'all';
@@ -899,7 +987,7 @@ function renderReports() {
     const tid = 'tk-' + i;
     const title = L(r, 'title');
     const keywords = L(r, 'keywords');
-    const savedTk = getSavedTakeaways(rid);
+    const savedTk = getSavedTakeaways(rid, currentLang);
     const tkContent = savedTk !== null ? savedTk : L(r, 'takeaways');
     const isEdited = savedTk !== null;
 
@@ -919,7 +1007,7 @@ function renderReports() {
       </div>
       <div class="report-title">${title}</div>
       <div class="report-meta">
-        <span><strong>${i18n[currentLang].source}:</strong> ${r.source}</span>
+        <span><strong>${i18n[currentLang].source}:</strong> ${sourceName(r.source)}</span>
         <span class="report-lang ${r.lang}">${r.lang}</span>
         ${r.userAdded ? `<span class="user-badge">${i18n[currentLang].userAdded}</span>` : ''}
         ${isEdited ? `<span class="edit-badge visible">${i18n[currentLang].editedLocally}</span>` : ''}
@@ -942,6 +1030,7 @@ function renderReports() {
         <span class="report-link-label">${i18n[currentLang].link}:</span>
         <a class="report-link" href="${r.link}" target="_blank" rel="noopener noreferrer">${r.link}</a>
       </div>
+      <div class="filepath-row" id="fpr-${rid}">${renderFilePath(rid)}</div>
       <div class="report-notes">
         <div class="notes-header">
           <span class="notes-label">${i18n[currentLang].notesLabel}</span>
@@ -991,7 +1080,8 @@ function toggleEditMode(id) {
 function saveTakeaways(id, rid) {
   const el = document.getElementById(id);
   const toolbar = document.getElementById('tb-' + id);
-  localStorage.setItem('report-takeaways-' + rid, el.innerHTML);
+  // Store per-language: English edits no longer overwrite the Chinese version.
+  localStorage.setItem('report-takeaways-' + rid + '-' + currentLang, el.innerHTML);
   el.classList.remove('editing');
   el.contentEditable = 'false';
   toolbar.classList.remove('visible');
@@ -999,11 +1089,67 @@ function saveTakeaways(id, rid) {
   renderReports();
 }
 
-function getSavedTakeaways(rid) {
+function getSavedTakeaways(rid, lang) {
+  const l = lang || currentLang;
   try {
-    const v = localStorage.getItem('report-takeaways-' + rid);
+    // New per-language key first; fall back to legacy unscoped key for old data.
+    let v = localStorage.getItem('report-takeaways-' + rid + '-' + l);
+    if (v === null) v = localStorage.getItem('report-takeaways-' + rid);
     return v !== null ? v : null;
   } catch(e) { return null; }
+}
+
+// ===== File path (local/shared drive path, stored per report) =====
+function getFilePath(rid) {
+  try { return localStorage.getItem('report-filepath-' + rid) || ''; }
+  catch(e) { return ''; }
+}
+function renderFilePath(rid) {
+  const val = getFilePath(rid);
+  const label = `<span class="filepath-label">📁 ${i18n[currentLang].filePath}:</span>`;
+  if (val) {
+    return label +
+      `<span class="filepath-value" title="${escapeHtml(val)}">${escapeHtml(val)}</span>` +
+      `<button class="filepath-btn" id="fpc-${rid}" onclick="copyFilePath('${rid}')">${i18n[currentLang].copyPath}</button>` +
+      `<button class="filepath-btn" onclick="editFilePath('${rid}')" title="Edit">✎</button>`;
+  }
+  return label +
+    `<span class="filepath-value empty" onclick="editFilePath('${rid}')" style="cursor:pointer;">${i18n[currentLang].filePlaceholder}</span>`;
+}
+function editFilePath(rid) {
+  const current = getFilePath(rid);
+  const val = window.prompt(i18n[currentLang].filePath + ':', current);
+  if (val === null) return; // cancelled
+  try {
+    if (val.trim()) localStorage.setItem('report-filepath-' + rid, val.trim());
+    else localStorage.removeItem('report-filepath-' + rid);
+  } catch(e) {}
+  const row = document.getElementById('fpr-' + rid);
+  if (row) row.innerHTML = renderFilePath(rid);
+}
+function copyFilePath(rid) {
+  const val = getFilePath(rid);
+  if (!val) { editFilePath(rid); return; }
+  const done = () => {
+    const btn = document.getElementById('fpc-' + rid);
+    if (btn) {
+      btn.textContent = i18n[currentLang].copied;
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = i18n[currentLang].copyPath; btn.classList.remove('copied'); }, 1800);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(done).catch(() => fallbackCopy(val, done));
+  } else {
+    fallbackCopy(val, done);
+  }
+}
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e) {}
+  document.body.removeChild(ta);
 }
 
 // ===== Highlight =====
@@ -1070,9 +1216,11 @@ function exportNotes() {
   reports.forEach(r => {
     const id = getReportId(r);
     const note = getNote(id);
-    const tk = getSavedTakeaways(id);
-    if (note || tk) {
-      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tk };
+    const tkEn = getSavedTakeaways(id, 'en');
+    const tkZh = getSavedTakeaways(id, 'zh');
+    const fp = getFilePath(id);
+    if (note || tkEn !== null || tkZh !== null || fp) {
+      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, filePath: fp };
       count++;
     }
   });
@@ -1095,7 +1243,9 @@ function importNotes(file) {
         if (typeof val === 'string') { localStorage.setItem('report-note-' + id, val); count++; }
         else {
           if (val.note) { localStorage.setItem('report-note-' + id, val.note); count++; }
-          if (val.takeaways) { localStorage.setItem('report-takeaways-' + id, val.takeaways); count++; }
+          if (val.takeaways) { localStorage.setItem('report-takeaways-' + id + '-en', val.takeaways); count++; }
+          if (val.takeaways_zh) { localStorage.setItem('report-takeaways-' + id + '-zh', val.takeaways_zh); count++; }
+          if (val.filePath) { localStorage.setItem('report-filepath-' + id, val.filePath); count++; }
         }
       });
       renderReports();
