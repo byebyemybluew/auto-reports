@@ -621,8 +621,6 @@ const i18n = {
     copyPath: 'Copy',
     copied: 'Copied',
     linkDialogTitle: 'Insert File Link',
-    displayText: 'Text to display',
-    displayTextHint: 'e.g. View PDF / Open in shared drive',
     address: 'Address',
     addressHint: 'Paste a web link (https://...) to OPEN it on click, or a local path (D:\\...) / UNC (\\\\server\\...) to COPY it on click. Browsers cannot open local files directly.',
     chooseFile: 'Choose File...',
@@ -703,8 +701,6 @@ const i18n = {
     copyPath: '复制',
     copied: '已复制',
     linkDialogTitle: '插入文件链接',
-    displayText: '显示文字',
-    displayTextHint: '例如：查看PDF / 打开共享盘文件',
     address: '链接地址',
     addressHint: '填网址（https://...）→ 点击直接打开；填本地路径（D:\\...）或共享盘路径（\\\\服务器\\...）→ 点击复制地址。浏览器无法直接打开本地文件，只能复制。',
     chooseFile: '选择文件...',
@@ -1308,9 +1304,7 @@ function openFileLinkModal(rid) {
     modal.innerHTML =
       '<div class="flink-dialog">' +
         '<h3 id="flinkTitle"></h3>' +
-        '<div class="flink-field"><label id="flinkLblText"></label>' +
-          '<input type="text" id="flinkText" />' +
-          '<div class="flink-hint" id="flinkHintText"></div></div>' +
+        '<input type="hidden" id="flinkTextHidden" />' +
         '<div class="flink-field"><label id="flinkLblUrl"></label>' +
           '<div class="flink-path-row"><input type="text" id="flinkUrl" />' +
           '<button class="filepath-btn" id="flinkChoose" onclick="document.getElementById(\'flinkFileInput\').click()"></button></div>' +
@@ -1325,14 +1319,12 @@ function openFileLinkModal(rid) {
     modal.addEventListener('click', function(e){ if (e.target === modal) closeFileLinkModal(); });
   }
   document.getElementById('flinkTitle').textContent = i.linkDialogTitle;
-  document.getElementById('flinkLblText').textContent = i.displayText;
-  document.getElementById('flinkHintText').textContent = i.displayTextHint;
   document.getElementById('flinkLblUrl').textContent = i.address;
   document.getElementById('flinkHintUrl').textContent = i.addressHint;
   document.getElementById('flinkChoose').textContent = i.chooseFile;
   document.getElementById('flinkCancel').textContent = i.cancelLink;
   document.getElementById('flinkSave').textContent = i.saveLink;
-  document.getElementById('flinkText').value = fl.text;
+  document.getElementById('flinkTextHidden').value = fl.text;
   document.getElementById('flinkUrl').value = fl.url;
   modal.setAttribute('data-rid', rid);
   modal.classList.add('visible');
@@ -1343,17 +1335,18 @@ function closeFileLinkModal() {
 }
 function onFileChosen(input) {
   // Browsers hide the full local path; we can only read the file name.
-  // Fill it as the display text so the link reads like "View <filename>".
+  // Store it as the display label (no visible text field anymore).
   if (input.files && input.files[0]) {
     const name = input.files[0].name;
-    const textField = document.getElementById('flinkText');
-    if (textField && !textField.value.trim()) textField.value = '📄 ' + name;
+    const hidden = document.getElementById('flinkTextHidden');
+    if (hidden && !hidden.value.trim()) hidden.value = '📄 ' + name;
   }
 }
 function saveFileLink() {
   const modal = document.getElementById('flinkModal');
   const rid = modal.getAttribute('data-rid');
-  const text = document.getElementById('flinkText').value.trim();
+  const textEl = document.getElementById('flinkTextHidden');
+  const text = textEl ? textEl.value.trim() : '';
   const url = document.getElementById('flinkUrl').value.trim();
   try {
     if (url) {
