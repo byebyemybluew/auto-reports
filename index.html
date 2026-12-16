@@ -621,6 +621,8 @@ const i18n = {
     copyPath: 'Copy',
     copied: 'Copied',
     linkDialogTitle: 'Insert File Link',
+    reportLinkTitle: 'Edit Report Link',
+    resetLink: 'Reset to original',
     address: 'Address',
     addressHint: 'Paste a web link (https://...) to OPEN it on click, or a local path (D:\\...) / UNC (\\\\server\\...) to COPY it on click. Browsers cannot open local files directly.',
     chooseFile: 'Choose File...',
@@ -701,6 +703,8 @@ const i18n = {
     copyPath: '复制',
     copied: '已复制',
     linkDialogTitle: '插入文件链接',
+    reportLinkTitle: '编辑报告链接',
+    resetLink: '恢复原始链接',
     address: '链接地址',
     addressHint: '填网址（https://...）→ 点击直接打开；填本地路径（D:\\...）或共享盘路径（\\\\服务器\\...）→ 点击复制地址。浏览器无法直接打开本地文件，只能复制。',
     chooseFile: '选择文件...',
@@ -1090,7 +1094,7 @@ function renderReports() {
       </div>
       <div style="margin-top:10px;">
         <span class="report-link-label">${i18n[currentLang].link}:</span>
-        <a class="report-link" href="${r.link}" target="_blank" rel="noopener noreferrer">${r.link}</a>
+        ${renderReportLink(rid, r.link)}
       </div>
       <div class="filepath-row" id="fpr-${rid}">${renderFilePath(rid)}</div>
       <div class="report-notes">
@@ -1266,6 +1270,75 @@ function getSavedTakeaways(rid, lang) {
     }
     return null;
   } catch(e) { return null; }
+}
+
+// ===== Report link (editable override of the source URL) =====
+function getReportLink(rid, original) {
+  try { return localStorage.getItem('report-link-' + rid) || original || ''; }
+  catch(e) { return original || ''; }
+}
+function renderReportLink(rid, original) {
+  const url = getReportLink(rid, original);
+  const safe = escapeHtml(url);
+  const edited = (() => { try { return !!localStorage.getItem('report-link-' + rid); } catch(e){ return false; } })();
+  return `<a class="report-link" href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>` +
+    `<button class="filepath-btn" onclick="editReportLink('${rid}')" title="${i18n[currentLang].edit}">✎</button>` +
+    (edited ? `<span class="edit-badge visible" title="${i18n[currentLang].editedLocally}">${i18n[currentLang].editedLocally}</span>` : '');
+}
+function editReportLink(rid) {
+  const cur = getReportLink(rid, '');
+  let modal = document.getElementById('rlModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'flink-modal';
+    modal.id = 'rlModal';
+    modal.innerHTML =
+      '<div class="flink-dialog">' +
+        '<h3 id="rlTitle"></h3>' +
+        '<div class="flink-field"><label id="rlLbl"></label>' +
+          '<input type="text" id="rlUrl" />' +
+          '<div class="flink-hint" id="rlHint"></div></div>' +
+        '<div class="flink-actions">' +
+          '<button class="filepath-btn" id="rlReset" onclick="resetReportLink()"></button>' +
+          '<button class="filepath-btn" id="rlCancel" onclick="closeReportLinkModal()"></button>' +
+          '<button class="filepath-btn" id="rlSave" style="border-color:var(--accent);color:var(--accent);" onclick="saveReportLink()"></button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function(e){ if (e.target === modal) closeReportLinkModal(); });
+  }
+  document.getElementById('rlTitle').textContent = i18n[currentLang].reportLinkTitle;
+  document.getElementById('rlLbl').textContent = i18n[currentLang].address;
+  document.getElementById('rlHint').textContent = i18n[currentLang].addressHint;
+  document.getElementById('rlReset').textContent = i18n[currentLang].resetLink;
+  document.getElementById('rlCancel').textContent = i18n[currentLang].cancelLink;
+  document.getElementById('rlSave').textContent = i18n[currentLang].saveLink;
+  document.getElementById('rlUrl').value = cur;
+  modal.setAttribute('data-rid', rid);
+  modal.classList.add('visible');
+}
+function closeReportLinkModal() {
+  const modal = document.getElementById('rlModal');
+  if (modal) modal.classList.remove('visible');
+}
+function saveReportLink() {
+  const modal = document.getElementById('rlModal');
+  const rid = modal.getAttribute('data-rid');
+  const url = document.getElementById('rlUrl').value.trim();
+  try {
+    if (url) localStorage.setItem('report-link-' + rid, url);
+    else localStorage.removeItem('report-link-' + rid);
+  } catch(e) {}
+  closeReportLinkModal();
+  renderReports();
+}
+function resetReportLink() {
+  const modal = document.getElementById('rlModal');
+  const rid = modal.getAttribute('data-rid');
+  try { localStorage.removeItem('report-link-' + rid); } catch(e) {}
+  document.getElementById('rlUrl').value = '';
+  closeReportLinkModal();
+  renderReports();
 }
 
 // ===== File link (Word-style hyperlink: display text + address) =====
@@ -1468,8 +1541,10 @@ function exportNotes() {
     const tkEn = getSavedTakeaways(id, 'en');
     const tkZh = getSavedTakeaways(id, 'zh');
     const fl = getFileLink(id);
-    if (note || tkEn !== null || tkZh !== null || fl.url) {
-      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, fileLinkText: fl.text, fileLinkUrl: fl.url };
+    let reportLink = '';
+    try { reportLink = localStorage.getItem('report-link-' + id) || ''; } catch(e) {}
+    if (note || tkEn !== null || tkZh !== null || fl.url || reportLink) {
+      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, fileLinkText: fl.text, fileLinkUrl: fl.url, reportLink: reportLink };
       count++;
     }
   });
@@ -1496,6 +1571,7 @@ function importNotes(file) {
           if (val.takeaways_zh) { localStorage.setItem('report-takeaways-' + id + '-zh', val.takeaways_zh); count++; }
           if (val.fileLinkUrl) { localStorage.setItem('report-flink-url-' + id, val.fileLinkUrl); count++; }
           if (val.fileLinkText) { localStorage.setItem('report-flink-text-' + id, val.fileLinkText); count++; }
+          if (val.reportLink) { localStorage.setItem('report-link-' + id, val.reportLink); count++; }
           // Backward compat with old export format
           if (val.filePath) { localStorage.setItem('report-flink-url-' + id, val.filePath); localStorage.setItem('report-flink-text-' + id, val.filePath); count++; }
         }
