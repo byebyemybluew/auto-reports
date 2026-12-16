@@ -1,20 +1,5 @@
 [
   {
-    "date": "2026-12-13",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Automotive Industry 2027 Investment Strategy: Intelligent Driving, Electric Future",
-    "source": "China Merchants Securities",
-    "keywords": "China Auto Outlook; Intelligent Driving; NEV Penetration; Auto Exports; Components",
-    "takeaways": "Based on China's vehicle sales data, export trends and OEM competitive analysis, China Merchants Securities finds that the automotive industry is stabilizing with structural optimization. Chinese brand passenger vehicle market share reached 74.5% in January-October 2026, with exports remaining the key growth engine and NEV penetration surpassing 60% domestically. The report concludes that 2026 marks the transition from \"technology validation\" to \"commercial closed-loop\" for intelligent driving, with smart cabins entering the \"AI agent + cabin-driving integration\" stage and Robotaxi unit economics turning positive.",
-    "lang": "CN",
-    "link": "https://data.eastmoney.com/report/zw_strategy.jshtml?encodeUrl=RemqBSJpRp%2FQWFHKL38YEQq6hx%2FK20yQSsg4PTF2T10%3D",
-    "title_zh": "汽车行业2027年投资策略：智能驾驶，电动未来",
-    "keywords_zh": "中国汽车展望；智能驾驶；新能源渗透率；汽车出口；零部件",
-    "takeaways_zh": "招商证券基于中国汽车销量数据、出口趋势及车企竞争分析发现，汽车行业正趋于企稳并出现结构性优化。2026年1-10月中国品牌乘用车市场份额达74.5%，出口仍是核心增长引擎，国内新能源渗透率已超60%。报告认为2026年标志着智能驾驶从技术验证向商业闭环的转折，智能座舱进入AI智能体+舱驾融合阶段，Robotaxi单均经济模型开始转正。"
-  },
-  {
     "date": "2026-12-12",
     "topics": [
       "NEV+Battery"
@@ -73,6 +58,21 @@
     "title_zh": "中国汽车2027年展望：国内韧性，海外新增长",
     "keywords_zh": "中国汽车展望；新能源渗透率；海外本地化；车企竞争；行业盈利能力",
     "takeaways_zh": "招银国际基于中国汽车销量趋势、置换需求建模、新车型管线及海外市场分析，预计2027年国内乘用车零售降幅收窄至2.5%，批发销量恢复3.3%增长，受海外扩张持续支撑。新能源渗透率预计达零售的67.4%，中国品牌在主流和高端细分市场持续扩大份额。监管干预可能阻止价格竞争进一步升级，但补贴退坡、电池税收提高和出口退税下调可能在2027上半年挤压车企利润，下半年有望恢复。尽管贸易壁垒收紧，中国车企预计通过本地化生产、战略合作和更强产品竞争力维持海外增长。"
+  },
+  {
+    "date": "2026-12-02",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry 2027 Investment Strategy: Intelligent Driving, Electric Future",
+    "source": "Sinolink Securities",
+    "keywords": "Auto Sector 2027; NEV Exports; Autonomous Driving; Embodied AI; Competitive Landscape",
+    "takeaways": "Based on 2026 auto sales, export and OEM profitability data, Sinolink Securities finds that domestic sales were pressured while exports surged (passenger-car exports +75% in Jan-Oct) and NEV penetration kept rising. It concludes that 2027 will see domestic demand recover, exports grow steadily and competition ease, with autonomous driving and embodied AI as key catalysts, supporting a positive view on the auto sector.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_strategy.jshtml?encodeUrl=RemqBSJpRp%2FQWFHKL38YEQq6hx%2FK20yQSsg4PTF2T10%3D",
+    "title_zh": "汽车行业2027年投资策略：智能驾驶，电动未来",
+    "keywords_zh": "汽车板块2027；新能源出口；自动驾驶；具身智能；竞争格局",
+    "takeaways_zh": "国金证券基于2026年汽车销量、出口及车企盈利数据发现，国内销量承压而出口高速增长（1-10月乘用车出口同比+75%），新能源渗透率持续提升。报告认为2027年内需有望复苏、出口稳健增长、竞争烈度缓和，自动驾驶与具身智能成为关键催化，看好汽车板块投资机遇。"
   },
   {
     "date": "2026-12-02",

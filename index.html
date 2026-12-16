@@ -252,22 +252,16 @@ header {
 }
 .report-link:hover { background: var(--accent-light); text-decoration: underline; border-color: var(--accent); }
 
-/* ===== File path ===== */
+/* ===== File link (Word-style hyperlink) ===== */
 .filepath-row { margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .filepath-label { font-size: 13px; color: var(--text); font-weight: 500; white-space: nowrap; }
-.filepath-value {
-  font-size: 13px; color: var(--text-secondary); word-break: break-all;
-  font-family: 'SF Mono', 'Fira Code', monospace; padding: 6px 10px;
-  background: var(--bg); border-radius: 6px; border: 1px dashed var(--border);
-  flex: 1; min-width: 120px;
+.filepath-link {
+  font-size: 13px; color: var(--accent); cursor: pointer; text-decoration: underline;
+  text-underline-offset: 2px; word-break: break-all; padding: 6px 10px;
+  background: var(--bg); border-radius: 6px; border: 1px dashed var(--border); flex: 1; min-width: 120px;
 }
-.filepath-value.empty { color: var(--text-light); font-family: inherit; }
-.filepath-input {
-  font-size: 13px; color: var(--text); word-break: break-all; padding: 6px 10px;
-  background: var(--card-bg); border: 1px solid var(--accent); border-radius: 6px;
-  font-family: 'SF Mono', 'Fira Code', monospace; flex: 1; min-width: 140px;
-}
-.filepath-input:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-light); }
+.filepath-link:hover { background: var(--accent-light); border-color: var(--accent); }
+.filepath-link.empty { color: var(--text-light); text-decoration: none; font-style: italic; }
 .filepath-btn {
   font-size: 12px; cursor: pointer; padding: 6px 10px; border-radius: 6px;
   border: 1px solid var(--border); background: var(--card-bg); color: var(--text-secondary);
@@ -275,6 +269,29 @@ header {
 }
 .filepath-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
 .filepath-btn.copied { color: var(--tag-nev); border-color: var(--tag-nev); }
+
+/* ===== File link modal ===== */
+.flink-modal {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+}
+.flink-modal.visible { display: flex; }
+.flink-dialog {
+  background: var(--card-bg); border-radius: 10px; padding: 24px; width: 100%; max-width: 480px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+.flink-dialog h3 { margin: 0 0 18px; font-size: 17px; color: var(--text); }
+.flink-field { margin-bottom: 14px; }
+.flink-field label { display: block; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.flink-field input {
+  width: 100%; padding: 9px 12px; font-size: 13px; color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font-family: inherit;
+}
+.flink-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-light); }
+.flink-path-row { display: flex; gap: 8px; }
+.flink-path-row input { flex: 1; }
+.flink-hint { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+.flink-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
 /* ===== Notes ===== */
 .report-notes { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
@@ -584,10 +601,18 @@ const i18n = {
     source: 'Source',
     keywords: 'Keywords',
     link: 'Link',
-    filePath: 'File Path',
-    filePlaceholder: 'Click to add a local/shared file path, e.g. D:\\Research\\report.pdf',
+    filePath: 'File Link',
+    filePlaceholder: 'Click to add a file link',
     copyPath: 'Copy',
     copied: 'Copied',
+    linkDialogTitle: 'Insert File Link',
+    displayText: 'Text to display',
+    displayTextHint: 'e.g. View PDF / Open in shared drive',
+    address: 'Address',
+    addressHint: 'Paste a local path (D:\\...) or a web link (https://...). Clicking the link copies this address.',
+    chooseFile: 'Choose File...',
+    saveLink: 'Save',
+    cancelLink: 'Cancel',
     noResults: 'No matching reports found',
     noTimeResults: 'No reports in this period. Try expanding the time range.',
     exportNotes: 'Export Notes',
@@ -653,10 +678,18 @@ const i18n = {
     source: '来源',
     keywords: '关键词',
     link: '链接',
-    filePath: '文件路径',
-    filePlaceholder: '点击添加本地/共享盘路径，如 D:\\报告\\report.pdf',
+    filePath: '文件链接',
+    filePlaceholder: '点击添加文件链接',
     copyPath: '复制',
     copied: '已复制',
+    linkDialogTitle: '插入文件链接',
+    displayText: '显示文字',
+    displayTextHint: '例如：查看PDF / 打开共享盘文件',
+    address: '链接地址',
+    addressHint: '粘贴本地路径（D:\\...）或网址（https://...）。点击链接会复制该地址。',
+    chooseFile: '选择文件...',
+    saveLink: '保存',
+    cancelLink: '取消',
     noResults: '未找到匹配的报告',
     noTimeResults: '该时间段内暂无报告，请尝试扩大时间范围',
     exportNotes: '导出备注',
@@ -1089,59 +1122,141 @@ function saveTakeaways(id, rid) {
   renderReports();
 }
 
+function isMostlyChinese(text) {
+  const zh = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  const en = (text.match(/[A-Za-z]/g) || []).length;
+  return zh > en;
+}
 function getSavedTakeaways(rid, lang) {
   const l = lang || currentLang;
   try {
-    // New per-language key first; fall back to legacy unscoped key for old data.
-    let v = localStorage.getItem('report-takeaways-' + rid + '-' + l);
-    if (v === null) v = localStorage.getItem('report-takeaways-' + rid);
-    return v !== null ? v : null;
+    // 1) Per-language key (new format) — exact match wins.
+    const scoped = localStorage.getItem('report-takeaways-' + rid + '-' + l);
+    if (scoped !== null) return scoped;
+    // 2) Legacy unscoped key: only lend it to the matching language,
+    //    so a saved English edit never leaks into the Chinese page.
+    const legacy = localStorage.getItem('report-takeaways-' + rid);
+    if (legacy !== null) {
+      const legacyIsZh = isMostlyChinese(legacy.replace(/<[^>]+>/g, ''));
+      if ((l === 'zh') === legacyIsZh) return legacy;
+    }
+    return null;
   } catch(e) { return null; }
 }
 
-// ===== File path (local/shared drive path, stored per report) =====
-function getFilePath(rid) {
-  try { return localStorage.getItem('report-filepath-' + rid) || ''; }
-  catch(e) { return ''; }
+// ===== File link (Word-style hyperlink: display text + address) =====
+function getFileLink(rid) {
+  try {
+    let text = localStorage.getItem('report-flink-text-' + rid) || '';
+    let url = localStorage.getItem('report-flink-url-' + rid) || '';
+    // Migrate legacy single-value key
+    if (!url) {
+      const old = localStorage.getItem('report-filepath-' + rid) || '';
+      if (old) { url = old; if (!text) text = old; }
+    }
+    return { text: text, url: url };
+  } catch(e) { return { text: '', url: '' }; }
 }
 function renderFilePath(rid) {
-  const val = getFilePath(rid);
+  const fl = getFileLink(rid);
   const label = `<span class="filepath-label">📁 ${i18n[currentLang].filePath}:</span>`;
-  if (val) {
+  if (fl.url) {
+    const display = fl.text || fl.url;
     return label +
-      `<span class="filepath-value" title="${escapeHtml(val)}">${escapeHtml(val)}</span>` +
-      `<button class="filepath-btn" id="fpc-${rid}" onclick="copyFilePath('${rid}')">${i18n[currentLang].copyPath}</button>` +
-      `<button class="filepath-btn" onclick="editFilePath('${rid}')" title="Edit">✎</button>`;
+      `<span class="filepath-link" id="fpl-${rid}" title="${escapeHtml(fl.url)}" onclick="copyFilePath('${rid}')">${escapeHtml(display)}</span>` +
+      `<button class="filepath-btn" onclick="openFileLinkModal('${rid}')" title="Edit">✎</button>`;
   }
   return label +
-    `<span class="filepath-value empty" onclick="editFilePath('${rid}')" style="cursor:pointer;">${i18n[currentLang].filePlaceholder}</span>`;
+    `<span class="filepath-link empty" onclick="openFileLinkModal('${rid}')">${i18n[currentLang].filePlaceholder}</span>`;
 }
-function editFilePath(rid) {
-  const current = getFilePath(rid);
-  const val = window.prompt(i18n[currentLang].filePath + ':', current);
-  if (val === null) return; // cancelled
+function openFileLinkModal(rid) {
+  const fl = getFileLink(rid);
+  const i = i18n[currentLang];
+  let modal = document.getElementById('flinkModal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.className = 'flink-modal';
+    modal.id = 'flinkModal';
+    modal.innerHTML =
+      '<div class="flink-dialog">' +
+        '<h3 id="flinkTitle"></h3>' +
+        '<div class="flink-field"><label id="flinkLblText"></label>' +
+          '<input type="text" id="flinkText" />' +
+          '<div class="flink-hint" id="flinkHintText"></div></div>' +
+        '<div class="flink-field"><label id="flinkLblUrl"></label>' +
+          '<div class="flink-path-row"><input type="text" id="flinkUrl" />' +
+          '<button class="filepath-btn" id="flinkChoose" onclick="document.getElementById(\'flinkFileInput\').click()"></button></div>' +
+          '<input type="file" id="flinkFileInput" style="display:none" onchange="onFileChosen(this)" />' +
+          '<div class="flink-hint" id="flinkHintUrl"></div></div>' +
+        '<div class="flink-actions">' +
+          '<button class="filepath-btn" id="flinkCancel" onclick="closeFileLinkModal()"></button>' +
+          '<button class="filepath-btn" id="flinkSave" style="border-color:var(--accent);color:var(--accent);" onclick="saveFileLink()"></button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function(e){ if (e.target === modal) closeFileLinkModal(); });
+  }
+  document.getElementById('flinkTitle').textContent = i.linkDialogTitle;
+  document.getElementById('flinkLblText').textContent = i.displayText;
+  document.getElementById('flinkHintText').textContent = i.displayTextHint;
+  document.getElementById('flinkLblUrl').textContent = i.address;
+  document.getElementById('flinkHintUrl').textContent = i.addressHint;
+  document.getElementById('flinkChoose').textContent = i.chooseFile;
+  document.getElementById('flinkCancel').textContent = i.cancelLink;
+  document.getElementById('flinkSave').textContent = i.saveLink;
+  document.getElementById('flinkText').value = fl.text;
+  document.getElementById('flinkUrl').value = fl.url;
+  modal.setAttribute('data-rid', rid);
+  modal.classList.add('visible');
+}
+function closeFileLinkModal() {
+  const modal = document.getElementById('flinkModal');
+  if (modal) modal.classList.remove('visible');
+}
+function onFileChosen(input) {
+  // Browsers hide the full local path; we can only read the file name.
+  // Fill it as the display text so the link reads like "View <filename>".
+  if (input.files && input.files[0]) {
+    const name = input.files[0].name;
+    const textField = document.getElementById('flinkText');
+    if (textField && !textField.value.trim()) textField.value = '📄 ' + name;
+  }
+}
+function saveFileLink() {
+  const modal = document.getElementById('flinkModal');
+  const rid = modal.getAttribute('data-rid');
+  const text = document.getElementById('flinkText').value.trim();
+  const url = document.getElementById('flinkUrl').value.trim();
   try {
-    if (val.trim()) localStorage.setItem('report-filepath-' + rid, val.trim());
-    else localStorage.removeItem('report-filepath-' + rid);
+    if (url) {
+      localStorage.setItem('report-flink-url-' + rid, url);
+      if (text) localStorage.setItem('report-flink-text-' + rid, text);
+      else localStorage.removeItem('report-flink-text-' + rid);
+    } else {
+      localStorage.removeItem('report-flink-url-' + rid);
+      localStorage.removeItem('report-flink-text-' + rid);
+    }
   } catch(e) {}
+  closeFileLinkModal();
   const row = document.getElementById('fpr-' + rid);
   if (row) row.innerHTML = renderFilePath(rid);
 }
 function copyFilePath(rid) {
-  const val = getFilePath(rid);
-  if (!val) { editFilePath(rid); return; }
+  const fl = getFileLink(rid);
+  if (!fl.url) { openFileLinkModal(rid); return; }
   const done = () => {
-    const btn = document.getElementById('fpc-' + rid);
-    if (btn) {
-      btn.textContent = i18n[currentLang].copied;
-      btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = i18n[currentLang].copyPath; btn.classList.remove('copied'); }, 1800);
+    const el = document.getElementById('fpl-' + rid);
+    if (el) {
+      const original = fl.text || fl.url;
+      el.textContent = i18n[currentLang].copied + ' ✓';
+      el.classList.add('copied');
+      setTimeout(() => { el.textContent = original; el.classList.remove('copied'); }, 1600);
     }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(val).then(done).catch(() => fallbackCopy(val, done));
+    navigator.clipboard.writeText(fl.url).then(done).catch(() => fallbackCopy(fl.url, done));
   } else {
-    fallbackCopy(val, done);
+    fallbackCopy(fl.url, done);
   }
 }
 function fallbackCopy(text, cb) {
@@ -1218,9 +1333,9 @@ function exportNotes() {
     const note = getNote(id);
     const tkEn = getSavedTakeaways(id, 'en');
     const tkZh = getSavedTakeaways(id, 'zh');
-    const fp = getFilePath(id);
-    if (note || tkEn !== null || tkZh !== null || fp) {
-      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, filePath: fp };
+    const fl = getFileLink(id);
+    if (note || tkEn !== null || tkZh !== null || fl.url) {
+      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, fileLinkText: fl.text, fileLinkUrl: fl.url };
       count++;
     }
   });
@@ -1245,7 +1360,10 @@ function importNotes(file) {
           if (val.note) { localStorage.setItem('report-note-' + id, val.note); count++; }
           if (val.takeaways) { localStorage.setItem('report-takeaways-' + id + '-en', val.takeaways); count++; }
           if (val.takeaways_zh) { localStorage.setItem('report-takeaways-' + id + '-zh', val.takeaways_zh); count++; }
-          if (val.filePath) { localStorage.setItem('report-filepath-' + id, val.filePath); count++; }
+          if (val.fileLinkUrl) { localStorage.setItem('report-flink-url-' + id, val.fileLinkUrl); count++; }
+          if (val.fileLinkText) { localStorage.setItem('report-flink-text-' + id, val.fileLinkText); count++; }
+          // Backward compat with old export format
+          if (val.filePath) { localStorage.setItem('report-flink-url-' + id, val.filePath); localStorage.setItem('report-flink-text-' + id, val.filePath); count++; }
         }
       });
       renderReports();
