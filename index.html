@@ -132,6 +132,25 @@ header {
 .filter-tag:hover { border-color: var(--accent); color: var(--accent); }
 .filter-tag.active { background: var(--accent); color: white; border-color: var(--accent); }
 
+/* Topic filter tags: color dot before each label */
+#topicFilters .filter-tag { display: inline-flex; align-items: center; gap: 6px; }
+#topicFilters .filter-tag::before {
+  content: ''; width: 9px; height: 9px; border-radius: 50%; flex: none;
+  background: var(--dot, #cbd5e1);
+}
+#topicFilters .filter-tag[data-topic="all"]::before { display: none; }
+#topicFilters .filter-tag[data-topic="Vehicle Industry"] { --dot: var(--tag-vehicle); }
+#topicFilters .filter-tag[data-topic="NEV+Battery"] { --dot: var(--tag-nev); }
+#topicFilters .filter-tag[data-topic="ICV+ADAS"] { --dot: var(--tag-icv); }
+#topicFilters .filter-tag[data-topic="Customers"] { --dot: var(--tag-customer); }
+#topicFilters .filter-tag[data-topic="Macro Economy"] { --dot: var(--tag-macro); }
+#topicFilters .filter-tag[data-topic="Other Relevant Industry"] { --dot: var(--tag-other); }
+#topicFilters .filter-tag.active::before { background: #fff; }
+
+/* Status filter dropdown in the top bar */
+.status-filter-wrap { display: inline-flex; align-items: center; gap: 6px; }
+.status-filter-wrap .time-label { margin-left: 2px; }
+
 .time-label { font-size: 13px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
 .time-divider { width: 1px; height: 20px; background: var(--border); }
 
@@ -182,6 +201,41 @@ header {
 .topic-tag.tp-customers { background: var(--tag-customer); }
 .topic-tag.tp-macro { background: var(--tag-macro); }
 .topic-tag.tp-other { background: var(--tag-other); }
+
+/* Editable topic tag: tiny caret to open topic dropdown */
+.topic-tag.topic-editable { cursor: pointer; position: relative; padding-right: 16px; }
+.topic-tag.topic-editable::after {
+  content: ''; position: absolute; right: 6px; top: 50%;
+  width: 0; height: 0; margin-top: -1px;
+  border-left: 3px solid transparent; border-right: 3px solid transparent;
+  border-top: 4px solid rgba(255,255,255,0.9);
+}
+
+/* Status pill (per-report, editable) */
+.status-pill {
+  font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 12px;
+  cursor: pointer; border: 1px dashed var(--border); color: var(--text-light);
+  background: var(--card-bg); white-space: nowrap; user-select: none;
+}
+.status-pill:hover { border-color: var(--accent); color: var(--accent); }
+.status-pill.st-optional { border-style: solid; border-color: var(--tag-vehicle); background: #eff6ff; color: var(--tag-vehicle); }
+.status-pill.st-folder { border-style: solid; border-color: var(--tag-macro); background: #fffbeb; color: #b45309; }
+.status-pill.st-unneeded { border-style: solid; border-color: var(--tag-other); background: #f1f5f9; color: var(--tag-other); }
+
+/* Generic small dropdown menu (topics / status) */
+.mini-menu {
+  position: fixed; z-index: 3000; min-width: 190px; padding: 6px;
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.14); display: none;
+}
+.mini-menu.open { display: block; }
+.mini-menu-item {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-size: 13px;
+  color: var(--text); cursor: pointer; border-radius: 6px; white-space: nowrap;
+}
+.mini-menu-item:hover { background: var(--bg); }
+.mini-menu-item .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.mini-menu-item .chk { margin-left: auto; color: var(--accent); font-weight: 700; }
 
 .report-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
 .report-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
@@ -474,6 +528,15 @@ header {
           <span class="filter-tag" data-topic="Macro Economy">Macro Economy</span>
           <span class="filter-tag" data-topic="Other Relevant Industry">Other</span>
         </div>
+        <div class="status-filter-wrap">
+          <span class="time-label" data-i18n="statusLabel">Status</span>
+          <select class="month-dropdown" id="statusFilter" onchange="setStatusFilter(this.value)">
+            <option value="all" data-i18n="statusAll">All Statuses</option>
+            <option value="optional" data-i18n="statusOptional">Optional</option>
+            <option value="folder" data-i18n="statusFolder">To Folder</option>
+            <option value="unneeded" data-i18n="statusUnneeded">Not Needed</option>
+          </select>
+        </div>
         <div class="search-box">
           <input type="text" id="searchInput" placeholder="Search title, keywords, source...">
         </div>
@@ -601,6 +664,13 @@ const i18n = {
     allMonths: 'All Months',
     search: 'Search title, keywords, source...',
     results: ' reports',
+    statusLabel: 'Status',
+    statusAll: 'All Statuses',
+    statusOptional: 'Optional',
+    statusFolder: 'To Folder',
+    statusUnneeded: 'Not Needed',
+    statusSet: 'Set status',
+    topicSelect: 'Select topics',
     expandDetails: 'Expand Details',
     collapseDetails: 'Collapse',
     edit: 'Edit',
@@ -683,6 +753,13 @@ const i18n = {
     allMonths: '全部月份',
     search: '搜索标题、关键词、来源...',
     results: '份报告',
+    statusLabel: '状态',
+    statusAll: '全部状态',
+    statusOptional: '可选',
+    statusFolder: '放文件夹',
+    statusUnneeded: '不需要',
+    statusSet: '设置状态',
+    topicSelect: '选择主题',
     expandDetails: '展开详情',
     collapseDetails: '收起',
     edit: '编辑',
@@ -797,7 +874,9 @@ const sourceZh = {
   'BCG / ACEA': 'BCG / 欧洲汽车工业协会',
   'Sinolink Securities': '国金证券',
   'HKUST Li & Fung Supply Chain Institute': '香港科技大学利丰供应链研究院',
-  'Landroads': 'Landroads',
+  'Landroads': '杰兰路',
+  'LandRoads': '杰兰路',
+  '杰兰路 (LandRoads)': '杰兰路',
   'KPMG': '毕马威',
   'AT Think Tank': 'AT智库',
   'Morgan Stanley': '摩根士丹利',
@@ -845,15 +924,151 @@ function sourceName(src) {
 
 let currentLang = 'en';
 let currentTopic = 'all';
+let currentStatus = 'all';
 let currentTimeFilter = 'all';
 let currentMonth = 'all';
 let searchQuery = '';
 let reports = [];
 
+// All selectable topics (order used in the edit dropdown)
+const ALL_TOPICS = [
+  'Vehicle Industry', 'NEV+Battery', 'ICV+ADAS',
+  'Customers', 'Macro Economy', 'Other Relevant Industry'
+];
+// Dot color per topic (matches CSS variables)
+const topicDotColor = {
+  'Vehicle Industry': '#2563eb',
+  'NEV+Battery': '#10b981',
+  'ICV+ADAS': '#06b6d4',
+  'Customers': '#8b5cf6',
+  'Macro Economy': '#f59e0b',
+  'Other Relevant Industry': '#6b7280'
+};
+
 // ===== Bilingual content helper =====
 function L(r, field) {
   const key = field + '_' + currentLang;
   return r[key] || r[field] || '';
+}
+
+// ===== Per-report topics override & status (localStorage) =====
+function getReportTopics(r, rid) {
+  try {
+    const v = localStorage.getItem('report-topics-' + rid);
+    if (v !== null) {
+      const arr = JSON.parse(v);
+      if (Array.isArray(arr)) return arr;
+    }
+  } catch(e) {}
+  return r.topics || [];
+}
+function setReportTopics(rid, topics) {
+  try { localStorage.setItem('report-topics-' + rid, JSON.stringify(topics)); } catch(e) {}
+}
+function getReportStatus(rid) {
+  try { return localStorage.getItem('report-status-' + rid) || ''; }
+  catch(e) { return ''; }
+}
+function setReportStatus(rid, status) {
+  try {
+    if (status) localStorage.setItem('report-status-' + rid, status);
+    else localStorage.removeItem('report-status-' + rid);
+  } catch(e) {}
+}
+
+// Small generic dropdown: items = [{label, dot, checked, onClick}]
+let openMiniMenu = null;
+function showMiniMenu(anchorEl, items, title) {
+  closeMiniMenu();
+  const menu = document.createElement('div');
+  menu.className = 'mini-menu';
+  if (title) {
+    const t = document.createElement('div');
+    t.className = 'mini-menu-title';
+    t.style.cssText = 'font-size:11px;color:var(--text-light);padding:5px 10px 7px;font-weight:600;';
+    t.textContent = title;
+    menu.appendChild(t);
+  }
+  items.forEach(it => {
+    const row = document.createElement('div');
+    row.className = 'mini-menu-item';
+    if (it.dot) {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      d.style.background = it.dot;
+      row.appendChild(d);
+    }
+    const label = document.createElement('span');
+    label.textContent = it.label;
+    row.appendChild(label);
+    if (it.checked) {
+      const c = document.createElement('span');
+      c.className = 'chk';
+      c.textContent = '✓';
+      row.appendChild(c);
+    }
+    row.addEventListener('click', e => { e.stopPropagation(); closeMiniMenu(); it.onClick(); });
+    menu.appendChild(row);
+  });
+  document.body.appendChild(menu);
+  const rect = anchorEl.getBoundingClientRect();
+  menu.classList.add('open');
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  let left = rect.left, top = rect.bottom + 4;
+  if (left + mw > window.innerWidth - 8) left = window.innerWidth - mw - 8;
+  if (top + mh > window.innerHeight - 8) top = rect.top - mh - 4;
+  menu.style.left = Math.max(8, left) + 'px';
+  menu.style.top = Math.max(8, top) + 'px';
+  openMiniMenu = menu;
+}
+function closeMiniMenu() {
+  if (openMiniMenu) { openMiniMenu.remove(); openMiniMenu = null; }
+}
+document.addEventListener('click', e => {
+  if (!openMiniMenu) return;
+  if (openMiniMenu.contains(e.target)) return;
+  // Ignore clicks on the triggers themselves (topic tag / status pill).
+  if (e.target.closest && e.target.closest('.topic-editable, .status-pill')) return;
+  closeMiniMenu();
+});
+
+function openTopicMenu(btn, rid) {
+  const r = reports.find(x => getReportId(x) === rid);
+  if (!r) return;
+  const current = getReportTopics(r, rid);
+  const items = ALL_TOPICS.map(t => ({
+    label: topicI18n[currentLang][t] || t,
+    dot: topicDotColor[t],
+    checked: current.includes(t),
+    onClick: () => {
+      const next = current.includes(t) ? current.filter(x => x !== t) : current.concat([t]);
+      const finalTopics = next.length ? next : ['Other Relevant Industry'];
+      setReportTopics(rid, finalTopics);
+      renderReports();
+    }
+  }));
+  showMiniMenu(btn, items, i18n[currentLang].topicSelect);
+}
+function openStatusMenu(btn, rid) {
+  const current = getReportStatus(rid);
+  const opts = [
+    { key: 'optional', label: i18n[currentLang].statusOptional, color: '#2563eb' },
+    { key: 'folder', label: i18n[currentLang].statusFolder, color: '#f59e0b' },
+    { key: 'unneeded', label: i18n[currentLang].statusUnneeded, color: '#6b7280' }
+  ];
+  const items = opts.map(o => ({
+    label: o.label, dot: o.color, checked: current === o.key,
+    onClick: () => { setReportStatus(rid, current === o.key ? '' : o.key); renderReports(); }
+  }));
+  if (current) {
+    items.push({ label: i18n[currentLang].statusSet + ' —', checked: false,
+      onClick: () => { setReportStatus(rid, ''); renderReports(); } });
+  }
+  showMiniMenu(btn, items, i18n[currentLang].statusLabel);
+}
+function setStatusFilter(val) {
+  currentStatus = val;
+  renderReports();
 }
 
 // ===== Load data =====
@@ -916,11 +1131,14 @@ function setLang(lang) {
     const topic = tag.getAttribute('data-topic');
     tag.textContent = topicI18n[lang][topic] || topic;
   });
-  // Update month filter labels
-  const monthSel = document.getElementById('monthFilter');
-  monthSel.querySelectorAll('option').forEach(opt => {
-    const key = opt.getAttribute('data-i18n');
-    if (key && i18n[lang][key]) opt.textContent = i18n[lang][key];
+  // Update month & status filter labels (select options with data-i18n)
+  ['monthFilter', 'statusFilter'].forEach(selId => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    sel.querySelectorAll('option').forEach(opt => {
+      const key = opt.getAttribute('data-i18n');
+      if (key && i18n[lang][key]) opt.textContent = i18n[lang][key];
+    });
   });
   renderReports();
 }
@@ -973,7 +1191,10 @@ function getFilteredReports() {
   return reports.filter(r => {
     const rid = getReportId(r);
     if (hidden.includes(rid)) return false;
-    const topicMatch = currentTopic === 'all' || r.topics.includes(currentTopic);
+    const effTopics = getReportTopics(r, rid);
+    const topicMatch = currentTopic === 'all' || effTopics.includes(currentTopic);
+    const status = getReportStatus(rid);
+    const statusMatch = currentStatus === 'all' || status === currentStatus;
     const timeMatch = !cutoff || new Date(r.date) >= cutoff;
     const monthMatch = currentMonth === 'all' || r.date.substring(0, 7) === currentMonth;
     const q = searchQuery.toLowerCase();
@@ -982,7 +1203,7 @@ function getFilteredReports() {
       r.source.toLowerCase().includes(q) ||
       L(r, 'keywords').toLowerCase().includes(q) ||
       L(r, 'takeaways').toLowerCase().includes(q);
-    return topicMatch && timeMatch && monthMatch && searchMatch;
+    return topicMatch && statusMatch && timeMatch && monthMatch && searchMatch;
   });
 }
 
@@ -1057,15 +1278,22 @@ function renderReports() {
     const tkContent = savedTk !== null ? savedTk : L(r, 'takeaways');
     const isEdited = savedTk !== null;
 
-    const topicTags = r.topics.map(t => {
+    const effTopics = getReportTopics(r, rid);
+    const topicTags = effTopics.map(t => {
       const cls = topicCssClass[t] || 'tp-other';
       const name = topicI18n[currentLang][t] || t;
-      return `<span class="topic-tag ${cls}">${name}</span>`;
+      return `<span class="topic-tag ${cls} topic-editable" onclick="openTopicMenu(this,'${rid}')" title="${i18n[currentLang].topicSelect}">${name}</span>`;
     }).join('');
+
+    const status = getReportStatus(rid);
+    const statusLabel = status
+      ? (status === 'optional' ? i18n[currentLang].statusOptional : status === 'folder' ? i18n[currentLang].statusFolder : i18n[currentLang].statusUnneeded)
+      : i18n[currentLang].statusSet;
+    const statusPill = `<span class="status-pill ${status ? 'st-' + status : ''}" onclick="openStatusMenu(this,'${rid}')">${statusLabel}</span>`;
 
     return `<div class="report-card" id="report-${i}">
       <div class="report-header">
-        <div class="report-topics">${topicTags}</div>
+        <div class="report-topics">${topicTags}${statusPill}</div>
         <div class="report-header-right">
           <div class="report-date">${r.date}</div>
           <button class="delete-btn" onclick="deleteReport('${rid}')" title="${i18n[currentLang].deleteReport}">&times;</button>
@@ -1543,8 +1771,11 @@ function exportNotes() {
     const fl = getFileLink(id);
     let reportLink = '';
     try { reportLink = localStorage.getItem('report-link-' + id) || ''; } catch(e) {}
-    if (note || tkEn !== null || tkZh !== null || fl.url || reportLink) {
-      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, fileLinkText: fl.text, fileLinkUrl: fl.url, reportLink: reportLink };
+    let topicsOverride = '';
+    try { topicsOverride = localStorage.getItem('report-topics-' + id) || ''; } catch(e) {}
+    const status = getReportStatus(id);
+    if (note || tkEn !== null || tkZh !== null || fl.url || reportLink || topicsOverride || status) {
+      notes[id] = { title: r.title, date: r.date, note: note, takeaways: tkEn, takeaways_zh: tkZh, fileLinkText: fl.text, fileLinkUrl: fl.url, reportLink: reportLink, topics: topicsOverride, status: status };
       count++;
     }
   });
@@ -1572,6 +1803,8 @@ function importNotes(file) {
           if (val.fileLinkUrl) { localStorage.setItem('report-flink-url-' + id, val.fileLinkUrl); count++; }
           if (val.fileLinkText) { localStorage.setItem('report-flink-text-' + id, val.fileLinkText); count++; }
           if (val.reportLink) { localStorage.setItem('report-link-' + id, val.reportLink); count++; }
+          if (val.topics) { localStorage.setItem('report-topics-' + id, val.topics); count++; }
+          if (val.status) { localStorage.setItem('report-status-' + id, val.status); count++; }
           // Backward compat with old export format
           if (val.filePath) { localStorage.setItem('report-flink-url-' + id, val.filePath); localStorage.setItem('report-flink-text-' + id, val.filePath); count++; }
         }
