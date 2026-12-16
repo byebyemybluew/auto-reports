@@ -38,6 +38,91 @@ REPORTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reports
 DAYS_BACK = 45  # crawl reports from the last 45 days
 
 # ---------------------------------------------------------------------------
+# Authority whitelist + web search configuration
+# ---------------------------------------------------------------------------
+# Web search results are kept ONLY if the link belongs to one of these domains.
+# Focus: top consulting firms, major international banks / investment banks,
+# securities houses, plus the existing industry associations.
+AUTHORITY_DOMAINS = {
+    # --- Consulting ---
+    "mckinsey.com": "McKinsey & Company",
+    "bcg.com": "BCG",
+    "bain.com": "Bain & Company",
+    "deloitte.com": "Deloitte",
+    "pwc.com": "PwC",
+    "ey.com": "EY",
+    "kpmg.com": "KPMG",
+    "accenture.com": "Accenture",
+    "rolandberger.com": "Roland Berger",
+    "alixpartners.com": "AlixPartners",
+    "oliverwyman.com": "Oliver Wyman",
+    "adl.com": "Arthur D. Little",
+    "lek.com": "LEK",
+    # --- International banks / investment banks ---
+    "goldmansachs.com": "Goldman Sachs",
+    "jpmorgan.com": "JPMorgan Chase",
+    "jpmorganchase.com": "JPMorgan Chase",
+    "morganstanley.com": "Morgan Stanley",
+    "ubs.com": "UBS",
+    "hsbc.com": "HSBC",
+    "citigroup.com": "Citi",
+    "citi.com": "Citi",
+    "bankofamerica.com": "Bank of America",
+    "barclays.com": "Barclays",
+    "db.com": "Deutsche Bank",
+    "blackrock.com": "BlackRock",
+    "jefferies.com": "Jefferies",
+    "evercoreisi.com": "Evercore ISI",
+    # --- Securities / brokerages (CN) ---
+    "eastmoney.com": "东方财富",
+    "cicc.com": "中金公司",
+    "citics.com": "中信证券",
+    "htsc.com.cn": "华泰证券",
+    "gtja.com": "国泰君安",
+    "cmschina.com.cn": "招商证券",
+    "gf.com.cn": "广发证券",
+    "swhysc.com": "申万宏源",
+    "csc108.com": "中信建投",
+    "guosen.com.cn": "国信证券",
+    # --- Associations / research bodies ---
+    "theicct.org": "ICCT",
+    "acea.auto": "ACEA",
+    "caam.org.cn": "中汽协",
+    "iea.org": "IEA",
+    "oica.org": "OICA",
+    "cpcaauto.com": "乘联会",
+}
+
+# Keyword matrix for web-wide discovery (DuckDuckGo HTML, free, no API key).
+SEARCH_QUERIES = [
+    "automotive industry research report 2026 pdf",
+    "\"automotive industry outlook\" 2026 report",
+    "electric vehicle market report 2026 pdf",
+    "\"electric vehicle outlook\" 2026 report",
+    "battery industry report 2026 pdf",
+    "China automotive industry report 2026 pdf",
+    "China auto export report 2026",
+    "autonomous driving industry report 2026 pdf",
+    "汽车行业 研究报告 2026 pdf",
+    "新能源汽车 研究报告 2026 pdf",
+    "动力电池 行业研究报告 2026",
+    "汽车出口 研究报告 2026",
+]
+
+# A result is kept only if its title/URL looks like a formal report.
+REPORT_TITLE_KEYWORDS = [
+    "report", "outlook", "insight", "research", "study", "forecast",
+    "white paper", "analysis", "perspective", "review", "briefing",
+    "报告", "研究", "展望", "白皮书", "策略", "洞察", "预测", "蓝皮书",
+]
+# Explicit non-report content to drop.
+EXCLUDE_TITLE_KEYWORDS = [
+    "newsletter", "press release", "monthly sales", "sales figures",
+    "careers", "login", "privacy policy", "cookie",
+    "简讯", "快讯", "销量快报", "月度销量", "新闻稿",
+]
+
+# ---------------------------------------------------------------------------
 # Topic classification
 # ---------------------------------------------------------------------------
 
@@ -479,6 +564,371 @@ def crawl_deloitte():
 
 
 # ---------------------------------------------------------------------------
+# Authority-domain helpers + web-wide discovery
+# ---------------------------------------------------------------------------
+
+def _domain_of(url):
+    """Extract the registrable host from a URL."""
+    from urllib.parse import urlparse
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except Exception:
+        return ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def authority_name(url):
+    """Return the authority display name if URL is on the whitelist, else None."""
+    host = _domain_of(url)
+    if not host:
+        return None
+    for domain, name in AUTHORITY_DOMAINS.items():
+        if host == domain or host.endswith("." + domain):
+            return name
+    return None
+
+
+def looks_like_report(title, url=""):
+    """Heuristic: formal research report rather than a news item."""
+    text = (title + " " + url).lower()
+    if any(x in text for x in EXCLUDE_TITLE_KEYWORDS):
+        return False
+    if ".pdf" in text:
+        return True
+    return any(x in text for x in REPORT_TITLE_KEYWORDS)
+
+
+def _ddg_real_url(href):
+    """Turn a DuckDuckGo redirect link into the real target URL."""
+    from urllib.parse import urlparse, parse_qs, unquote
+    try:
+        if "uddg=" in href:
+            qs = parse_qs(urlparse(href).query)
+            if "uddg" in qs:
+                return unquote(qs["uddg"][0])
+    except Exception:
+        pass
+    return "https:" + href if href.startswith("//") else href
+
+
+def _bing_real_url(href):
+    """Decode Bing's base64 redirect wrapper when present."""
+    from urllib.parse import urlparse, parse_qs
+    import base64
+    try:
+        qs = parse_qs(urlparse(href).query)
+        if "u" in qs:
+            raw = qs["u"][0]
+            if raw.startswith("a1"):
+                raw = raw[2:]
+            raw += "=" * (-len(raw) % 4)
+            return base64.b64decode(raw).decode("utf-8", "ignore")
+    except Exception:
+        pass
+    return href
+
+
+def _parse_search_page(html, engine, max_results):
+    """Parse a search result page into (title, link, snippet) tuples."""
+    soup = BeautifulSoup(html, "lxml")
+    out = []
+    if engine == "bing":
+        for b in soup.select("li.b_algo")[:max_results]:
+            a = b.select_one("h2 a")
+            if not a:
+                continue
+            p = b.select_one(".b_caption p") or b.select_one("p")
+            out.append((a.get_text(" ", strip=True), _bing_real_url(a.get("href", "")),
+                        p.get_text(" ", strip=True) if p else ""))
+    else:  # duckduckgo
+        blocks = soup.select(".result") or soup.select(".web-result")
+        for b in blocks[:max_results]:
+            a = b.select_one(".result__a") or b.find("a", href=True)
+            if not a:
+                continue
+            p = b.select_one(".result__snippet")
+            out.append((a.get_text(" ", strip=True), _ddg_real_url(a.get("href", "")),
+                        p.get_text(" ", strip=True) if p else ""))
+    return out
+
+
+def _search_once(keyword, engine, max_results=20):
+    """Fetch one keyword from one engine; return raw (title, link, snippet) rows."""
+    try:
+        if engine == "bing":
+            resp = requests.get("https://www.bing.com/search",
+                                params={"q": keyword, "count": 20},
+                                headers=HEADERS, timeout=30)
+        else:
+            resp = requests.post("https://html.duckduckgo.com/html/",
+                                 data={"q": keyword}, headers=HEADERS, timeout=8)
+        if resp.status_code != 200:
+            print(f"  [{engine}] HTTP {resp.status_code} for '{keyword}'")
+            return []
+        return _parse_search_page(resp.text, engine, max_results)
+    except Exception as e:
+        print(f"  [{engine}] Error for '{keyword}': {e}")
+        return []
+
+
+def _search_date(text):
+    """Extract a publish date from a search snippet or URL."""
+    if not text:
+        return None
+    m = re.search(r"(20\d{2})[-/.年]\s*(\d{1,2})[-/.月]\s*(\d{1,2})", text)
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    m = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2}),?\s+(20\d{2})\b",
+                  text, re.I)
+    if m:
+        months = ["jan", "feb", "mar", "apr", "may", "jun",
+                  "jul", "aug", "sep", "oct", "nov", "dec"]
+        return f"{m.group(3)}-{months.index(m.group(1).lower()[:3]) + 1:02d}-{int(m.group(2)):02d}"
+    m = re.search(r"(\d+)\s+(day|week|month)s?\s+ago", text, re.I)
+    if m:
+        unit = m.group(2).lower()
+        mult = 30 if "month" in unit else 7 if "week" in unit else 1
+        return (datetime.now() - timedelta(days=int(m.group(1)) * mult)).strftime("%Y-%m-%d")
+    y = re.search(r"20\d{2}", text)
+    if y and int(y.group()) >= 2025:
+        return y.group() + "-01-01"  # year-only -> Jan 1 placeholder
+    return None
+
+
+def keyword_to_reports(keyword, max_results=20):
+    """Search the web, keep only whitelisted authority reports with a date."""
+    raw = _search_once(keyword, "duckduckgo", max_results)
+    engine = "duckduckgo"
+    if not raw:  # DDG blocked in some networks -> fall back to Bing
+        raw = _search_once(keyword, "bing", max_results)
+        engine = "bing"
+    print(f"  [WebSearch:{engine}] '{keyword}' -> {len(raw)} raw results")
+
+    reports, seen = [], set()
+    for title, link, snippet in raw:
+        if len(title) < 12 or not link:
+            continue
+        org = authority_name(link)
+        if not org or not looks_like_report(title, link) or link in seen:
+            continue
+        seen.add(link)
+        date = _search_date(snippet + " " + link)
+        if not date:
+            continue
+        # Keep only recent reports; stale items would pollute the timeline.
+        try:
+            if (datetime.now() - datetime.strptime(date, "%Y-%m-%d")).days > DAYS_BACK:
+                continue
+        except ValueError:
+            continue
+        reports.append({
+            "date": date,
+            "topics": classify_topics(title, snippet),
+            "title": title,
+            "source": org,
+            "keywords": "",
+            "takeaways": snippet[:300],
+            "lang": detect_lang(title),
+            "link": link,
+        })
+    return reports
+
+
+def crawl_web_search_all():
+    """Run every keyword through the web-search channel and flatten results."""
+    found = []
+    for kw in SEARCH_QUERIES:
+        found.extend(keyword_to_reports(kw))
+        time.sleep(2)  # be polite
+    return found
+
+
+def crawl_copilot_web_search():
+    """Discover reports with Copilot CLI's built-in web_search / web_fetch.
+
+    Uses the user's existing GitHub Copilot subscription — no third-party API key.
+    Results are validated against the authority-domain whitelist and date window
+    before being accepted, to guard against hallucinated links.
+    """
+    import subprocess
+    import shutil
+
+    if not shutil.which("copilot"):
+        print("  [CopilotSearch] copilot CLI not installed, skipped")
+        return []
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    cutoff = (datetime.now() - timedelta(days=DAYS_BACK)).strftime("%Y-%m-%d")
+    domains = ", ".join(sorted({d for d in AUTHORITY_DOMAINS}))
+
+    prompt = f"""You are an automotive industry research analyst. Today is {today}.
+
+Use your web_search tool to find the LATEST automotive industry research reports published between {cutoff} and {today}.
+
+Only accept reports from these authority sources (their official domains):
+{domains}
+
+Focus topics: China automotive, new energy vehicles (NEV), batteries, auto exports/overseas, intelligent connected vehicles.
+
+RULES:
+- Only include reports you actually found via web_search with a REAL URL you have seen. Never invent or guess a URL.
+- Only include reports published between {cutoff} and {today}. Drop older ones.
+- Exclude news articles, press releases, monthly sales briefs and marketing content.
+- Return at most 15 items, sorted by date descending.
+- Output ONLY a strict JSON array, no markdown, no explanation. Each item:
+{{"title":"...","source":"...","date":"YYYY-MM-DD","link":"https://...","takeaways":"<80 words, English: [Source] based on [data/method] finds [finding] and concludes [conclusion]>","takeaways_zh":"<中文摘要>","title_zh":"<中文标题>","keywords_zh":"<中文关键词;分号分隔>"}}"""
+
+    try:
+        result = subprocess.run(
+            ["copilot", "-p", prompt, "-s", "--no-ask-user",
+             "--allow-tool=web_search,web_fetch", "--output-format=json"],
+            capture_output=True, text=True, timeout=300,
+        )
+    except Exception as e:
+        print(f"  [CopilotSearch] Error: {e}")
+        return []
+
+    # Copilot CLI emits JSONL; take the last line that carries content.
+    output = result.stdout.strip()
+    content = ""
+    for line in output.split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            obj = json.loads(line)
+            candidate = obj.get("content") or obj.get("text") or ""
+            if candidate:
+                content = candidate
+        except json.JSONDecodeError:
+            content = line
+    if not content:
+        content = output
+
+    content = content.strip()
+    if content.startswith("```"):
+        content = content.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    start, end = content.find("["), content.rfind("]") + 1
+    if start < 0 or end <= start:
+        print("  [CopilotSearch] No JSON array found in output")
+        return []
+    try:
+        items = json.loads(content[start:end])
+    except Exception as e:
+        print(f"  [CopilotSearch] JSON parse failed: {e}")
+        return []
+
+    reports = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        link = str(it.get("link", "")).strip()
+        title = str(it.get("title", "")).strip()
+        org = authority_name(link)  # whitelist check guards against hallucinated URLs
+        if not link or not title or len(title) < 10 or not org:
+            continue
+        date = normalize_date(str(it.get("date", "")))
+        if not date:
+            continue
+        try:
+            if (datetime.now() - datetime.strptime(date, "%Y-%m-%d")).days > DAYS_BACK:
+                continue
+        except ValueError:
+            continue
+        reports.append({
+            "date": date,
+            "topics": classify_topics(title),
+            "title": title,
+            "title_zh": str(it.get("title_zh", "")),
+            "source": str(it.get("source") or org),
+            "keywords": "",
+            "keywords_zh": str(it.get("keywords_zh", "")),
+            "takeaways": str(it.get("takeaways", "")),
+            "takeaways_zh": str(it.get("takeaways_zh", "")),
+            "lang": detect_lang(title),
+            "link": link,
+        })
+    return reports
+
+
+# Authority institution publication pages, crawled as a stable supplement.
+AUTHORITY_SEED_URLS = [
+    ("BCG", "https://www.bcg.com/publications"),
+    ("Bain & Company", "https://www.bain.com/insights/"),
+    ("PwC", "https://www.pwc.com/gx/en/industries/automotive.html"),
+    ("EY", "https://www.ey.com/en_gl/industries/automotive"),
+    ("KPMG", "https://kpmg.com/xx/en/our-insights/automotive.html"),
+    ("Accenture", "https://www.accenture.com/us-en/industries/automotive-index"),
+    ("AlixPartners", "https://www.alixpartners.com/en/insights/"),
+    ("Oliver Wyman", "https://www.oliverwyman.com/our-expertise/insights.html"),
+    ("Goldman Sachs", "https://www.goldmansachs.com/insights/"),
+    ("JPMorgan Chase", "https://www.jpmorgan.com/insights"),
+    ("Morgan Stanley", "https://www.morganstanley.com/ideas"),
+    ("UBS", "https://www.ubs.com/global/en/wealthmanagement/insights.html"),
+]
+
+AUTO_RELEVANCE = [
+    "auto", "vehicle", "car", "ev", "electric", "battery", "mobility",
+    "china", "automotive", "汽车", "新能源", "电池", "出行", "整车",
+]
+
+
+def crawl_authority_seed(name, seed_url):
+    """Generic crawl of one authority institution's publications/insights page."""
+    reports = []
+    try:
+        resp = requests.get(seed_url, headers=HEADERS, timeout=30)
+        if resp.status_code != 200:
+            print(f"  [{name}] HTTP {resp.status_code}")
+            return reports
+        soup = BeautifulSoup(resp.text, "lxml")
+        cards = soup.select(
+            "article, [class*='card'], [class*='insight'], "
+            "[class*='publication'], [class*='result'], li"
+        )
+        seen = set()
+        for card in cards[:40]:
+            a = card.find("a", href=True)
+            if not a:
+                continue
+            link = urljoin(seed_url, a["href"])
+            if link in seen:
+                continue
+            seen.add(link)
+            title = a.get_text(" ", strip=True)
+            if len(title) < 15 or not looks_like_report(title, link):
+                continue
+            if not any(kw in title.lower() for kw in AUTO_RELEVANCE):
+                continue
+
+            date_text = ""
+            t = card.find("time")
+            if t:
+                date_text = t.get("datetime", t.get_text(strip=True))
+            if not date_text:
+                m = re.search(r"(20\d{2}[-/]\d{2}[-/]\d{2})", str(card))
+                if m:
+                    date_text = m.group(1)
+            date = normalize_date(date_text)
+            if not date:
+                continue
+
+            reports.append({
+                "date": date,
+                "topics": classify_topics(title),
+                "title": title,
+                "source": name,
+                "keywords": "",
+                "takeaways": "",
+                "lang": detect_lang(title),
+                "link": link,
+            })
+    except Exception as e:
+        print(f"  [{name}] Error: {e}")
+    return reports
+
+
+# ---------------------------------------------------------------------------
 # Merge logic
 # ---------------------------------------------------------------------------
 
@@ -517,6 +967,134 @@ def merge_reports(existing, new_reports):
 
 
 # ---------------------------------------------------------------------------
+# AI Key Findings summarization (optional, requires API key)
+# ---------------------------------------------------------------------------
+
+def ai_generate_takeaways(report):
+    """Generate key takeaways using GitHub Copilot CLI.
+
+    Uses the 'copilot' CLI tool (installed via npm) in non-interactive mode.
+    Requires COPILOT_GITHUB_TOKEN environment variable for authentication.
+
+    This works with your existing GitHub Copilot subscription — no third-party
+    API key needed. The CLI is installed by the GitHub Actions workflow.
+
+    Generates both English (takeaways) and Chinese (takeaways_zh) versions,
+    plus Chinese title (title_zh) and keywords (keywords_zh).
+    """
+    import subprocess
+    import shutil
+
+    # Check if copilot CLI is available
+    if not shutil.which("copilot"):
+        return False
+
+    title = report.get("title", "")
+    source = report.get("source", "")
+    keywords = report.get("keywords", "")
+    link = report.get("link", "")
+    lang = report.get("lang", "EN")
+
+    # Try to fetch report page for more context
+    page_text = ""
+    try:
+        resp = requests.get(link, headers=HEADERS, timeout=15)
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, "lxml")
+            meta_desc = soup.find("meta", attrs={"name": "description"})
+            if meta_desc:
+                page_text = meta_desc.get("content", "")[:500]
+            if not page_text:
+                paragraphs = soup.find_all("p")[:5]
+                page_text = " ".join(p.get_text(strip=True) for p in paragraphs)[:500]
+    except:
+        pass
+
+    prompt = f"""You are an automotive industry research analyst. Generate a concise key takeaway summary for the following report.
+
+Report Title: {title}
+Source: {source}
+Keywords: {keywords}
+Page Content: {page_text}
+
+Follow this structure: "[Source] based on [data/methodology] finds that [finding] and concludes that [conclusion]."
+Keep it under 80 words. Focus on the CONCLUSION, not just describing the report.
+Do NOT include stock picks, investment recommendations, or target prices.
+Be specific and factual.
+
+Output format (strict JSON, no markdown):
+{{"takeaways": "<English summary>", "takeaways_zh": "<Chinese summary>", "title_zh": "<Chinese title>", "keywords_zh": "<Chinese keywords separated by semicolons>"}}
+
+Write ONLY the JSON, nothing else."""
+
+    try:
+        result = subprocess.run(
+            ["copilot", "-p", prompt, "-s", "--no-ask-user",
+             "--allow-tool=write",
+             "--output-format=json"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+
+        # Copilot CLI outputs JSONL; extract the final response
+        output = result.stdout.strip()
+        content = ""
+
+        # Try parsing JSONL lines
+        for line in output.split("\n"):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+                if obj.get("type") == "response" or obj.get("content"):
+                    content = obj.get("content", "") or obj.get("text", "")
+                    break
+            except json.JSONDecodeError:
+                # If not JSON, treat the whole output as text
+                content = line
+
+        if not content:
+            content = output
+
+        # Parse JSON from response (handle markdown code blocks)
+        content = content.strip()
+        if content.startswith("```"):
+            content = content.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+
+        # Find JSON object in the content
+        json_start = content.find("{")
+        json_end = content.rfind("}") + 1
+        if json_start >= 0 and json_end > json_start:
+            content = content[json_start:json_end]
+
+        parsed = json.loads(content)
+
+        if parsed.get("takeaways"):
+            report["takeaways"] = parsed["takeaways"]
+        if parsed.get("takeaways_zh"):
+            report["takeaways_zh"] = parsed["takeaways_zh"]
+        if parsed.get("title_zh"):
+            report["title_zh"] = parsed["title_zh"]
+        if parsed.get("keywords_zh"):
+            report["keywords_zh"] = parsed["keywords_zh"]
+
+        return True
+    except Exception as e:
+        print(f"    Copilot error: {e}")
+        # Try fallback: parse plain text output
+        try:
+            text_out = result.stdout if 'result' in dir() else ""
+            if text_out and len(text_out) > 20:
+                report["takeaways"] = text_out.strip()[:500]
+                return True
+        except:
+            pass
+        return False
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -551,11 +1129,52 @@ def main():
             print(f"  -> Error: {e}\n")
         time.sleep(2)  # be polite between sources
 
+    # Primary discovery: Copilot CLI's own web_search (your Copilot, no third-party API)
+    print("\n[Copilot Web Search] Discovering authority reports across the web...\n")
+    copilot_found = crawl_copilot_web_search()
+    print(f"  -> {len(copilot_found)} authority reports discovered by Copilot\n")
+    all_new.extend(copilot_found)
+
+    # Supplement: public search engines (free, filtered by authority whitelist)
+    print("\n[Web Search] Searching the web via DuckDuckGo / Bing (authority whitelist on)...\n")
+    web_found = crawl_web_search_all()
+    print(f"  -> {len(web_found)} authority reports discovered\n")
+    all_new.extend(web_found)
+
+    # Authority institutions' own publication pages (stable supplement)
+    print("\n[Authority Seeds] Crawling authority publication pages...\n")
+    seed_count = 0
+    for name, seed_url in AUTHORITY_SEED_URLS:
+        found = crawl_authority_seed(name, seed_url)
+        seed_count += len(found)
+        all_new.extend(found)
+        print(f"  [{name}] -> {len(found)} reports")
+        time.sleep(2)
+    print(f"  -> {seed_count} authority reports from publication pages\n")
+
     print(f"Total new reports found: {len(all_new)}")
 
     merged, added = merge_reports(existing, all_new)
     print(f"New reports added after dedup: {added}")
     print(f"Total reports after merge: {len(merged)}")
+
+    # AI generate key takeaways using GitHub Copilot CLI
+    import shutil
+    has_copilot = shutil.which("copilot") is not None
+    if has_copilot:
+        print("\n[AI] Using GitHub Copilot CLI to generate key takeaways...")
+        ai_count = 0
+        for r in merged:
+            if not r.get("takeaways", "").strip():
+                print(f"  AI: {r.get('title', '?')[:50]}...")
+                if ai_generate_takeaways(r):
+                    ai_count += 1
+                    print(f"    -> OK")
+                time.sleep(1)
+        print(f"[AI] Generated takeaways for {ai_count} reports")
+    else:
+        print("\n[AI] Copilot CLI not found. Takeaways will be empty for new reports.")
+        print("     Install @github/copilot in the Actions workflow to enable auto-summarization.")
 
     with open(REPORTS_FILE, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
