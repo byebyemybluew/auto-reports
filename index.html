@@ -102,7 +102,9 @@ header {
   padding: 14px 28px;
   display: flex; justify-content: space-between; align-items: center;
 }
+.header-title-group { display: flex; flex-direction: column; gap: 2px; }
 .header-title { font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; }
+.header-meta { font-size: 11px; font-weight: 400; color: #94a3b8; letter-spacing: 0; }
 .header-right { display: flex; align-items: center; gap: 10px; }
 .header-btn {
   padding: 6px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
@@ -390,6 +392,20 @@ header {
 .modal-close { font-size: 20px; cursor: pointer; color: var(--text-light); border: none; background: none; }
 .modal-close:hover { color: var(--text); }
 .modal-body { padding: 20px 24px; }
+/* Recycle bin */
+.recycle-hint { font-size: 12px; color: var(--text-light); line-height: 1.6; margin-bottom: 14px; }
+.recycle-empty { text-align: center; color: var(--text-light); padding: 30px 10px; font-size: 14px; }
+.recycle-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.recycle-item:last-child { border-bottom: none; }
+.recycle-item-info { min-width: 0; flex: 1; }
+.recycle-item-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 3px; word-break: break-word; }
+.recycle-item-meta { font-size: 11px; color: var(--text-light); }
+.recycle-item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.recycle-btn { padding: 5px 12px; font-size: 12px; font-weight: 500; border-radius: 6px; cursor: pointer; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); white-space: nowrap; }
+.recycle-btn.restore { border-color: #2563eb; color: #2563eb; }
+.recycle-btn.restore:hover { background: #2563eb; color: #fff; }
+.recycle-btn.purge { border-color: #dc2626; color: #dc2626; }
+.recycle-btn.purge:hover { background: #dc2626; color: #fff; }
 
 .import-tabs { display: flex; gap: 4px; margin-bottom: 16px; }
 .import-tab {
@@ -490,9 +506,12 @@ header {
   <div class="main-area">
     <header>
       <div class="header-inner">
-        <div class="header-title" data-i18n="title">Automotive Industry Research Reports</div>
+        <div class="header-title-group">
+          <div class="header-title" data-i18n="title">Automotive Industry Research Reports</div>
+          <div class="header-meta" id="headerMeta"></div>
+        </div>
         <div class="header-right">
-          <button class="header-btn" onclick="restoreHiddenReports()" data-i18n="restoreReports">Restore</button>
+          <button class="header-btn" onclick="openRecycleBin()" data-i18n="restoreReports">Recycle Bin</button>
           <button class="header-btn" onclick="openImportModal()" data-i18n="addReport">+ Add Report</button>
           <button class="header-btn" onclick="exportNotes()" data-i18n="exportNotes">Export Notes</button>
           <label class="header-btn" for="importFile" data-i18n="importNotes">Import Notes</label>
@@ -647,6 +666,24 @@ header {
   </div>
 </div>
 
+<!-- Recycle Bin Modal -->
+<div class="modal-overlay" id="recycleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" data-i18n="recycleBin">Recycle Bin</span>
+      <button class="modal-close" onclick="closeRecycleBin()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="recycle-hint" data-i18n="recycleHint">Hidden reports are shared across all devices. Restore brings them back; permanent delete needs a password.</div>
+      <div id="recycleList"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="recycle-btn purge" onclick="emptyRecycleBin()" data-i18n="emptyRecycle">Empty Bin</button>
+      <button class="modal-btn" onclick="closeRecycleBin()" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script>
@@ -656,6 +693,9 @@ if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.clo
 const i18n = {
   en: {
     title: 'Automotive Industry Research Reports',
+    lastUpdated: 'Data updated',
+    lastChecked: 'Last checked',
+    never: 'unknown',
     reportsList: 'Reports',
     timeRange: 'Time Range',
     lastMonth: 'Last Month',
@@ -739,12 +779,28 @@ const i18n = {
     deleteReport: 'Delete',
     confirmDelete: 'Delete this report? It will be hidden from the list.',
     deleted: 'Report deleted',
-    restoreReports: 'Restore hidden reports',
+    restoreReports: 'Recycle Bin',
     noHidden: 'No hidden reports to restore',
-    noHiddenZh: ''
+    noHiddenZh: '',
+    recycleBin: 'Recycle Bin',
+    recycleHint: 'Hidden reports are shared across all devices. Restore brings them back; permanent delete needs a password.',
+    recycleEmpty: 'Recycle bin is empty',
+    restoreOne: 'Restore',
+    purgeOne: 'Delete Forever',
+    emptyRecycle: 'Empty Bin',
+    close: 'Close',
+    purgePrompt: 'Enter password to permanently delete (shared by the team):',
+    purgeWrong: 'Wrong password. Nothing was deleted.',
+    syncOn: 'Cloud sync on',
+    syncing: 'Syncing…',
+    syncError: 'Sync error',
+    syncOff: 'Local only'
   },
   zh: {
     title: '汽车行业研究报告追踪',
+    lastUpdated: '数据更新于',
+    lastChecked: '最近检查',
+    never: '未知',
     reportsList: '报告列表',
     timeRange: '时间范围',
     lastMonth: '近一月',
@@ -828,9 +884,22 @@ const i18n = {
     deleteReport: '删除',
     confirmDelete: '确认删除此报告？删除后将从列表中隐藏。',
     deleted: '已删除',
-    restoreReports: '恢复已隐藏的报告',
+    restoreReports: '回收站',
     noHidden: '没有已隐藏的报告可恢复',
-    noHiddenZh: ''
+    noHiddenZh: '',
+    recycleBin: '回收站',
+    recycleHint: '隐藏的报告在所有设备间共享。还原可恢复；彻底删除需要口令。',
+    recycleEmpty: '回收站是空的',
+    restoreOne: '还原',
+    purgeOne: '彻底删除',
+    emptyRecycle: '清空回收站',
+    close: '关闭',
+    purgePrompt: '请输入口令以彻底删除（团队共用）：',
+    purgeWrong: '口令错误，未删除任何内容。',
+    syncOn: '云端同步已开启',
+    syncing: '同步中…',
+    syncError: '同步出错',
+    syncOff: '仅本地'
   }
 };
 
@@ -929,6 +998,136 @@ let currentTimeFilter = 'all';
 let currentMonth = 'all';
 let searchQuery = '';
 let reports = [];
+
+// ===== Cloud sync via Supabase (shared state, all devices / users) =====
+// FILL IN after creating your free Supabase project (Project Settings > API):
+//   url     = "Project URL"   e.g. https://abcdefghijkl.supabase.co
+//   anonKey = "anon / public" key (safe to keep in front-end; RLS policy grants access)
+// Leave as placeholders to disable cloud sync (app falls back to local-only).
+const SYNC_CONFIG = {
+  url: 'https://mgibubzcpcvmtwosfoco.supabase.co',
+  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1naWJ1YnpjcGN2bXR3b3Nmb2NvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0MTg5OTIsImV4cCI6MjExMjk5NDk5Mn0.wB6KZ0phQn7t-nykH5__RLjAIKcDnoQrQkZE8PJ4dkg',
+  pollMs: 15000
+};
+// Password required to permanently delete (purge) a report from the recycle bin.
+const RECYCLE_PASSWORD = 'happy';
+const syncEnabled = /^https:\/\/[^\s]+\.supabase\.co\/?$/.test(SYNC_CONFIG.url)
+  && SYNC_CONFIG.anonKey.indexOf('YOUR_') !== 0;
+let lastRemoteUpdated = null;
+let syncDirty = false;
+let applyingRemote = false;
+let pushTimer = null;
+let syncStateText = '';
+
+const SHARED_KEYS_EXACT = ['hidden-reports', 'purged-reports', 'user-reports'];
+function isSharedKey(k) {
+  return k.indexOf('report-') === 0 || SHARED_KEYS_EXACT.indexOf(k) !== -1;
+}
+function collectSharedState() {
+  const o = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && isSharedKey(k)) o[k] = localStorage.getItem(k);
+    }
+  } catch (e) {}
+  return o;
+}
+function applySharedState(o) {
+  if (!o || typeof o !== 'object') return;
+  applyingRemote = true;
+  try {
+    const toRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && isSharedKey(k) && !(k in o)) toRemove.push(k);
+    }
+    toRemove.forEach(k => localStorage.removeItem(k));
+    Object.keys(o).forEach(k => {
+      if (isSharedKey(k) && o[k] != null) localStorage.setItem(k, o[k]);
+    });
+  } catch (e) {}
+  applyingRemote = false;
+  syncDirty = false;
+}
+function syncHeaders() {
+  return {
+    'apikey': SYNC_CONFIG.anonKey,
+    'Authorization': 'Bearer ' + SYNC_CONFIG.anonKey,
+    'Content-Type': 'application/json'
+  };
+}
+function setSyncStatus(text, isErr) {
+  syncStateText = text || '';
+  renderMeta();
+}
+async function pushState() {
+  if (!syncEnabled || applyingRemote) return;
+  const data = collectSharedState();
+  const updated_at = new Date().toISOString();
+  try {
+    const resp = await fetch(SYNC_CONFIG.url.replace(/\/$/, '') + '/rest/v1/app_state?id=eq.1', {
+      method: 'PATCH',
+      headers: Object.assign(syncHeaders(), { 'Prefer': 'return=minimal' }),
+      body: JSON.stringify({ data: data, updated_at: updated_at })
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    lastRemoteUpdated = updated_at;
+    syncDirty = false;
+    setSyncStatus(i18n[currentLang].syncOn, false);
+  } catch (e) {
+    setSyncStatus(i18n[currentLang].syncError, true);
+  }
+}
+function schedulePush() {
+  if (!syncEnabled || applyingRemote) return;
+  syncDirty = true;
+  setSyncStatus(i18n[currentLang].syncing, false);
+  if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushState, 800);
+}
+async function pullState(force) {
+  if (!syncEnabled) return false;
+  if (syncDirty && !force) return false; // never overwrite unsaved local edits
+  try {
+    const resp = await fetch(SYNC_CONFIG.url.replace(/\/$/, '') + '/rest/v1/app_state?id=eq.1&select=data,updated_at', { headers: syncHeaders() });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const rows = await resp.json();
+    if (!rows || !rows.length) return false;
+    const row = rows[0];
+    if (row.updated_at === lastRemoteUpdated && !force) return false;
+    applySharedState(row.data || {});
+    lastRemoteUpdated = row.updated_at;
+    setSyncStatus(i18n[currentLang].syncOn, false);
+    return true;
+  } catch (e) {
+    setSyncStatus(i18n[currentLang].syncError, true);
+    return false;
+  }
+}
+// Auto-push whenever a shared key changes — covers notes, links, topics,
+// status, takeaways, hidden/purged lists and user-added reports without
+// touching each individual save function.
+(function hookStorageWrites() {
+  const _set = Storage.prototype.setItem;
+  const _remove = Storage.prototype.removeItem;
+  Storage.prototype.setItem = function (k, v) {
+    _set.call(this, k, v);
+    if (syncEnabled && isSharedKey(k) && !applyingRemote) schedulePush();
+  };
+  Storage.prototype.removeItem = function (k) {
+    _remove.call(this, k);
+    if (syncEnabled && isSharedKey(k) && !applyingRemote) schedulePush();
+  };
+})();
+// Poll for changes made by other devices/users.
+if (syncEnabled) {
+  setInterval(function () {
+    pullState(false).then(function (changed) {
+      if (changed && typeof renderReports === 'function') renderReports();
+    });
+  }, SYNC_CONFIG.pollMs);
+}
 
 // All selectable topics (order used in the edit dropdown)
 const ALL_TOPICS = [
@@ -1071,9 +1270,48 @@ function setStatusFilter(val) {
   renderReports();
 }
 
+// ===== Data freshness metadata =====
+let siteMeta = null;
+function renderMeta() {
+  const el = document.getElementById('headerMeta');
+  if (!el) return;
+  const t = i18n[currentLang] || i18n.en;
+  if (!siteMeta || !siteMeta.last_updated) {
+    el.textContent = '';
+    return;
+  }
+  const upd = siteMeta.last_updated.replace(/-/g, '/');
+  let text = t.lastUpdated + ': ' + upd;
+  if (siteMeta.last_checked && siteMeta.last_checked !== siteMeta.last_updated) {
+    text += '  ·  ' + t.lastChecked + ': ' + siteMeta.last_checked.replace(/-/g, '/');
+  }
+  if (syncStateText) text += '  ·  ' + syncStateText;
+  el.textContent = text;
+}
+async function loadMeta() {
+  try {
+    const resp = await fetch('meta.json', { cache: 'no-store' });
+    if (resp.ok) siteMeta = await resp.json();
+  } catch (e) { /* meta.json optional */ }
+  renderMeta();
+}
+
 // ===== Load data =====
 async function loadReports() {
   try {
+    loadMeta();
+    // Pull the shared cloud state first so every device/user sees the same
+    // notes, links, topics, statuses, takeaways and recycle bin.
+    if (syncEnabled) {
+      await pullState(true);
+      // First-ever run: if cloud table is empty but this browser already has
+      // local edits, seed the cloud with them so nothing is lost.
+      const localState = collectSharedState();
+      if (!lastRemoteUpdated && Object.keys(localState).length > 0) {
+        setSyncStatus(i18n[currentLang].syncing, false);
+        await pushState();
+      }
+    }
     const response = await fetch('reports.json');
     if (!response.ok) throw new Error('HTTP ' + response.status);
     reports = await response.json();
@@ -1140,6 +1378,7 @@ function setLang(lang) {
       if (key && i18n[lang][key]) opt.textContent = i18n[lang][key];
     });
   });
+  renderMeta();
   renderReports();
 }
 
@@ -1188,9 +1427,10 @@ function populateMonthFilter() {
 function getFilteredReports() {
   const cutoff = getTimeCutoff();
   const hidden = getHiddenReports();
+  const purged = getPurgedReports();
   return reports.filter(r => {
     const rid = getReportId(r);
-    if (hidden.includes(rid)) return false;
+    if (hidden.includes(rid) || purged.includes(rid)) return false;
     const effTopics = getReportTopics(r, rid);
     const topicMatch = currentTopic === 'all' || effTopics.includes(currentTopic);
     const status = getReportStatus(rid);
@@ -1207,10 +1447,17 @@ function getFilteredReports() {
   });
 }
 
-// ===== Delete / Hide reports =====
+// ===== Recycle bin (hidden / purged reports) — shared via cloud =====
 function getHiddenReports() {
   try { return JSON.parse(localStorage.getItem('hidden-reports') || '[]'); }
   catch(e) { return []; }
+}
+function getPurgedReports() {
+  try { return JSON.parse(localStorage.getItem('purged-reports') || '[]'); }
+  catch(e) { return []; }
+}
+function findReportByRid(rid) {
+  return reports.find(r => getReportId(r) === rid) || null;
 }
 
 function deleteReport(rid) {
@@ -1221,11 +1468,76 @@ function deleteReport(rid) {
   renderReports();
 }
 
-function restoreHiddenReports() {
-  const hidden = getHiddenReports();
-  if (!hidden.length) { alert(i18n[currentLang].noHidden); return; }
-  localStorage.removeItem('hidden-reports');
+// Restore a single hidden report back to the list.
+function restoreReport(rid) {
+  const hidden = getHiddenReports().filter(x => x !== rid);
+  localStorage.setItem('hidden-reports', JSON.stringify(hidden));
+  renderRecycleBin();
   renderReports();
+}
+
+// Permanently delete: requires the shared password. Removed from hidden list
+// and added to purged list so it stays gone across all devices/users.
+function purgeReport(rid) {
+  const pass = window.prompt(i18n[currentLang].purgePrompt);
+  if (pass === null) return;
+  if (pass !== RECYCLE_PASSWORD) { alert(i18n[currentLang].purgeWrong); return; }
+  const hidden = getHiddenReports().filter(x => x !== rid);
+  localStorage.setItem('hidden-reports', JSON.stringify(hidden));
+  const purged = getPurgedReports();
+  if (!purged.includes(rid)) purged.push(rid);
+  localStorage.setItem('purged-reports', JSON.stringify(purged));
+  renderRecycleBin();
+  renderReports();
+}
+
+// Empty the entire recycle bin — also password protected.
+function emptyRecycleBin() {
+  const hidden = getHiddenReports();
+  if (!hidden.length) return;
+  const pass = window.prompt(i18n[currentLang].purgePrompt);
+  if (pass === null) return;
+  if (pass !== RECYCLE_PASSWORD) { alert(i18n[currentLang].purgeWrong); return; }
+  const purged = getPurgedReports();
+  hidden.forEach(rid => { if (!purged.includes(rid)) purged.push(rid); });
+  localStorage.setItem('purged-reports', JSON.stringify(purged));
+  localStorage.setItem('hidden-reports', JSON.stringify([]));
+  renderRecycleBin();
+  renderReports();
+}
+
+function openRecycleBin() {
+  document.getElementById('recycleModal').classList.add('visible');
+  renderRecycleBin();
+}
+function closeRecycleBin() {
+  document.getElementById('recycleModal').classList.remove('visible');
+}
+function renderRecycleBin() {
+  const body = document.getElementById('recycleList');
+  if (!body) return;
+  const t = i18n[currentLang];
+  const hidden = getHiddenReports();
+  if (!hidden.length) {
+    body.innerHTML = '<div class="recycle-empty">' + t.recycleEmpty + '</div>';
+    return;
+  }
+  body.innerHTML = hidden.slice().reverse().map(rid => {
+    const r = findReportByRid(rid);
+    const title = r ? L(r, 'title') : rid;
+    const src = r ? sourceName(r.source) : '';
+    const date = r ? r.date : '';
+    return '<div class="recycle-item">' +
+      '<div class="recycle-item-info">' +
+        '<div class="recycle-item-title">' + escapeHtml(title) + '</div>' +
+        '<div class="recycle-item-meta">' + escapeHtml(src) + (date ? ' · ' + date : '') + '</div>' +
+      '</div>' +
+      '<div class="recycle-item-actions">' +
+        '<button class="recycle-btn restore" onclick="restoreReport(\'' + rid + '\')">' + t.restoreOne + '</button>' +
+        '<button class="recycle-btn purge" onclick="purgeReport(\'' + rid + '\')">' + t.purgeOne + '</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
 }
 
 // ===== Sidebar =====
