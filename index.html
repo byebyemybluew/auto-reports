@@ -270,6 +270,16 @@ header {
 .filepath-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
 .filepath-btn.copied { color: var(--tag-nev); border-color: var(--tag-nev); }
 
+/* ===== Sync-translation toast ===== */
+.sync-toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 2000;
+  background: var(--card-bg); border: 1px solid var(--accent); color: var(--text);
+  padding: 12px 18px; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.22);
+  font-size: 13px; line-height: 1.5; max-width: 360px; pointer-events: none;
+  opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s;
+}
+.sync-toast.visible { opacity: 1; transform: translateY(0); }
+
 /* ===== File link modal ===== */
 .flink-modal {
   display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
@@ -598,6 +608,11 @@ const i18n = {
     highlight: 'Highlight',
     clearHighlight: 'Clear Highlights',
     highlightHint: 'Select text then click Highlight',
+    saveSync: 'Save & Sync Translation',
+    syncing: 'Translating to the other language...',
+    synced: 'Saved. Synced to the other language.',
+    syncFailed: 'Saved, but auto-translation failed. Other language was not updated.',
+    overwriteConfirm: 'The other language version already has your manual edits. Overwrite it with the translated text?',
     source: 'Source',
     keywords: 'Keywords',
     link: 'Link',
@@ -675,6 +690,11 @@ const i18n = {
     highlight: '高亮',
     clearHighlight: '清除高亮',
     highlightHint: '选中文字后点击高亮',
+    saveSync: '保存并同步翻译',
+    syncing: '正在翻译成另一种语言...',
+    synced: '已保存，并同步到另一种语言。',
+    syncFailed: '已保存，但自动翻译失败，另一种语言未更新。',
+    overwriteConfirm: '另一种语言版本已有你的手动编辑，是否用翻译结果覆盖？',
     source: '来源',
     keywords: '关键词',
     link: '链接',
@@ -1064,7 +1084,7 @@ function renderReports() {
         <div class="takeaways-toolbar" id="tb-${tid}">
           <button class="toolbar-btn" onclick="highlightSelection('${tid}')">${i18n[currentLang].highlight}</button>
           <button class="toolbar-btn" onclick="clearHighlights('${tid}')">${i18n[currentLang].clearHighlight}</button>
-          <button class="toolbar-btn primary" onclick="saveTakeaways('${tid}','${rid}')">${i18n[currentLang].save}</button>
+          <button class="toolbar-btn primary" onclick="saveTakeaways('${tid}','${rid}')">${i18n[currentLang].saveSync}</button>
           <span class="toolbar-hint">${i18n[currentLang].highlightHint}</span>
         </div>
         <div class="takeaways-actions">
@@ -1123,15 +1143,110 @@ function toggleEditMode(id) {
   }
 }
 
-function saveTakeaways(id, rid) {
+// ===== Auto translation sync =====
+const TRANSLATE_ENDPOINT = 'https://api.mymemory.translated.net/get';
+let syncToastTimer = null;
+function showSyncToast(msg, isError) {
+  let t = document.getElementById('syncToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'syncToast'; t.className = 'sync-toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.borderColor = isError ? 'var(--tag-nev)' : 'var(--accent)';
+  t.classList.add('visible');
+  if (syncToastTimer) clearTimeout(syncToastTimer);
+  syncToastTimer = setTimeout(() => t.classList.remove('visible'), 4500);
+}
+
+// Translate plain text via the free MyMemory endpoint (CORS enabled, no API key).
+// Runs in the user's browser, so the free quota is per user IP.
+async function translateText(text, fromLang, toLang) {
+  const langpair = fromLang + '|' + toLang; // e.g. en|zh-CN
+  const chunks = splitForTranslation(text, 480); // MyMemory anonymous limit ~500 bytes/query
+  const out = [];
+  for (const chunk of chunks) {
+    if (!chunk.trim()) { out.push(chunk); continue; }
+    const url = TRANSLATE_ENDPOINT + '?q=' + encodeURIComponent(chunk) + '&langpair=' + encodeURIComponent(langpair);
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    let t = data && data.responseData && data.responseData.translatedText;
+    if (!t || /MYMEMORY WARNING|QUERY LENGTH|INVALID/i.test(t)) throw new Error(t || 'bad translation');
+    out.push(t);
+  }
+  return out.join('');
+}
+
+// Split by sentences so each chunk stays under the byte budget (UTF-8 aware-ish).
+function splitForTranslation(text, limit) {
+  const sentences = text.split(/(?<=[.!?。！？;\n])/);
+  const chunks = [];
+  let buf = '';
+  const byteLen = s => { let n = 0; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); n += c < 0x80 ? 1 : (c < 0x800 ? 2 : 3); } return n; };
+  for (const s of sentences) {
+    if (byteLen(buf + s) <= limit) { buf += s; }
+    else {
+      if (buf) { chunks.push(buf); buf = ''; }
+      if (byteLen(s) <= limit) buf = s;
+      else {
+        // hard-split an over-long sentence by characters
+        let part = '';
+        for (const ch of s) {
+          if (byteLen(part + ch) > limit) { chunks.push(part); part = ''; }
+          part += ch;
+        }
+        buf = part;
+      }
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length ? chunks : [''];
+}
+
+// Plain text from an HTML string (preserves <mark> text content, drops tags).
+function htmlToPlain(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return d.textContent || '';
+}
+
+async function saveTakeaways(id, rid) {
   const el = document.getElementById(id);
   const toolbar = document.getElementById('tb-' + id);
-  // Store per-language: English edits no longer overwrite the Chinese version.
-  localStorage.setItem('report-takeaways-' + rid + '-' + currentLang, el.innerHTML);
+  const savedHtml = el.innerHTML;
+  const currentLangSaved = currentLang;
+  // 1) Always save the CURRENT language version first (local, no dependency).
+  localStorage.setItem('report-takeaways-' + rid + '-' + currentLangSaved, savedHtml);
   el.classList.remove('editing');
   el.contentEditable = 'false';
   toolbar.classList.remove('visible');
-  // Show edited badge
+  renderReports();
+
+  const otherLang = currentLangSaved === 'en' ? 'zh' : 'en';
+  const fromPair = currentLangSaved === 'en' ? 'en' : 'zh-CN';
+  const toPair = currentLangSaved === 'en' ? 'zh-CN' : 'en';
+  const plain = htmlToPlain(savedHtml).trim();
+  if (!plain) return;
+
+  // 2) Overwrite rule (user choice: confirm): only ask if the OTHER language already has a manual edit.
+  const otherExisting = getSavedTakeaways(rid, otherLang);
+  if (otherExisting !== null) {
+    const ok = window.confirm(i18n[currentLangSaved].overwriteConfirm);
+    if (!ok) return; // user declined -> keep other version as-is
+  }
+
+  // 3) Translate and write into the other language version.
+  showSyncToast(i18n[currentLangSaved].syncing, false);
+  try {
+    const translated = await translateText(plain, fromPair, toPair);
+    // Store as plain text with <br> for readability; highlights are language-specific and not carried over.
+    localStorage.setItem('report-takeaways-' + rid + '-' + otherLang, escapeHtml(translated).replace(/\n/g, '<br>'));
+    showSyncToast(i18n[currentLangSaved].synced, false);
+  } catch (e) {
+    showSyncToast(i18n[currentLangSaved].syncFailed, true);
+  }
   renderReports();
 }
 
