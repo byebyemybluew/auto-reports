@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      copilot-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,26 +21,28 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install Copilot CLI
-        run: npm install -g @github/copilot
-
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Run crawler with Copilot AI
+      - name: Run crawler with free AI summarization
         run: python fetch_reports.py
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          # Provider defaults to siliconflow; override with a repo Variable if needed.
+          AI_PROVIDER: ${{ vars.AI_PROVIDER || 'siliconflow' }}
+          # Only the key matching AI_PROVIDER is required; the rest are optional fallbacks.
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
       - name: Commit and push
         run: |
           git config user.name "Auto Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports.json
-          git diff --staged --quiet || git commit -m "Auto-update: $(date -u '+%Y-%m-%d') reports"
-          git push
+          git add reports.json meta.json
+          if git diff --staged --quiet; then
+            echo "No report changes, nothing to commit."
+          else
+            git commit -m "Auto-update: $(date -u '+%Y-%m-%d') reports"
+            git push
+          fi

@@ -281,42 +281,72 @@ def normalize_date(date_str):
 # ---------------------------------------------------------------------------
 
 def crawl_eastmoney():
-    """Crawl East Money (东方财富) for Chinese securities auto industry reports."""
+    """Crawl East Money (东方财富) industry research reports for auto-related titles.
+
+    This is the most reliable discovery channel: a structured JSON API that
+    returns freshly published Chinese securities/industry reports with the
+    publishing brokerage and date. We pull several pages of industry reports
+    (qType=1) and keep only automotive-relevant titles.
+
+    Notes on the API (verified 2026-12):
+      - qType is REQUIRED and primitive; 1 = industry reports, 0 = company reports.
+      - Do NOT pass industryCode=370000: that code returns zero rows. Pull all
+        industry reports and filter by title keywords instead.
+      - pdfUrl is usually empty; infoCode builds a stable report-detail link.
+    """
     reports = []
     today = datetime.now()
     begin = (today - timedelta(days=DAYS_BACK)).strftime("%Y-%m-%d")
     end = today.strftime("%Y-%m-%d")
 
-    # East Money report API - auto industry (industryCode=370000)
     url = "https://reportapi.eastmoney.com/report/list"
-    params = {
-        "industryCode": "370000",
-        "pageSize": 50,
-        "pageNo": 1,
-        "beginTime": begin,
-        "endTime": end,
-        "sortTypes": -1,
-        "sortFields": "publishDate",
-        "fields": "",
-        "p": 1,
-        "pageNum": 1,
-    }
+    headers = {**HEADERS, "Referer": "https://data.eastmoney.com/report/"}
+    # Core automotive signals — a title must contain at least one of these.
+    auto_kw = ["汽车", "整车", "零部件", "车市", "乘用车", "商用车", "重卡",
+               "智驾", "智能驾驶", "新能源车", "电动车", "锂电池", "动力电池",
+               "auto", "vehicle", "automotive", "EV ", "battery"]
+    # Context signals — raise confidence when combined with a weaker title.
+    context_kw = ["新能源", "电池", "锂电", "出海", "出口", "储能"]
+    # Hard excludes — these industries are not our focus even if a word matches.
+    exclude_kw = ["煤炭", "医药", "CXO", "半导体", "算力", "芯片", "地产", "银行",
+                  "光伏", "风电", "海风", "电力设备", "机器人产业链", "OpenAI",
+                  "有色金属", "药品", "创新药", "化妆品", "食品", "农业"]
 
-    try:
-        resp = requests.get(url, params=params, headers=HEADERS, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        items = data.get("data") or []
-        print(f"  [East Money] Found {len(items)} reports")
+    MAX_AUTO_REPORTS = 15  # keep the feed high-quality, not flooded with weeklies
+    seen = set()
+    for page in range(1, 6):  # up to 5 pages x 100 = 500 recent industry reports
+        params = {
+            "pageSize": 100,
+            "pageNo": page,
+            "beginTime": begin,
+            "endTime": end,
+            "qType": 1,
+            "pageNumber": page,
+        }
+        try:
+            resp = requests.get(url, params=params, headers=headers, timeout=30)
+            resp.raise_for_status()
+            items = resp.json().get("data") or []
+        except Exception as e:
+            print(f"  [East Money] page {page} error: {e}")
+            break
+        if not items:
+            break
 
+        page_auto = 0
         for item in items:
-            title = item.get("title", "").replace("<b>", "").replace("</b>", "")
+            title = item.get("title", "").replace("<b>", "").replace("</b>", "").strip()
             if not title:
                 continue
-            org_name = item.get("orgSName", item.get("researcher", "Unknown"))
-            publish_date = item.get("publishDate", "")
-            if publish_date:
-                publish_date = publish_date[:10]
+            if any(x in title for x in exclude_kw):
+                continue
+            core = any(k in title for k in auto_kw)
+            context = any(k in title for k in context_kw)
+            if not (core or context):
+                continue
+            # Only skip weak "context-only" titles unless they are clearly auto.
+            if not core and not any(k in title for k in ["汽车", "车", "电池", "新能源"]):
+                continue
             info_code = item.get("infoCode", "")
             pdf_url = item.get("pdfUrl", "")
             if pdf_url:
@@ -325,26 +355,28 @@ def crawl_eastmoney():
                 link = f"https://data.eastmoney.com/report/zw_research.jshtml?infocode={info_code}"
             else:
                 continue
-
-            # Filter for automotive relevance
-            if not any(kw in title for kw in ["汽车", "新能源", "电池", "锂电", "智驾",
-                                               "智能", "出海", "出口", "整车", "零部件",
-                                               "auto", "vehicle", "EV", "battery"]):
+            if link in seen:
                 continue
-
+            seen.add(link)
+            publish_date = (item.get("publishDate", "") or "")[:10]
             reports.append({
                 "date": publish_date or today.strftime("%Y-%m-%d"),
                 "topics": classify_topics(title),
                 "title": title,
-                "source": org_name,
+                "source": item.get("orgSName") or item.get("researcher") or "Unknown",
                 "keywords": "",
                 "takeaways": "",
                 "lang": "CN",
                 "link": link,
             })
-    except Exception as e:
-        print(f"  [East Money] Error: {e}")
+            page_auto += 1
+        print(f"  [East Money] page {page}: {len(items)} industry reports, {page_auto} auto-related")
+        if len(reports) >= MAX_AUTO_REPORTS:
+            break
+        time.sleep(1)
 
+    reports = reports[:MAX_AUTO_REPORTS]
+    print(f"  [East Money] Total auto reports (capped at {MAX_AUTO_REPORTS}): {len(reports)}")
     return reports
 
 
@@ -1202,7 +1234,10 @@ def _ai_provider_config():
     Returns (provider_name, config_dict) or (None, None) if not configured /
     no API key present. Providers are OpenAI-compatible so one code path fits.
     """
-    provider = os.getenv("AI_PROVIDER", "groq").strip().lower()
+    # Fall back to siliconflow when unset OR empty. GitHub injects an empty
+    # string (not the default) when a repo Variable is left blank, so using
+    # `or` here prevents an accidental "Unknown AI_PROVIDER" skip.
+    provider = (os.getenv("AI_PROVIDER") or "siliconflow").strip().lower()
     cfg = AI_PROVIDERS.get(provider)
     if not cfg:
         print(f"  [AI] Unknown AI_PROVIDER '{provider}', skipping")
@@ -1297,11 +1332,15 @@ Return ONLY a strict JSON object (no markdown, no explanation) with these keys:
         content = content.strip()
         if content.startswith("```"):
             content = content.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
-        json_start, json_end = content.find("{"), content.rfind("}") + 1
-        if json_start < 0 or json_end <= json_start:
+        json_start = content.find("{")
+        if json_start < 0:
             print(f"    AI output had no JSON object: {content[:120]}")
             return False
-        parsed = json.loads(content[json_start:json_end])
+        # raw_decode stops at the end of the FIRST complete JSON object and
+        # ignores any trailing text/reasoning the model may append. Using
+        # rfind('}') here instead would swallow that trailing text and raise
+        # "Extra data", silently dropping the summary.
+        parsed, _ = json.JSONDecoder().raw_decode(content[json_start:])
         got = False
         for field in ("takeaways", "takeaways_zh", "title_zh", "keywords_zh"):
             val = parsed.get(field)
@@ -1349,14 +1388,21 @@ def main():
             print(f"  -> Error: {e}\n")
         time.sleep(2)  # be polite between sources
 
-    # Primary discovery: Copilot CLI's own web_search (your Copilot, no third-party API)
-    print("\n[Copilot Web Search] Discovering authority reports across the web...\n")
-    copilot_found = crawl_copilot_web_search()
-    print(f"  -> {len(copilot_found)} authority reports discovered by Copilot\n")
-    all_new.extend(copilot_found)
+    # Optional discovery: Copilot CLI web search, only if a subscription-backed
+    # CLI is actually installed. Silently skipped otherwise (no CLI in Actions).
+    import shutil as _shutil
+    if _shutil.which("copilot"):
+        print("\n[Copilot Web Search] Copilot CLI found, discovering authority reports...\n")
+        copilot_found = crawl_copilot_web_search()
+        print(f"  -> {len(copilot_found)} authority reports discovered by Copilot\n")
+        all_new.extend(copilot_found)
+    else:
+        print("\n[Copilot Web Search] Skipped (CLI not installed) — East Money API is primary.\n")
 
-    # Supplement: public search engines (free, filtered by authority whitelist)
-    print("\n[Web Search] Searching the web via DuckDuckGo / Bing (authority whitelist on)...\n")
+    # Supplement: public search engines. These are best-effort only — Bing HTML
+    # parsing and DuckDuckGo are frequently blocked/throttled, so failures here
+    # do not affect the reliable East Money + authority-seed channels.
+    print("\n[Web Search] Best-effort web search via DuckDuckGo / Bing...\n")
     web_found = crawl_web_search_all()
     print(f"  -> {len(web_found)} authority reports discovered\n")
     all_new.extend(web_found)
