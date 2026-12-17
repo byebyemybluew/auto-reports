@@ -993,9 +993,14 @@ const sourceZh = {
   'ACEA': '欧洲汽车工业协会（ACEA）',
   'IEA': '国际能源署（IEA）'
 };
+// A few co-authored Chinese reports store their source in Chinese. On the EN
+// page we translate those to English so every source reads in the active language.
+const sourceEn = {
+  '华汽研究院 × 罗兰贝格': 'Huaqi Research Institute × Roland Berger'
+};
 function sourceName(src) {
   if (currentLang === 'zh') return sourceZh[src] || src;
-  return src;
+  return sourceEn[src] || src;
 }
 
 let currentLang = 'en';
@@ -1471,6 +1476,7 @@ function getFilteredReports() {
     const searchMatch = !q ||
       L(r, 'title').toLowerCase().includes(q) ||
       r.source.toLowerCase().includes(q) ||
+      sourceName(r.source).toLowerCase().includes(q) ||
       L(r, 'keywords').toLowerCase().includes(q) ||
       L(r, 'takeaways').toLowerCase().includes(q);
     return topicMatch && statusMatch && timeMatch && monthMatch && searchMatch;
