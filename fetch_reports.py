@@ -91,8 +91,58 @@ AUTHORITY_DOMAINS = {
     "iea.org": "IEA",
     "oica.org": "OICA",
     "cpcaauto.com": "乘联会",
-    # --- China automotive research firms ---
+    # --- China automotive research firms / think tanks ---
     "landroads.com": "杰兰路 (LandRoads)",
+    "catarc.ac.cn": "中国汽车技术研究中心 (CATARC)",
+    "gasgoo.com": "盖世汽车",
+    "iyiou.com": "亿欧智库",
+    "iresearch.com.cn": "艾瑞咨询",
+    "leadleo.com": "头豹研究院",
+    "qianzhan.com": "前瞻产业研究院",
+    # --- Global market research / data providers ---
+    "spglobal.com": "S&P Global Mobility",
+    "marklines.com": "MarkLines",
+    "jdpower.com": "J.D. Power",
+    "jdpower.com.cn": "J.D. Power 中国",
+    "lmc-automotive.com": "LMC Automotive",
+    # --- OEM / battery maker white papers ---
+    "catl.com": "宁德时代 (CATL)",
+    "byd.com": "比亚迪 (BYD)",
+    "tesla.com": "Tesla",
+}
+
+# ---------------------------------------------------------------------------
+# Free AI provider configuration (OpenAI-compatible chat completions)
+# ---------------------------------------------------------------------------
+# No paid API key required. Pick a provider with the AI_PROVIDER env var;
+# set the matching <PROVIDER>_API_KEY in GitHub Actions Secrets.
+# Every provider here exposes an OpenAI-compatible /chat/completions endpoint,
+# so a single code path powers bilingual Key-Findings generation.
+AI_PROVIDERS = {
+    "groq": {
+        "base_url": "https://api.groq.com/openai/v1",
+        "model": os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
+        "key_env": "GROQ_API_KEY",
+        "key_url": "https://console.groq.com/keys",
+    },
+    "gemini": {
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        "key_env": "GEMINI_API_KEY",
+        "key_url": "https://aistudio.google.com/app/apikey",
+    },
+    "siliconflow": {
+        "base_url": "https://api.siliconflow.cn/v1",
+        "model": os.getenv("SILICONFLOW_MODEL", "deepseek-ai/DeepSeek-V4-Flash"),
+        "key_env": "SILICONFLOW_API_KEY",
+        "key_url": "https://cloud.siliconflow.cn/me/account/ak",
+    },
+    "openrouter": {
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": os.getenv("OPENROUTER_MODEL", "qwen/qwen3-8b:free"),
+        "key_env": "OPENROUTER_API_KEY",
+        "key_url": "https://openrouter.ai/keys",
+    },
 }
 
 # WeChat official account __biz IDs that count as authority sources.
@@ -130,6 +180,19 @@ SEARCH_QUERIES = [
     "杰兰路 LandRoads 汽车 研究",
     "site:weibo.com 杰兰路 报告 2026",
     "site:weibo.com 杰兰路 新能源汽车 研究",
+    # --- Broader think tanks / research houses (diversify sources) ---
+    "盖世汽车 研究院 报告 2026 新能源",
+    "亿欧智库 汽车 研究报告 2026",
+    "艾瑞咨询 新能源汽车 报告 2026",
+    "头豹研究院 汽车 电池 报告 2026",
+    "中国汽车技术研究中心 报告 2026",
+    "SNE Research battery report 2026",
+    "J.D. Power automotive study 2026",
+    "CATARC China automotive report 2026",
+    "SAE international automotive report 2026",
+    "IEA global EV outlook 2026",
+    "bloombergnef electric vehicle 2026 report",
+    "Yole automotive semiconductor report 2026",
 ]
 
 # A result is kept only if its title/URL looks like a formal report.
@@ -642,6 +705,82 @@ def is_repost_source(org):
     return org == REPOST_SOURCE_NAME
 
 
+# ---------------------------------------------------------------------------
+# Source quality scoring (quality-based judgement instead of a hard whitelist)
+# ---------------------------------------------------------------------------
+# Reports from NEW / unlisted but credible sources are now accepted if they
+# score high enough. The 45-day recency window is unchanged and applied by
+# callers — we still only want the most recent reports.
+MIN_QUALITY_SCORE = 4
+
+# domain fragments that suggest a research / publication source
+RESEARCH_URL_HINTS = (
+    "research", "insight", "report", "publication", "pdf",
+    "whitepaper", "white-paper", "study", "outlook", "academy",
+)
+
+# readable name overrides for common platforms that are not formal institutes
+SOURCE_NAME_OVERRIDES = {
+    "mp.weixin.qq.com": "WeChat Article",
+    "weibo.com": "Weibo Repost",
+    "weibo.cn": "Weibo Repost",
+    "zhihu.com": "Zhihu",
+    "36kr.com": "36Kr",
+    "yicai.com": "第一财经",
+    "eeo.com.cn": "经济观察报",
+    "stcn.com": "证券时报",
+    "cnstock.com": "上海证券报",
+    "cs.com.cn": "中国证券报",
+    "jiemian.com": "界面新闻",
+    "caixin.com": "财新",
+    "seekingalpha.com": "Seeking Alpha",
+    "morningstar.com": "Morningstar",
+}
+
+
+def infer_source(url):
+    """Infer a readable institution name from a URL when not on the whitelist."""
+    host = _domain_of(url)
+    if not host:
+        return ""
+    for domain, name in SOURCE_NAME_OVERRIDES.items():
+        if host == domain or host.endswith("." + domain):
+            return name
+    labels = [p for p in host.split(".") if p not in ("www", "com", "co", "org", "net", "edu", "gov", "cn")]
+    if not labels:
+        return host
+    name = labels[0]
+    return name[0].upper() + name[1:] if name else host
+
+
+def report_quality_score(title, url, snippet="", org=None):
+    """Score how likely a search hit is a high-quality formal report.
+
+    Higher is better. Callers keep only score >= MIN_QUALITY_SCORE and still
+    enforce the 45-day recency window. This replaces the old "whitelist only"
+    rule so credible reports from new sources are not missed.
+    """
+    text = (title + " " + snippet).lower()
+    url_l = (url or "").lower()
+    score = 0
+    if org:                                                   # authoritative source
+        score += 4
+    if looks_like_report(title, url):                         # formal-report title / PDF
+        score += 3
+    if ".pdf" in url_l:                                       # direct PDF link
+        score += 2
+    host = _domain_of(url) or ""
+    if any(h in host for h in RESEARCH_URL_HINTS):            # research-y domain
+        score += 1
+    if re.search(r"20\d{2}", title or ""):                    # dated report
+        score += 1
+    if snippet and len(snippet.strip()) >= 60:                # substantive excerpt
+        score += 1
+    if any(x in text for x in EXCLUDE_TITLE_KEYWORDS):        # obvious non-report
+        score -= 100
+    return score
+
+
 def looks_like_report(title, url=""):
     """Heuristic: formal research report rather than a news item."""
     text = (title + " " + url).lower()
@@ -763,15 +902,21 @@ def keyword_to_reports(keyword, max_results=20):
         if len(title) < 12 or not link:
             continue
         org = authority_for_report(link, title, snippet)
-        # Weibo reposts skip the strict formal-title heuristic: their titles are
-        # written by third-party accounts, not the research firm itself.
-        if not org or (not is_repost_source(org) and not looks_like_report(title, link)) or link in seen:
+        # Quality-based judgement: whitelisted sources score high automatically,
+        # but credible unlisted sources are accepted too if they look like a
+        # formal report (see report_quality_score). Weibo reposts are exempt
+        # from the formal-title heuristic (their titles are third-party written).
+        quality = report_quality_score(title, link, snippet, org)
+        if is_repost_source(org):
+            quality = max(quality, MIN_QUALITY_SCORE)
+        if quality < MIN_QUALITY_SCORE or link in seen:
             continue
         seen.add(link)
         date = _search_date(snippet + " " + link)
         if not date:
             continue
         # Keep only recent reports; stale items would pollute the timeline.
+        # The 45-day window is unchanged — only the most recent reports.
         try:
             if (datetime.now() - datetime.strptime(date, "%Y-%m-%d")).days > DAYS_BACK:
                 continue
@@ -781,7 +926,7 @@ def keyword_to_reports(keyword, max_results=20):
             "date": date,
             "topics": classify_topics(title, snippet),
             "title": title,
-            "source": org,
+            "source": org or infer_source(link),
             "keywords": "",
             "takeaways": snippet[:300],
             "lang": detect_lang(title),
@@ -825,8 +970,10 @@ def crawl_copilot_web_search():
 
 Use your web_search tool to find the LATEST automotive industry research reports published between {cutoff} and {today}.
 
-Only accept reports from these authority sources (their official domains):
+Prioritise these authority sources (their official domains):
 {domains}
+
+IMPORTANT — source diversity: do NOT limit yourself to the list above. Accept high-quality formal research reports from ANY credible institution — think tanks, industry associations, banks, research houses, OEM/battery white papers, consultancies worldwide. Judge by report QUALITY: it must be a formal report (not news/press release/marketing), from an identifiable institution, with a real date and a REAL URL. Prefer authoritative sources but include credible new ones you discover.
 
 Also accept reports from these WeChat official-account publishers (their article URLs contain the given __biz id):
 {wechat_sources}
@@ -890,11 +1037,18 @@ RULES:
             continue
         link = str(it.get("link", "")).strip()
         title = str(it.get("title", "")).strip()
-        # Whitelist check guards against hallucinated URLs; reposts are resolved
-        # from the title/takeaways context (Weibo links + 杰兰路 keyword).
-        org = authority_for_report(link, title, str(it.get("takeaways", "")) + " " + str(it.get("title_zh", "")))
-        if not link or not title or len(title) < 10 or not org:
+        # Quality-based check guards against hallucinated / low-quality URLs while
+        # allowing credible sources beyond the whitelist. Source is resolved from
+        # the whitelist, else inferred from the domain.
+        ctx = str(it.get("takeaways", "")) + " " + str(it.get("title_zh", ""))
+        org = authority_for_report(link, title, ctx)
+        quality = report_quality_score(title, link, ctx, org)
+        if is_repost_source(org):
+            quality = max(quality, MIN_QUALITY_SCORE)
+        if not link or not title or len(title) < 10 or quality < MIN_QUALITY_SCORE:
             continue
+        if not org:
+            org = infer_source(link)
         date = normalize_date(str(it.get("date", "")))
         if not date:
             continue
@@ -933,6 +1087,10 @@ AUTHORITY_SEED_URLS = [
     ("JPMorgan Chase", "https://www.jpmorgan.com/insights"),
     ("Morgan Stanley", "https://www.morganstanley.com/ideas"),
     ("UBS", "https://www.ubs.com/global/en/wealthmanagement/insights.html"),
+    ("S&P Global Mobility", "https://www.spglobal.com/mobility/en/research-analysis.html"),
+    ("J.D. Power", "https://www.jdpower.com/automotive/research"),
+    ("SNE Research", "https://www.sneresearch.com/en/report/"),
+    ("IEA", "https://www.iea.org/reports"),
 ]
 
 AUTO_RELEVANCE = [
@@ -1035,130 +1193,124 @@ def merge_reports(existing, new_reports):
 
 
 # ---------------------------------------------------------------------------
-# AI Key Findings summarization (optional, requires API key)
+# AI Key Findings summarization (free OpenAI-compatible LLM API)
 # ---------------------------------------------------------------------------
 
-def ai_generate_takeaways(report):
-    """Generate key takeaways using GitHub Copilot CLI.
+def _ai_provider_config():
+    """Resolve the selected free AI provider from environment variables.
 
-    Uses the 'copilot' CLI tool (installed via npm) in non-interactive mode.
-    Requires COPILOT_GITHUB_TOKEN environment variable for authentication.
-
-    This works with your existing GitHub Copilot subscription — no third-party
-    API key needed. The CLI is installed by the GitHub Actions workflow.
-
-    Generates both English (takeaways) and Chinese (takeaways_zh) versions,
-    plus Chinese title (title_zh) and keywords (keywords_zh).
+    Returns (provider_name, config_dict) or (None, None) if not configured /
+    no API key present. Providers are OpenAI-compatible so one code path fits.
     """
-    import subprocess
-    import shutil
+    provider = os.getenv("AI_PROVIDER", "groq").strip().lower()
+    cfg = AI_PROVIDERS.get(provider)
+    if not cfg:
+        print(f"  [AI] Unknown AI_PROVIDER '{provider}', skipping")
+        return None, None
+    key = os.getenv(cfg["key_env"], "").strip()
+    if not key:
+        print(f"  [AI] {cfg['key_env']} not set, skipping AI summarization")
+        return None, None
+    return provider, cfg
 
-    # Check if copilot CLI is available
-    if not shutil.which("copilot"):
+
+def ai_enabled():
+    """Whether at least one free AI provider is configured with a key."""
+    return _ai_provider_config()[0] is not None
+
+
+def _call_llm(cfg, prompt, max_tokens=700, timeout=90):
+    """Call an OpenAI-compatible chat completions endpoint. Returns text or None."""
+    url = cfg["base_url"].rstrip("/") + "/chat/completions"
+    key = os.getenv(cfg["key_env"], "").strip()
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": cfg["model"],
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.3,
+        "max_tokens": max_tokens,
+    }
+    resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
+    if resp.status_code != 200:
+        raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:200]}")
+    data = resp.json()
+    return data["choices"][0]["message"]["content"]
+
+
+def ai_generate_takeaways(report):
+    """Generate bilingual Key Findings via a free LLM API.
+
+    Picks the provider from AI_PROVIDER (groq / gemini / siliconflow /
+    openrouter) and its matching API key. Generates English takeaways,
+    Chinese takeaways_zh, Chinese title_zh and keywords_zh. Returns True on
+    success. No paid key / Copilot subscription needed.
+    """
+    provider, cfg = _ai_provider_config()
+    if not cfg:
         return False
 
     title = report.get("title", "")
     source = report.get("source", "")
     keywords = report.get("keywords", "")
     link = report.get("link", "")
-    lang = report.get("lang", "EN")
 
-    # Try to fetch report page for more context
+    # Try to fetch report page for more context (best effort, short timeout)
     page_text = ""
     try:
-        resp = requests.get(link, headers=HEADERS, timeout=15)
-        if resp.status_code == 200:
-            soup = BeautifulSoup(resp.text, "lxml")
-            meta_desc = soup.find("meta", attrs={"name": "description"})
-            if meta_desc:
-                page_text = meta_desc.get("content", "")[:500]
-            if not page_text:
-                paragraphs = soup.find_all("p")[:5]
-                page_text = " ".join(p.get_text(strip=True) for p in paragraphs)[:500]
-    except:
+        if link and link.startswith("http"):
+            resp = requests.get(link, headers=HEADERS, timeout=12)
+            if resp.status_code == 200:
+                soup = BeautifulSoup(resp.text, "lxml")
+                meta_desc = soup.find("meta", attrs={"name": "description"})
+                if meta_desc and meta_desc.get("content"):
+                    page_text = meta_desc["content"][:600]
+                if not page_text:
+                    paragraphs = soup.find_all("p")[:6]
+                    page_text = " ".join(p.get_text(strip=True) for p in paragraphs)[:600]
+    except Exception:
         pass
 
-    prompt = f"""You are an automotive industry research analyst. Generate a concise key takeaway summary for the following report.
+    prompt = f"""You are a senior automotive industry research analyst. Write a concise Key Findings summary for the report below.
 
-Report Title: {title}
-Source: {source}
+Title: {title}
+Source / Institution: {source}
 Keywords: {keywords}
-Page Content: {page_text}
+Report page excerpt: {page_text}
 
-Follow this structure: "[Source] based on [data/methodology] finds that [finding] and concludes that [conclusion]."
-Keep it under 80 words. Focus on the CONCLUSION, not just describing the report.
-Do NOT include stock picks, investment recommendations, or target prices.
-Be specific and factual.
+STRICT RULES:
+- Use this structure: "[Institution] based on [data/methodology] finds that [specific finding] and concludes that [conclusion]."
+- English summary: under 80 words. Focus on the CONCLUSION and concrete numbers, not describing the report.
+- No stock picks, no investment recommendations, no target prices, no fabricated data.
+- If the page excerpt is empty, infer conservatively from the title only and stay factual.
+- Chinese summary must be natural Simplified Chinese, not a literal translation.
 
-Output format (strict JSON, no markdown):
-{{"takeaways": "<English summary>", "takeaways_zh": "<Chinese summary>", "title_zh": "<Chinese title>", "keywords_zh": "<Chinese keywords separated by semicolons>"}}
-
-Write ONLY the JSON, nothing else."""
+Return ONLY a strict JSON object (no markdown, no explanation) with these keys:
+{{"takeaways":"<English, <80 words>", "takeaways_zh":"<中文摘要>", "title_zh":"<中文标题>", "keywords_zh":"<中文关键词;分号分隔>"}}"""
 
     try:
-        result = subprocess.run(
-            ["copilot", "-p", prompt, "-s", "--no-ask-user",
-             "--allow-tool=write",
-             "--output-format=json"],
-            capture_output=True,
-            text=True,
-            timeout=60,
-        )
-
-        # Copilot CLI outputs JSONL; extract the final response
-        output = result.stdout.strip()
-        content = ""
-
-        # Try parsing JSONL lines
-        for line in output.split("\n"):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                obj = json.loads(line)
-                if obj.get("type") == "response" or obj.get("content"):
-                    content = obj.get("content", "") or obj.get("text", "")
-                    break
-            except json.JSONDecodeError:
-                # If not JSON, treat the whole output as text
-                content = line
-
+        content = _call_llm(cfg, prompt)
         if not content:
-            content = output
-
-        # Parse JSON from response (handle markdown code blocks)
+            return False
         content = content.strip()
         if content.startswith("```"):
-            content = content.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-
-        # Find JSON object in the content
-        json_start = content.find("{")
-        json_end = content.rfind("}") + 1
-        if json_start >= 0 and json_end > json_start:
-            content = content[json_start:json_end]
-
-        parsed = json.loads(content)
-
-        if parsed.get("takeaways"):
-            report["takeaways"] = parsed["takeaways"]
-        if parsed.get("takeaways_zh"):
-            report["takeaways_zh"] = parsed["takeaways_zh"]
-        if parsed.get("title_zh"):
-            report["title_zh"] = parsed["title_zh"]
-        if parsed.get("keywords_zh"):
-            report["keywords_zh"] = parsed["keywords_zh"]
-
-        return True
+            content = content.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+        json_start, json_end = content.find("{"), content.rfind("}") + 1
+        if json_start < 0 or json_end <= json_start:
+            print(f"    AI output had no JSON object: {content[:120]}")
+            return False
+        parsed = json.loads(content[json_start:json_end])
+        got = False
+        for field in ("takeaways", "takeaways_zh", "title_zh", "keywords_zh"):
+            val = parsed.get(field)
+            if val and str(val).strip():
+                report[field] = str(val).strip()
+                got = True
+        return got
     except Exception as e:
-        print(f"    Copilot error: {e}")
-        # Try fallback: parse plain text output
-        try:
-            text_out = result.stdout if 'result' in dir() else ""
-            if text_out and len(text_out) > 20:
-                report["takeaways"] = text_out.strip()[:500]
-                return True
-        except:
-            pass
+        print(f"    AI error ({provider}/{cfg.get('model')}): {e}")
         return False
 
 
@@ -1226,14 +1378,15 @@ def main():
     print(f"New reports added after dedup: {added}")
     print(f"Total reports after merge: {len(merged)}")
 
-    # AI generate key takeaways using GitHub Copilot CLI
-    import shutil
-    has_copilot = shutil.which("copilot") is not None
-    if has_copilot:
-        print("\n[AI] Using GitHub Copilot CLI to generate key takeaways...")
+    # AI generate bilingual Key Findings via a free OpenAI-compatible LLM API.
+    # Provider + key come from env vars (AI_PROVIDER, <PROVIDER>_API_KEY).
+    provider, cfg = _ai_provider_config()
+    if cfg:
+        print(f"\n[AI] Using free API provider '{provider}' ({cfg['model']}) to fill Key Findings...")
         ai_count = 0
         for r in merged:
-            if not r.get("takeaways", "").strip():
+            # Fill reports missing English takeaways OR Chinese takeaways.
+            if not r.get("takeaways", "").strip() or not r.get("takeaways_zh", "").strip():
                 print(f"  AI: {r.get('title', '?')[:50]}...")
                 if ai_generate_takeaways(r):
                     ai_count += 1
@@ -1241,12 +1394,33 @@ def main():
                 time.sleep(1)
         print(f"[AI] Generated takeaways for {ai_count} reports")
     else:
-        print("\n[AI] Copilot CLI not found. Takeaways will be empty for new reports.")
-        print("     Install @github/copilot in the Actions workflow to enable auto-summarization.")
+        print("\n[AI] No free AI provider configured. New reports will have empty Key Findings.")
+        print("     Set AI_PROVIDER and one of GROQ_API_KEY / GEMINI_API_KEY /")
+        print("     SILICONFLOW_API_KEY / OPENROUTER_API_KEY in GitHub Secrets to enable.")
 
     with open(REPORTS_FILE, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
     print(f"\nSaved to {REPORTS_FILE}")
+
+    # Write a small metadata file so the front-end can show data freshness:
+    # last_checked updates on every run; last_updated only when new reports land.
+    meta_file = os.path.join(os.path.dirname(REPORTS_FILE), "meta.json")
+    meta = {}
+    if os.path.exists(meta_file):
+        try:
+            with open(meta_file, "r", encoding="utf-8") as mf:
+                meta = json.load(mf)
+        except (json.JSONDecodeError, IOError):
+            meta = {}
+    now_iso = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    meta["last_checked"] = now_iso
+    if added > 0:
+        meta["last_updated"] = now_iso
+    meta.setdefault("last_updated", now_iso)
+    meta["report_count"] = len(merged)
+    with open(meta_file, "w", encoding="utf-8") as mf:
+        json.dump(meta, mf, ensure_ascii=False, indent=2)
+    print(f"Saved metadata to {meta_file} (last_checked={now_iso}, added={added})")
     print("Done.")
 
 
