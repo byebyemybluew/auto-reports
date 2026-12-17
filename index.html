@@ -103,6 +103,7 @@ header {
   display: flex; justify-content: space-between; align-items: center;
 }
 .header-title-group { display: flex; flex-direction: column; gap: 2px; }
+.mobile-menu-btn { display: none; }
 .header-title { font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; }
 .header-meta { font-size: 11px; font-weight: 400; color: #94a3b8; letter-spacing: 0; }
 .sync-badge { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0; border: 1px solid transparent; }
@@ -491,14 +492,82 @@ header {
   font-size: 10px; color: #8b5cf6; background: #f5f3ff; padding: 1px 6px;
   border-radius: 4px; font-weight: 600; margin-left: 6px;
 }
-  .header-inner { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+/* ===== Responsive: tablet / small desktop ===== */
+@media (max-width: 1100px) {
+  .sidebar { width: 230px; }
+  .header-inner { padding: 12px 18px; }
+  .filter-bar { padding: 14px 18px 0; }
+  .report-list { padding: 0 18px 30px; }
+  .search-box { max-width: 220px; }
+}
+
+/* ===== Responsive: mobile / narrow screens ===== */
+@media (max-width: 760px) {
+  html, body { font-size: 14px; }
+
+  /* Stack layout: sidebar becomes a slide-in drawer */
+  .app-layout { display: block; height: auto; overflow: visible; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 2000;
+    width: 78%; max-width: 300px; height: 100vh;
+    transform: translateX(-100%); transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+  }
+  .sidebar.mobile-open { transform: translateX(0); }
+  .sidebar.collapsed { width: 78%; max-width: 300px; }
+  .sidebar.collapsed .sidebar-content,
+  .sidebar.collapsed .sidebar-header-title { display: block; }
+  .sidebar.collapsed .sidebar-header { justify-content: flex-start; }
+  .sidebar-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 1999;
+    background: rgba(15,23,42,0.42);
+  }
+  .sidebar-backdrop.visible { display: block; }
+
+  .main-area { height: auto; overflow: visible; }
+
+  /* Header wraps cleanly */
+  .header-inner { padding: 12px 14px; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+  .header-title-group { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 10px; }
+  .mobile-menu-btn {
+    display: flex !important; align-items: center; justify-content: center;
+    width: 34px; height: 34px; grid-row: 1;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--card-bg); color: var(--accent); font-size: 18px; cursor: pointer;
+  }
+  .header-title { font-size: 18px; grid-column: 2; }
+  .sync-badge { margin-top: 0; grid-column: 2; justify-self: start; }
+  .header-meta { grid-column: 2; }
+  .header-right { flex: 1 1 100%; flex-wrap: wrap; gap: 6px; }
+  .header-btn { padding: 6px 10px; font-size: 12px; }
+  .lang-toggle { margin-left: auto; }
+
+  /* Filters wrap, search takes full width */
+  .filter-bar { padding: 14px 14px 0; }
+  .filter-row { gap: 8px; }
+  .time-divider { display: none; }
+  .search-box { flex: 1 1 100%; max-width: none; min-width: 0; }
+  .result-count { margin-left: 0; }
+
+  /* Cards: single column, comfortable padding */
+  .report-list { padding: 0 14px 30px; }
+  .report-card { padding: 15px 16px; margin-bottom: 12px; }
+  .report-title { font-size: 15px; }
+  .report-meta { gap: 8px 14px; font-size: 12px; }
+  .report-header { gap: 8px; }
+
+  /* Modals fill the screen comfortably */
+  .modal { width: calc(100% - 28px) !important; max-width: none !important; margin: 14px; }
+  .modal-body { padding: 16px; }
+  .modal-footer { padding: 12px 16px; flex-wrap: wrap; }
+  .modal-footer .modal-btn { flex: 1 1 auto; }
+}
+
+/* ===== Responsive: very small phones ===== */
+@media (max-width: 380px) {
   .header-title { font-size: 16px; }
-  .header-right { flex-wrap: wrap; gap: 6px; }
-  .header-btn { padding: 4px 10px; font-size: 12px; }
-  .filter-bar { padding: 12px 16px 0; }
-  .report-list { padding: 0 16px 30px; }
-  .report-card { padding: 16px; }
-  .search-box { max-width: 100%; }
+  .report-card { padding: 13px; }
+  .excel-path-box code { font-size: 11px; }
 }
 </style>
 </head>
@@ -518,12 +587,14 @@ header {
       <div id="sidebarNav"></div>
     </div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebarDrawer()"></div>
 
   <!-- Main -->
   <div class="main-area">
     <header>
       <div class="header-inner">
         <div class="header-title-group">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
           <div class="header-title" data-i18n="title">Automotive Industry Research Reports</div>
           <span class="sync-badge syncing" id="syncBadge">Syncing…</span>
           <div class="header-meta" id="headerMeta"></div>
@@ -711,11 +782,11 @@ header {
       <button class="modal-close" onclick="closeExcelList()">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="excel-hint" data-i18n="excelHint">This is the shared Excel file on the company P: drive. Copy the path below, paste it into File Explorer's address bar, and press Enter to open it. You and your colleague see each other's saved changes because it is the same shared file.</div>
+      <div class="excel-hint" data-i18n="excelHint">Shared file on the P: drive — you and your colleague see the same saved changes.</div>
       <div class="excel-path-box">
         <code id="excelPath">P:\C5-S\06 Joint Folder\01_Admin\06_Internship\1-News Letter\Weekly Selection\report list.xlsx</code>
       </div>
-      <div class="excel-steps" data-i18n="excelSteps">How to open: 1) Click "Copy path" 2) Open File Explorer 3) Paste into the address bar 4) Press Enter.</div>
+      <div class="excel-steps" data-i18n="excelSteps">Copy the path, paste it into File Explorer's address bar, press Enter.</div>
     </div>
     <div class="modal-footer">
       <button class="modal-btn" onclick="openExcelDirect()" data-i18n="excelTryOpen">Try to open</button>
@@ -833,8 +904,8 @@ const i18n = {
     close: 'Close',
     excelListBtn: 'Excel List',
     excelModalTitle: 'Excel Report List (shared P: drive)',
-    excelHint: 'This is the shared Excel file on the company P: drive. Copy the path below, paste it into File Explorer\'s address bar, and press Enter to open it. You and your colleague see each other\'s saved changes because it is the same shared file.',
-    excelSteps: 'How to open: 1) Click "Copy path" 2) Open File Explorer 3) Paste into the address bar 4) Press Enter.',
+    excelHint: 'Shared file on the P: drive — you and your colleague see the same saved changes.',
+    excelSteps: 'Copy the path, paste it into File Explorer\'s address bar, press Enter.',
     excelTryOpen: 'Try to open',
     excelCopy: 'Copy path',
     excelBlocked: 'Browsers block opening local files from a website. Please use "Copy path" and paste it into File Explorer.',
@@ -946,8 +1017,8 @@ const i18n = {
     close: '关闭',
     excelListBtn: 'Excel台账',
     excelModalTitle: 'Excel 报告台账（公司P盘共享文件）',
-    excelHint: '这是公司P盘上的共享 Excel 文件。复制下面的路径，粘贴到"此电脑"地址栏后回车即可打开。你和同事看到的是同一份文件，彼此保存的修改都能互相看到。',
-    excelSteps: '打开方法：1) 点"复制路径" 2) 打开"此电脑" 3) 粘贴到顶部地址栏 4) 按回车。',
+    excelHint: 'P盘共享文件，你和同事看到的是同一份、改动互相可见。',
+    excelSteps: '复制路径 → 粘贴到"此电脑"地址栏 → 回车打开。',
     excelTryOpen: '尝试直接打开',
     excelCopy: '复制路径',
     excelBlocked: '浏览器不允许网页直接打开本机文件。请点"复制路径"，再粘贴到"此电脑"地址栏打开。',
@@ -1788,7 +1859,21 @@ function renderRecycleBin() {
 
 // ===== Sidebar =====
 function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('collapsed');
+  const sidebar = document.getElementById('sidebar');
+  // On phones (<=760px) the sidebar is a slide-in drawer; on desktop it collapses.
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    const open = sidebar.classList.toggle('mobile-open');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    if (backdrop) backdrop.classList.toggle('visible', open);
+  } else {
+    sidebar.classList.toggle('collapsed');
+  }
+}
+function closeSidebarDrawer() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.classList.remove('mobile-open');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (backdrop) backdrop.classList.remove('visible');
 }
 
 function renderSidebar(filtered) {
