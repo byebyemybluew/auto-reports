@@ -1,174 +1,18 @@
 [
   {
-    "date": "2063-01-01",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Automotive Industry and Car News - Latest News and Analysis",
-    "source": "Wsj",
-    "keywords": "",
-    "takeaways": "Breaking news and exclusive analysis on business, including the latest news on tech, media and earnings.",
-    "lang": "EN",
-    "link": "https://www.wsj.com/business/autos?msockid=1c363ffbef8b62110f3427c9ee206394"
-  },
-  {
-    "date": "2027-01-01",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "2027 Audi Q9 Review, Pricing, and Specs - Car and Driver",
-    "source": "Caranddriver",
-    "keywords": "",
-    "takeaways": "Read our 2027 Audi Q9 review for information on ratings, pricing, specs, and features, and see how this SUV performed in our testing.",
-    "lang": "EN",
-    "link": "https://www.caranddriver.com/audi/q9"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "NEV+Battery",
-      "Vehicle Industry"
-    ],
-    "title": "Global EV Market Monitor: Trucks and Buses (H1 2026)",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Filters",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/global-ev-market-monitor-trucks-buses-h12026/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Evolución del mercado de vehículos eléctricos ligeros en México (enero-junio 2026)",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Durante el primer semestre de 2026, las ventas de vehículos eléctricos (EV) en México alcanzaron 66,597 unidades, equivalentes al 8.3% del total de ventas de vehículos ligeros, lo que representa un crecimiento anual de 39% respecto al mismo periodo de 2025. Este análisis presenta una visión integral",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/evolucion-del-mercado-de-vehiculos-electricos-ligeros-en-mexico-enero-junio-2026/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Trayectoria de electrificación del transporte en México hacia la neutralidad climática",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Evalúa cuatro trayectorias de electrificación del transporte por carretera en México hasta 2050, cuantifica su contribución a la mitigación climática, el ahorro energético y la salud pública y aporta evidencia para la Estrategia Nacional de Movilidad Eléctrica.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/trayectoria-de-electrificacion-del-transporte-en-mexico-hacia-la-neutralidad-climatica-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "NEV+Battery"
-    ],
-    "title": "Total cost of ownership analysis for battery electric construction machinery in China",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "This study evaluates the total cost of ownership (TCO) for zero-emission construction machinery (ZECM) in China, focusing on battery electric excavators and loaders.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/tco-analysis-battery-electric-construction-machinery-china-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Mexico’s transport electrification pathways to climate neutrality",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Evaluates four road transport electrification pathways for Mexico through 2050, quantifying their contributions to climate mitigation, energy savings, and public health and providing evidence to inform the National Electromobility Strategy.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/mexico-transport-electrification-pathways-to-climate-neutrality-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "The EU ETS 2026 revision: Aviation and maritime provisions explained",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "This policy update summarizes the European Commission’s proposed revisions to the EU Emissions Trading System for aviation and maritime shipping and explains how they would change the existing framework.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/the-eu-ets-2026-revision-aviation-and-maritime-provisions-explained-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "NEV+Battery",
-      "Vehicle Industry"
-    ],
-    "title": "Light-duty battery electric vehicle costs in the United States, 2026–2038",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Declining electric vehicle and battery technology and manufacturing costs mean that battery electric vehicles will soon be cheaper to purchase than gasoline vehicles in the United States.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/light-duty-battery-electric-vehicle-costs-in-the-us-2026-2038-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Trends in criteria pollutant emissions from light-duty vehicles in California",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "California’s LEV III program has driven substantial, real-world reductions in combustion vehicle NMOG+NOx emissions, achieved largely through refinements in catalyst design, thermal management, combustion control, fuel delivery strategies, and hybridization.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/trends-in-criteria-pollutant-emissions-from-light-duty-vehicles-in-california-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "The emissions and health effects of postponing Euro 7 for heavy-duty vehicles",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Quantifies the health impacts of postponing the Euro 7 pollutant emission standards for heavy-duty vehicles.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/emissions-and-health-effects-of-postponing-euro-7-for-hdvs-dec26/"
-  },
-  {
-    "date": "2026-12-17",
-    "topics": [
-      "NEV+Battery",
-      "Vehicle Industry"
-    ],
-    "title": "Electric vehicle sales under India’s CAFE 3 norms, 2027–2032",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "Ministry of Power in India and Bureau of Energy Efficiency came out with the latest Phase 3 Corporate Average Fuel Consumption (CAFE 3) standards regulating passenger car fuel efficiency. CAFE 3 caps each manufacturer’s sales-weighted fleet average fuel consumption for fiscal years (FY) 2027–2028 th",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/ev-sales-under-india-cafe-3-norms-2027-2032/"
-  },
-  {
     "date": "2026-12-16",
     "topics": [
       "Vehicle Industry"
     ],
-    "title": "Automotive World | News, analysis, data, and forecasts",
-    "source": "Automotiveworld",
-    "keywords": "",
-    "takeaways": "1 day ago · The latest news, analysis, research, and data from Automotive World, the world's leading independent auto industry …",
-    "lang": "EN",
-    "link": "https://www.automotiveworld.com/"
-  },
-  {
-    "date": "2026-12-14",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "汽车 新闻-最新 汽车行业 新闻|今日 汽车 新闻-盖世 汽车",
-    "source": "盖世汽车",
-    "keywords": "",
-    "takeaways": "1 day ago · 盖世汽车获悉 2026年12月14日，财政部、海关总署、税务总局联合印发《关于调整消费税征收环节等有关事项的公告》， … Read more",
+    "title": "China Automotive Globalization Development Report 2026: From Scale Breakthrough to Systemic Competition",
+    "source": "华汽研究院 × 罗兰贝格",
+    "keywords": "Auto Export; Overseas Localization; Global Operations; Trade Barriers; Supply Chain Localization",
+    "takeaways": "Based on China's auto export data and interviews with Chinese automakers, the China Automobile Research Institute and Roland Berger find that Chinese passenger-vehicle overseas shipments are expected to surpass 10 million units in 2026, with long-term potential of 12-13 million, as growth shifts toward high-barrier markets such as Europe and Brazil. The report argues that export growth has moved from trade dividends to a 'deep-water' phase where competition extends from products and pricing to systemic local-operations capability. It concludes that Chinese automakers must build localized capabilities across product adaptation, manufacturing, supply chains, sales and compliance, and rebalance headquarters-versus-local responsibilities, to evolve from 'Chinese cars' to 'global brands'. Note: the full PDF is not public and must be requested by email to RBChina.Marketing@rolandberger.com; this entry is based on the public press release.",
     "lang": "CN",
-    "link": "https://auto.gasgoo.com/auto-news/C-103-106-107-108-109-110-303-409-501-601"
+    "link": "https://news.qq.com/rain/a/20261216A0F62600",
+    "title_zh": "中国汽车全球化发展报告2026：从规模突破到体系竞争",
+    "keywords_zh": "汽车出海；海外本地化；全球化运营；贸易壁垒；供应链本地化",
+    "takeaways_zh": "华汽研究院联合罗兰贝格基于中国汽车出口数据及对中国车企的调研发现，2026年中国乘用车出海规模有望突破1000万辆，长期潜力达1200万至1300万辆，增长动力正转向欧洲、巴西等高壁垒市场。报告认为中国汽车出海已从贸易红利期进入“深水区”，竞争从产品和价格延伸至体系化的本地经营能力。报告结论是中国车企需在产品适配、本地制造、供应链、销售服务及合规等环节构建本地化能力，并重新划分总部与属地的权责分工，完成从“中国车”到“全球品牌”的跨越。注：完整版报告不公开，需邮件索取（RBChina.Marketing@rolandberger.com），本条依据公开发行稿整理。"
   },
   {
     "date": "2026-12-12",
@@ -320,18 +164,6 @@
     "title_zh": "第26届全球汽车高管调研：驾驭新常态",
     "keywords_zh": "汽车转型；AI应用；数字信任；生态系统；地缘政治风险",
     "takeaways_zh": "毕马威基于对775位汽车高管（涵盖整车厂、供应商、经销商和出行服务商）的调研发现，52%的高管认为持续转型已成为行业常态而非有终点的项目。仅36%的AI和软件计划已超越试点阶段，50%认为数字信任将在未来三年决定胜负，仅5%认为自己完全准备好应对地缘政治和监管压力。外部生态系统创造的价值预计从当前的30%升至三年后的44%。报告识别出53家先行者，它们在相同价值转变上行动更早，结论是领先者与追随者的差距不在于看到未来，而在于更早行动。"
-  },
-  {
-    "date": "2026-11-20",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "IEA - International Energy Agency",
-    "source": "IEA",
-    "keywords": "",
-    "takeaways": "Nov 20, 2026 · The IEA is closely monitoring the situation in the Middle East – including the implications for energy markets, trade …",
-    "lang": "EN",
-    "link": "https://www.iea.org/"
   },
   {
     "date": "2026-11-17",
