@@ -475,6 +475,17 @@ header {
 .modal-btn.primary:hover { background: #1d4ed8; }
 .modal-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* ===== Excel report list modal ===== */
+.excel-btn { border-color: #16a34a; color: #16a34a; }
+.excel-btn:hover { background: #16a34a; color: white; border-color: #16a34a; }
+.excel-hint { font-size: 13px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 14px; }
+.excel-path-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 12px; word-break: break-all;
+}
+.excel-path-box code { font-size: 12px; color: var(--accent); user-select: all; line-height: 1.6; }
+.excel-steps { font-size: 12px; line-height: 1.6; color: var(--text-light); }
+
 /* ===== User-added badge ===== */
 .user-badge {
   font-size: 10px; color: #8b5cf6; background: #f5f3ff; padding: 1px 6px;
@@ -518,6 +529,7 @@ header {
           <div class="header-meta" id="headerMeta"></div>
         </div>
         <div class="header-right">
+          <button class="header-btn excel-btn" onclick="openExcelList()" data-i18n="excelListBtn">Excel List</button>
           <button class="header-btn" onclick="openRecycleBin()" data-i18n="restoreReports">Recycle Bin</button>
           <button class="header-btn" onclick="openImportModal()" data-i18n="addReport">+ Add Report</button>
           <button class="header-btn" onclick="exportNotes()" data-i18n="exportNotes">Export Notes</button>
@@ -691,6 +703,28 @@ header {
   </div>
 </div>
 
+<!-- Excel report list (shared P-drive file) -->
+<div class="modal-overlay" id="excelModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" data-i18n="excelModalTitle">Excel Report List</span>
+      <button class="modal-close" onclick="closeExcelList()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="excel-hint" data-i18n="excelHint">This is the shared Excel file on the company P: drive. Copy the path below, paste it into File Explorer's address bar, and press Enter to open it. You and your colleague see each other's saved changes because it is the same shared file.</div>
+      <div class="excel-path-box">
+        <code id="excelPath">P:\C5-S\06 Joint Folder\01_Admin\06_Internship\1-News Letter\Weekly Selection\report list.xlsx</code>
+      </div>
+      <div class="excel-steps" data-i18n="excelSteps">How to open: 1) Click "Copy path" 2) Open File Explorer 3) Paste into the address bar 4) Press Enter.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn" onclick="openExcelDirect()" data-i18n="excelTryOpen">Try to open</button>
+      <button class="modal-btn primary" onclick="copyExcelPath()" data-i18n="excelCopy">Copy path</button>
+      <button class="modal-btn" onclick="closeExcelList()" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script>
@@ -797,6 +831,13 @@ const i18n = {
     purgeOne: 'Delete Forever',
     emptyRecycle: 'Empty Bin',
     close: 'Close',
+    excelListBtn: 'Excel List',
+    excelModalTitle: 'Excel Report List (shared P: drive)',
+    excelHint: 'This is the shared Excel file on the company P: drive. Copy the path below, paste it into File Explorer\'s address bar, and press Enter to open it. You and your colleague see each other\'s saved changes because it is the same shared file.',
+    excelSteps: 'How to open: 1) Click "Copy path" 2) Open File Explorer 3) Paste into the address bar 4) Press Enter.',
+    excelTryOpen: 'Try to open',
+    excelCopy: 'Copy path',
+    excelBlocked: 'Browsers block opening local files from a website. Please use "Copy path" and paste it into File Explorer.',
     purgePrompt: 'Enter password to permanently delete (shared by the team):',
     purgeWrong: 'Wrong password. Nothing was deleted.',
     syncOn: 'Cloud sync on',
@@ -903,6 +944,13 @@ const i18n = {
     purgeOne: '彻底删除',
     emptyRecycle: '清空回收站',
     close: '关闭',
+    excelListBtn: 'Excel台账',
+    excelModalTitle: 'Excel 报告台账（公司P盘共享文件）',
+    excelHint: '这是公司P盘上的共享 Excel 文件。复制下面的路径，粘贴到"此电脑"地址栏后回车即可打开。你和同事看到的是同一份文件，彼此保存的修改都能互相看到。',
+    excelSteps: '打开方法：1) 点"复制路径" 2) 打开"此电脑" 3) 粘贴到顶部地址栏 4) 按回车。',
+    excelTryOpen: '尝试直接打开',
+    excelCopy: '复制路径',
+    excelBlocked: '浏览器不允许网页直接打开本机文件。请点"复制路径"，再粘贴到"此电脑"地址栏打开。',
     purgePrompt: '请输入口令以彻底删除（团队共用）：',
     purgeWrong: '口令错误，未删除任何内容。',
     syncOn: '云端同步已开启',
@@ -1667,6 +1715,50 @@ function openRecycleBin() {
 function closeRecycleBin() {
   document.getElementById('recycleModal').classList.remove('visible');
 }
+
+// ===== Excel report list (shared P-drive file) =====
+const EXCEL_PATH = 'P:\\C5-S\\06 Joint Folder\\01_Admin\\06_Internship\\1-News Letter\\Weekly Selection\\report list.xlsx';
+function openExcelList() {
+  document.getElementById('excelModal').classList.add('visible');
+}
+function closeExcelList() {
+  document.getElementById('excelModal').classList.remove('visible');
+}
+function openExcelDirect() {
+  // Browsers block file:// navigation from an https page, but try anyway:
+  // on some corporate setups (local server / intranet) it may still work.
+  const fileUrl = 'file:///' + EXCEL_PATH.replace(/\\/g, '/');
+  try {
+    const w = window.open(fileUrl, '_blank');
+    if (!w || w.closed) throw new Error('blocked');
+  } catch (e) {
+    alert(i18n[currentLang].excelBlocked || 'Browsers block opening local files from a website. Please use "Copy path" and paste it into File Explorer.');
+  }
+}
+function copyExcelPath() {
+  const doCopy = () => {
+    const btn = document.querySelector('#excelModal button[onclick="copyExcelPath()"]');
+    const old = i18n[currentLang].excelCopy;
+    if (btn) btn.textContent = i18n[currentLang].copied || 'Copied';
+    setTimeout(() => { if (btn) btn.textContent = old; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(EXCEL_PATH).then(doCopy).catch(() => fallbackCopy(EXCEL_PATH, doCopy));
+  } else {
+    fallbackCopy(EXCEL_PATH, doCopy);
+  }
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done && done(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
 function renderRecycleBin() {
   const body = document.getElementById('recycleList');
   if (!body) return;
