@@ -944,9 +944,6 @@ const topicCssClass = {
 const sourceZh = {
   'China Merchants Securities': '招商证券',
   'Soochow Securities': '东吴证券',
-  'Aijian Securities': '爱建证券',
-  'Huachuang Securities': '华创证券',
-  'Kaiyuan Securities': '开源证券',
   "Hua'an Securities": '华安证券',
   'McKinsey & Company': '麦肯锡',
   'CMB International Global Markets': '招银国际',
@@ -1353,7 +1350,10 @@ async function loadReports() {
     } else {
       setSyncStatus(i18n[currentLang].syncOff, false);
     }
-    const response = await fetch('reports.json');
+    // Cache-busting: append a timestamp so the browser always fetches the
+    // latest reports.json instead of serving a stale cached copy. This fixes
+    // "I updated the file but the site still shows old/false translations".
+    const response = await fetch('reports.json?cb=' + Date.now());
     if (!response.ok) throw new Error('HTTP ' + response.status);
     reports = await response.json();
     // Runtime data corrections (guard against stale/cached reports.json).
