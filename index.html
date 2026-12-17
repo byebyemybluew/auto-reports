@@ -194,6 +194,19 @@ header {
 /* ===== Report List ===== */
 .report-list { padding: 0 28px 40px; }
 
+/* ===== Backup bar (subtle footer for export/import) ===== */
+.backup-bar {
+  padding: 4px 28px 36px; display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap;
+  font-size: 12px; color: var(--text-light);
+}
+.backup-link {
+  font-size: 12px; color: var(--text-secondary); cursor: pointer;
+  background: none; border: none; padding: 0; text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.backup-link:hover { color: var(--accent); }
+
 .report-card {
   background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
   padding: 20px 24px; margin-bottom: 14px; transition: box-shadow 0.2s;
@@ -562,7 +575,8 @@ header {
   .result-count { margin-left: 0; }
 
   /* Cards: single column, comfortable padding */
-  .report-list { padding: 0 14px 30px; }
+  .report-list { padding: 0 14px 20px; }
+  .backup-bar { padding: 4px 14px 30px; }
   .report-card { padding: 15px 16px; margin-bottom: 12px; }
   .report-title { font-size: 15px; }
   .report-meta { gap: 8px 14px; font-size: 12px; }
@@ -615,9 +629,6 @@ header {
           <button class="header-btn excel-btn" onclick="openExcelList()" data-i18n="excelListBtn">Excel List</button>
           <button class="header-btn" onclick="openRecycleBin()" data-i18n="restoreReports">Recycle Bin</button>
           <button class="header-btn" onclick="openImportModal()" data-i18n="addReport">+ Add Report</button>
-          <button class="header-btn" onclick="exportNotes()" data-i18n="exportNotes">Export Notes</button>
-          <label class="header-btn" for="importFile" data-i18n="importNotes">Import Notes</label>
-          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importNotes(this.files[0])">
           <div class="lang-toggle">
             <button class="lang-btn active" onclick="setLang('en')">EN</button>
             <button class="lang-btn" onclick="setLang('zh')">中文</button>
@@ -666,6 +677,12 @@ header {
     </div>
 
     <div class="report-list" id="reportList"></div>
+    <div class="backup-bar">
+      <span data-i18n="backupHint">Your notes sync to the cloud automatically. Backup or restore a local copy:</span>
+      <button class="backup-link" onclick="exportNotes()" data-i18n="exportNotes">Export</button>
+      <label class="backup-link" for="importFile" data-i18n="importNotes">Import</label>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importNotes(this.files[0])">
+    </div>
   </div>
 </div>
 
@@ -865,8 +882,9 @@ const i18n = {
     cancelLink: 'Cancel',
     noResults: 'No matching reports found',
     noTimeResults: 'No reports in this period. Try expanding the time range.',
-    exportNotes: 'Export Notes',
-    importNotes: 'Import Notes',
+    exportNotes: 'Export',
+    importNotes: 'Import',
+    backupHint: 'Your notes sync to the cloud automatically. Backup or restore a local copy:',
     notesLabel: 'Notes',
     notesPlaceholder: 'Click to add notes. Auto-saves as you type...',
     saving: 'Saving...',
@@ -978,8 +996,9 @@ const i18n = {
     cancelLink: '取消',
     noResults: '未找到匹配的报告',
     noTimeResults: '该时间段内暂无报告，请尝试扩大时间范围',
-    exportNotes: '导出备注',
-    importNotes: '导入备注',
+    exportNotes: '导出',
+    importNotes: '导入',
+    backupHint: '备注已自动云端同步。如需本地备份或恢复：',
     notesLabel: '备注',
     notesPlaceholder: '点击此处添加备注，输入后自动保存...',
     saving: '正在保存...',
