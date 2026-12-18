@@ -1152,7 +1152,35 @@ const sourceZh = {
 // A few co-authored Chinese reports store their source in Chinese. On the EN
 // page we translate those to English so every source reads in the active language.
 const sourceEn = {
-  '华汽研究院 × 罗兰贝格': 'Huaqi Research Institute × Roland Berger'
+  '华汽研究院 × 罗兰贝格': 'Huaqi Research Institute × Roland Berger',
+  '东吴证券': 'Soochow Securities',
+  '国盛证券': 'Guosheng Securities',
+  '国信证券': 'Guosen Securities',
+  '华龙证券': 'Hualong Securities',
+  '国金证券': 'Sinolink Securities',
+  '爱建证券': 'Aijian Securities',
+  '华鑫证券': 'Huaxin Securities',
+  '开源证券': 'Kaiyuan Securities',
+  '招商证券': 'China Merchants Securities',
+  '中金公司': 'CICC',
+  '中信证券': 'CITIC Securities',
+  '国泰君安': 'Guotai Junan Securities',
+  '华安证券': "Hua'an Securities",
+  '华创证券': 'Huachuang Securities',
+  '德勤': 'Deloitte',
+  '罗兰贝格': 'Roland Berger',
+  '麦肯锡': 'McKinsey & Company',
+  '毕马威': 'KPMG',
+  '普华永道': 'PwC',
+  '贝恩': 'Bain & Company',
+  '杰兰路': 'Landroads',
+  '汽车之家': 'Autohome',
+  '国际清洁交通委员会': 'ICCT',
+  '国际清洁交通委员会（ICCT）': 'ICCT',
+  '工信部装备工业发展中心': 'MIIT Equipment Industry Development Center',
+  '同济大学汽车学院': 'Tongji University School of Automotive Studies',
+  '中汽协': 'CAAM',
+  '中国汽车工业协会（中汽协）': 'CAAM'
 };
 function sourceName(src) {
   if (currentLang === 'zh') return sourceZh[src] || src;
@@ -1330,9 +1358,34 @@ const topicDotColor = {
 };
 
 // ===== Bilingual content helper =====
+// Language-aware field getter. Returns the field in the active language, and
+// applies a display-layer purity guard so stray mixed-language text (e.g. a
+// Chinese title that leaked into an English field, or an email inside a Chinese
+// summary) can never reach the page — even if the source data is imperfect.
 function L(r, field) {
   const key = field + '_' + currentLang;
-  return r[key] || r[field] || '';
+  let val = r[key] || r[field] || '';
+  val = String(val);
+  if (currentLang === 'en') {
+    // English page: only clean if CJK or a leftover email/URL is present.
+    if (/[\u4e00-\u9fff]|[\w.+-]+@[\w.-]+\.\w+|https?:\/\//.test(val)) {
+      val = val.replace(/[\w.+-]+@[\w.-]+\.\w+|https?:\/\/\S+|www\.\S+/g, '')
+               .replace(/[\u4e00-\u9fff，。；：、""''（）《》]/g, ' ')
+               .replace(/\s{2,}/g, ' ').trim();
+    }
+  } else {
+    // Chinese page: strip emails/URLs always; strip stray English words only
+    // when an email/URL was found (a reliable signal the text is contaminated).
+    if (/[\w.+-]+@[\w.-]+\.\w+|https?:\/\//.test(val)) {
+      const allow = new Set(['AI','BEV','PHEV','HEV','EV','GWh','TWh','kWh','MW','GW','Wh','G',
+        'FSD','ADAS','OTA','SUV','MPV','GPT-6.3','GPT','Astra','Robotaxi','BBU','SW','IAA',
+        'SOP','NSS','MOT','5G','6G','R&D','ESG','ICCT','SNE','Research','LP','Information','OEM','CCFA']);
+      val = val.replace(/[\w.+-]+@[\w.-]+\.\w+|https?:\/\/\S+|www\.\S+/g, '');
+      val = val.replace(/[A-Za-z][A-Za-z0-9.\-]*/g, m => allow.has(m) ? m : '');
+      val = val.replace(/\s{2,}/g, ' ').trim();
+    }
+  }
+  return val;
 }
 
 // ===== Per-report topics override & status (localStorage) =====

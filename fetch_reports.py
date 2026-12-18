@@ -359,13 +359,20 @@ def crawl_eastmoney():
                 continue
             seen.add(link)
             publish_date = (item.get("publishDate", "") or "")[:10]
+            # East Money titles are Chinese. Put them in the CHINESE field only;
+            # leave the English `title` empty so the AI step translates it.
+            # Never let raw Chinese leak into the English field (that caused the
+            # "English page shows Chinese titles" bug).
             reports.append({
                 "date": publish_date or today.strftime("%Y-%m-%d"),
                 "topics": classify_topics(title),
-                "title": title,
+                "title": "",
+                "title_zh": title,
                 "source": item.get("orgSName") or item.get("researcher") or "Unknown",
                 "keywords": "",
+                "keywords_zh": "",
                 "takeaways": "",
+                "takeaways_zh": "",
                 "lang": "CN",
                 "link": link,
             })
@@ -634,10 +641,13 @@ def crawl_caam():
             reports.append({
                 "date": datetime.now().strftime("%Y-%m-%d"),
                 "topics": classify_topics(title),
-                "title": title,
+                "title": "",  # Chinese title -> ZH field; AI will translate to English
+                "title_zh": title,
                 "source": "CAAM (中汽协)",
                 "keywords": "",
+                "keywords_zh": "",
                 "takeaways": "",
+                "takeaways_zh": "",
                 "lang": "CN",
                 "link": link,
             })
@@ -1287,22 +1297,71 @@ def _call_llm(cfg, prompt, max_tokens=700, timeout=90):
     return data["choices"][0]["message"]["content"]
 
 
+# --- Bilingual purity helpers -------------------------------------------------
+# These guard against the "mixed EN/ZH" bug at the SOURCE, so every future
+# auto-update stays clean. English fields may not contain CJK; Chinese fields
+# may not contain stray Latin sentences, emails or URLs (standard acronyms and
+# product model names such as AI / BEV / GWh / FSD / GPT-6.3 are allowed).
+_ALLOWED_LATIN_IN_ZH = {
+    "AI", "BEV", "PHEV", "HEV", "EV", "GWh", "TWh", "kWh", "MW", "GW", "Wh", "G",
+    "FSD", "ADAS", "OTA", "SUV", "MPV", "GPT-6.3", "GPT", "Astra", "Robotaxi",
+    "BBU", "SW", "IAA", "SOP", "NSS", "MOT", "5G", "6G", "R&D", "ESG", "EHS",
+    "OEM", "ICCT", "SNE", "Research", "LP", "Information", "CCS", "V2G",
+}
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_EMAIL_URL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.\w+|https?://\S+|www\.\S+")
+
+
+def _clean_en(text):
+    """Remove any CJK characters/emails from an English field."""
+    s = str(text or "")
+    s = _EMAIL_URL_RE.sub("", s)
+    # Drop Chinese characters and surrounding punctuation fragments.
+    s = _CJK_RE.sub("", s)
+    s = re.sub(r"[，。；：、“”‘’（）《》]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _clean_zh(text):
+    """Remove emails/URLs from a Chinese field; strip stray lone Latin words."""
+    s = str(text or "")
+    s = _EMAIL_URL_RE.sub("", s)
+    # Remove Latin tokens that are not whitelisted acronyms/models.
+    def keep(m):
+        return m.group(0) if m.group(0) in _ALLOWED_LATIN_IN_ZH else ""
+    s = re.sub(r"[A-Za-z][A-Za-z0-9.\-]*", keep, s)
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    return s.strip()
+
+
+def sanitize_bilingual(report):
+    """Enforce language purity on all bilingual fields of a report."""
+    for en_field in ("title", "keywords", "takeaways"):
+        if report.get(en_field):
+            report[en_field] = _clean_en(report[en_field])
+    for zh_field in ("title_zh", "keywords_zh", "takeaways_zh"):
+        if report.get(zh_field):
+            report[zh_field] = _clean_zh(report[zh_field])
+
+
 def ai_generate_takeaways(report):
     """Generate bilingual Key Findings via a free LLM API.
 
     Picks the provider from AI_PROVIDER (groq / gemini / siliconflow /
-    openrouter) and its matching API key. Generates English takeaways,
-    Chinese takeaways_zh, Chinese title_zh and keywords_zh. Returns True on
+    openrouter) and its matching API key. Generates a pure-English title (when
+    missing), English takeaways, and pure-Chinese title_zh/takeaways_zh/
+    keywords_zh. Enforces language purity before writing back. Returns True on
     success. No paid key / Copilot subscription needed.
     """
     provider, cfg = _ai_provider_config()
     if not cfg:
         return False
 
-    title = report.get("title", "")
+    title = report.get("title", "") or report.get("title_zh", "")
     source = report.get("source", "")
-    keywords = report.get("keywords", "")
+    keywords = report.get("keywords", "") or report.get("keywords_zh", "")
     link = report.get("link", "")
+    need_en_title = not report.get("title", "").strip()
 
     # Try to fetch report page for more context (best effort, short timeout)
     page_text = ""
@@ -1327,15 +1386,16 @@ Source / Institution: {source}
 Keywords: {keywords}
 Report page excerpt: {page_text}
 
-STRICT RULES:
-- Use this structure: "[Institution] based on [data/methodology] finds that [specific finding] and concludes that [conclusion]."
-- English summary: under 80 words. Focus on the CONCLUSION and concrete numbers, not describing the report.
-- No stock picks, no investment recommendations, no target prices, no fabricated data.
-- If the page excerpt is empty, infer conservatively from the title only and stay factual.
-- Chinese summary must be natural Simplified Chinese, not a literal translation.
+STRICT BILINGUAL RULES (violating these is not acceptable):
+- `title` MUST be pure English with ZERO Chinese characters. If the given title is Chinese, translate it into a natural English research-report title.
+- `takeaways` MUST be pure English, under 80 words, ZERO Chinese characters. Structure: "[Institution] based on [data/methodology] finds that [specific finding] and concludes that [conclusion]." Focus on the CONCLUSION and concrete numbers.
+- `title_zh` MUST be pure Simplified Chinese, ZERO English sentences.
+- `takeaways_zh` MUST be natural Simplified Chinese, ZERO English sentences. Use Chinese institution names (ICCT→国际清洁交通委员会, SNE Research→韩国SNE Research, Roland Berger→罗兰贝格, Deloitte→德勤, McKinsey→麦肯锡). NEVER include any email address or URL.
+- `keywords` MUST be pure English; `keywords_zh` MUST be pure Chinese. Well-known acronyms/model names (AI, BEV, GWh, FSD, ADAS, GPT-6.3) may be kept in Chinese text.
+- No stock picks, no investment recommendations, no target prices, no fabricated data. If the excerpt is empty, infer conservatively from the title only.
 
 Return ONLY a strict JSON object (no markdown, no explanation) with these keys:
-{{"takeaways":"<English, <80 words>", "takeaways_zh":"<中文摘要>", "title_zh":"<中文标题>", "keywords_zh":"<中文关键词;分号分隔>"}}"""
+{{"title":"<pure English title>", "takeaways":"<pure English, <80 words>", "takeaways_zh":"<纯中文摘要>", "title_zh":"<纯中文标题>", "keywords":"<English keywords; separated by ;>", "keywords_zh":"<中文关键词;分号分隔>"}}"""
 
     try:
         content = _call_llm(cfg, prompt)
@@ -1354,11 +1414,28 @@ Return ONLY a strict JSON object (no markdown, no explanation) with these keys:
         # "Extra data", silently dropping the summary.
         parsed, _ = json.JSONDecoder().raw_decode(content[json_start:])
         got = False
-        for field in ("takeaways", "takeaways_zh", "title_zh", "keywords_zh"):
+        # English fields: write back via _clean_en so no CJK can ever leak in.
+        for field in ("title", "takeaways", "keywords"):
             val = parsed.get(field)
             if val and str(val).strip():
-                report[field] = str(val).strip()
-                got = True
+                cleaned = _clean_en(val)
+                if cleaned:
+                    report[field] = cleaned
+                    got = True
+        # Chinese fields: write back via _clean_zh to strip emails/URLs/stray Latin.
+        for field in ("takeaways_zh", "title_zh", "keywords_zh"):
+            val = parsed.get(field)
+            if val and str(val).strip():
+                cleaned = _clean_zh(val)
+                if cleaned:
+                    report[field] = cleaned
+                    got = True
+        # Final safety sweep on every bilingual field.
+        sanitize_bilingual(report)
+        # If English title was requested but the model failed to produce one,
+        # fall back to a plain transliteration-safe placeholder from source.
+        if need_en_title and not report.get("title", "").strip():
+            report["title"] = _clean_en(report.get("title_zh", "")) or source
         return got
     except Exception as e:
         print(f"    AI error ({provider}/{cfg.get('model')}): {e}")
@@ -1443,13 +1520,23 @@ def main():
         print(f"\n[AI] Using free API provider '{provider}' ({cfg['model']}) to fill Key Findings...")
         ai_count = 0
         for r in merged:
-            # Fill reports missing English takeaways OR Chinese takeaways.
-            if not r.get("takeaways", "").strip() or not r.get("takeaways_zh", "").strip():
-                print(f"  AI: {r.get('title', '?')[:50]}...")
+            # Fill reports missing English fields OR Chinese fields OR a pure-English
+            # title (Chinese-source reports are stored with empty `title` on purpose).
+            needs_bilingual = (
+                not r.get("takeaways", "").strip()
+                or not r.get("takeaways_zh", "").strip()
+                or not r.get("title", "").strip()
+            )
+            if needs_bilingual:
+                label = r.get("title", "") or r.get("title_zh", "?")
+                print(f"  AI: {str(label)[:50]}...")
                 if ai_generate_takeaways(r):
                     ai_count += 1
                     print(f"    -> OK")
                 time.sleep(1)
+        # Always run the purity sweep, even for reports that skip the AI call.
+        for r in merged:
+            sanitize_bilingual(r)
         print(f"[AI] Generated takeaways for {ai_count} reports")
     else:
         print("\n[AI] No free AI provider configured. New reports will have empty Key Findings.")
