@@ -418,9 +418,21 @@ def crawl_icct():
 
             date = normalize_date(date_text) or datetime.now().strftime("%Y-%m-%d")
 
-            # Filter for EV/automotive relevance
-            if not any(kw in title.lower() for kw in ["ev", "electric", "vehicle", "battery",
-                                                        "auto", "transport", "emission", "china"]):
+            # Filter for EV / automotive (passenger vehicle) relevance.
+            # Exclude broad transport/climate/aviation/maritime and non-English
+            # titles so the board stays focused on the auto industry.
+            title_lower = title.lower()
+            if not any(kw in title_lower for kw in ["ev", "electric vehicle", "vehicle", "battery",
+                                                    "automotive", "car market", "light-duty",
+                                                    "passenger car", "truck", "bus"]):
+                continue
+            if any(bad in title_lower for bad in [
+                    "aviation", "maritime", "pollutant", "emissions and health",
+                    "climate neutrality", "pathways to climate", "mexico", "méxico",
+                    "evolución", "trayectoria"]):
+                continue
+            # Skip non-English titles (Spanish/Portuguese accents)
+            if re.search(r"[áéíóúñü¿¡]", title_lower):
                 continue
 
             # Try to extract meta description
