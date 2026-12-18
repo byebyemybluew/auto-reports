@@ -349,10 +349,15 @@ def crawl_eastmoney():
                 continue
             info_code = item.get("infoCode", "")
             pdf_url = item.get("pdfUrl", "")
-            if pdf_url:
+            # NOTE (verified 2026-12): the old zw_research.jshtml?infocode=
+            # detail pages now return "抱歉，您访问的页面不存在" (404). The
+            # WORKING detail URL format is /report/info/<infoCode>.html.
+            # Prefer that stable detail page over a PDF link (some PDF URLs
+            # return empty/404 bodies), and never emit the broken format.
+            if info_code:
+                link = f"https://data.eastmoney.com/report/info/{info_code}.html"
+            elif pdf_url:
                 link = pdf_url
-            elif info_code:
-                link = f"https://data.eastmoney.com/report/zw_research.jshtml?infocode={info_code}"
             else:
                 continue
             if link in seen:
