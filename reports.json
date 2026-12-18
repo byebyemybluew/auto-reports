@@ -33,36 +33,6 @@
   {
     "date": "2026-12-18",
     "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Evolución del mercado de vehículos eléctricos ligeros en México (enero-junio 2026)",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "ICCT, based on official sales data, finds that light-duty EV sales in Mexico reached 66,597 units in H1 2026, an 8.3% market share and 39% year-over-year growth. It concludes that Mexico's EV adoption is accelerating steadily, though still a minority of overall vehicle sales, signaling a growing but early-stage transition.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/evolucion-del-mercado-de-vehiculos-electricos-ligeros-en-mexico-enero-junio-2026/",
-    "takeaways_zh": "ICCT基于官方销售数据发现，2026年上半年墨西哥轻型电动车销量达66,597辆，市场份额为8.3%，同比增长39%。报告结论认为，墨西哥电动车普及正在稳步加速，但仍占整体汽车销售的小部分，表明其转型尚处早期阶段但势头良好。",
-    "title_zh": "墨西哥轻型电动车市场演变（2026年1月至6月）",
-    "keywords_zh": "墨西哥;轻型电动车;市场销量;市场份额;同比增长"
-  },
-  {
-    "date": "2026-12-18",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Trayectoria de electrificación del transporte en México hacia la neutralidad climática",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "ICCT, based on modeling of four road transport electrification pathways to 2050, finds that accelerated electrification significantly cuts emissions, energy use, and air pollution, and concludes that such pathways are essential for Mexico's climate neutrality goals and should underpin its National Electric Mobility Strategy.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/trayectoria-de-electrificacion-del-transporte-en-mexico-hacia-la-neutralidad-climatica-dec26/",
-    "takeaways_zh": "ICCT基于对墨西哥到2050年四条道路运输电气化路径的建模分析，发现加速电气化可大幅减少碳排放、能源消耗和空气污染，并得出结论：这些路径对于墨西哥实现气候中和目标至关重要，应作为国家电动汽车战略的核心依据。",
-    "title_zh": "墨西哥交通电气化路径与气候中和目标",
-    "keywords_zh": "交通电气化;气候中和;墨西哥;碳减排;公共健康"
-  },
-  {
-    "date": "2026-12-18",
-    "topics": [
       "NEV+Battery"
     ],
     "title": "Total cost of ownership analysis for battery electric construction machinery in China",
@@ -74,36 +44,6 @@
     "takeaways_zh": "ICCT基于对中国挖掘机和装载机的全生命周期成本建模发现，在现有电池价格趋势下，电动工程机械有望在2025至2030年间与柴油机型达到成本平价，并认为通过充电设施扶持和碳定价政策，可加速其在城市高利用率场景中的普及。",
     "title_zh": "中国电池电动工程机械全生命周期成本分析",
     "keywords_zh": "全生命周期成本；电动挖掘机；电动装载机；成本平价；中国"
-  },
-  {
-    "date": "2026-12-18",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Mexico’s transport electrification pathways to climate neutrality",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "ICCT, based on scenario modeling of four road transport electrification pathways to 2050, finds that each pathway significantly cuts CO2 emissions, reduces energy consumption, and improves public health in Mexico. It concludes that accelerated electrification, especially of light-duty vehicles, is essential to achieve climate neutrality and recommends integrating these findings into the National Electromobility Strategy.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/mexico-transport-electrification-pathways-to-climate-neutrality-dec26/",
-    "takeaways_zh": "ICCT基于对墨西哥到2050年四条道路交通电动化路径的情景建模发现，每条路径均能显著减少二氧化碳排放、降低能源消耗并改善公共健康。报告结论认为，加速电动化尤其是轻型车辆是实现气候中和的关键，建议将研究成果纳入国家电动出行战略。",
-    "title_zh": "墨西哥交通电动化通往气候中和的路径",
-    "keywords_zh": "交通电动化;气候中和;墨西哥;减排路径;公共健康"
-  },
-  {
-    "date": "2026-12-18",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "The EU ETS 2026 revision: Aviation and maritime provisions explained",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "ICCT, based on its policy analysis of the European Commission's proposed ETS revisions, finds that aviation and maritime shipping would face tightened emission reduction obligations and expanded coverage, and concludes that the 2026 revision aims to align these sectors more closely with the EU's net-zero trajectory.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/the-eu-ets-2026-revision-aviation-and-maritime-provisions-explained-dec26/",
-    "takeaways_zh": "ICCT基于对欧盟委员会ETS修订提案的政策分析发现，航空和海运业将面临更严格的减排义务和扩大的覆盖范围，并得出结论：2026年修订旨在使这些行业更紧密地契合欧盟的净零排放路径。",
-    "title_zh": "欧盟ETS 2026年修订：航空与海运条款解析",
-    "keywords_zh": "欧盟ETS;航空;海运;修订;减排"
   },
   {
     "date": "2026-12-18",
@@ -120,36 +60,6 @@
     "takeaways_zh": "国际清洁交通委员会（ICCT）基于成本模型发现，随着电池和制造成本下降，美国纯电动汽车的购买价格将在2020年代末低于燃油车，且到2038年全生命周期成本优势持续扩大，并得出结论：政策支持与市场力量将加速电动化转型。",
     "title_zh": "美国轻型纯电动汽车成本（2026–2038年）",
     "keywords_zh": "电动汽车成本;电池价格;美国市场;成本平价;购置成本"
-  },
-  {
-    "date": "2026-12-18",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "Trends in criteria pollutant emissions from light-duty vehicles in California",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "ICCT, based on real-world emissions testing in California, finds that the LEV III program drove substantial reductions in NMOG+NOx emissions from light-duty vehicles, achieving near-zero levels through improved catalysts, thermal management, combustion control, fuel delivery, and hybridization. It concludes that these technology refinements are effective and scalable for meeting stringent criteria pollutant standards.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/trends-in-criteria-pollutant-emissions-from-light-duty-vehicles-in-california-dec26/",
-    "takeaways_zh": "ICCT基于加州真实道路排放测试发现，LEV III计划大幅降低了轻型汽油车的NMOG+NOx排放，通过优化催化剂、热管理、燃烧控制、燃油喷射及混动技术，使污染物接近零排放，并总结认为这些技术改进可有效扩展以应对更严格的污染物标准。",
-    "title_zh": "加州轻型车标准污染物排放趋势",
-    "keywords_zh": "LEV III;加州;轻型车;NMOG+NOx;排放控制技术"
-  },
-  {
-    "date": "2026-12-18",
-    "topics": [
-      "Vehicle Industry"
-    ],
-    "title": "The emissions and health effects of postponing Euro 7 for heavy-duty vehicles",
-    "source": "ICCT",
-    "keywords": "",
-    "takeaways": "ICCT, based on modeling of Euro 7 postponement scenarios, finds that a one-year delay for heavy-duty vehicles would cause thousands of additional premature deaths and significant respiratory illness costs across Europe. It concludes that maintaining the original 2027 implementation timeline is critical to avoid avoidable public health harm and emphasizes policy urgency.",
-    "lang": "EN",
-    "link": "https://theicct.org/publication/emissions-and-health-effects-of-postponing-euro-7-for-hdvs-dec26/",
-    "takeaways_zh": "ICCT基于对欧7排放标准推迟情景的建模分析发现，重型车标准若延后一年实施，将在欧洲导致数千例额外过早死亡并增加可观的呼吸系统疾病健康成本。报告结论认为，坚持2027年原定实施时间对避免可预防的公共卫生损害至关重要，凸显了政策紧迫性。",
-    "title_zh": "推迟重型车欧7排放标准的排放与健康影响",
-    "keywords_zh": "欧7标准;重型车;排放推迟;健康影响;ICCT"
   },
   {
     "date": "2026-12-17",
