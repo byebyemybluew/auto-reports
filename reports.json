@@ -1,5 +1,188 @@
 [
   {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "European vehicle market statistics pocketbook – 2026/27",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT based on EU fleet data from 2001–2025 finds that passenger cars dominate the market, while heavy-duty vehicles show slower decarbonization progress, and concludes that stronger EU policies are needed to accelerate zero-emission vehicle adoption across all segments.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/european-vehicle-market-statistics-pocketbook-2026/",
+    "takeaways_zh": "ICCT基于2001至2025年欧盟车队数据发现，乘用车占据市场主导，而重型车脱碳进展缓慢，并得出结论：欧盟需加强政策力度，以加速各车型领域的零排放转型。",
+    "title_zh": "欧洲车辆市场统计手册（2026/27版）",
+    "keywords_zh": "欧盟；乘用车；轻型商用车；重型车；零排放；脱碳；政策"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "Global EV Market Monitor: Trucks and Buses (H1 2026)",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on H1 2026 sales and policy data across major markets, finds that zero-emission trucks and buses continue to gain market share, driven by regulatory mandates and falling costs. It concludes that sustained policy support remains critical to accelerate fleet electrification and meet climate targets, though infrastructure gaps and price parity still pose challenges.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/global-ev-market-monitor-trucks-buses-h12026/",
+    "takeaways_zh": "ICCT基于2026年上半年主要市场的销售与政策数据发现，零排放卡车和客车市场份额持续增长，得益于法规要求与成本下降。报告认为，持续的政策支持仍是加速车队电动化、实现气候目标的关键，但基础设施缺口和价格平价仍是挑战。",
+    "title_zh": "全球电动车市场监测：卡车与客车（2026年上半年）",
+    "keywords_zh": "零排放卡车;电动客车;市场趋势;政策支持;基础设施"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Evolución del mercado de vehículos eléctricos ligeros en México (enero-junio 2026)",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on official sales data, finds that light-duty EV sales in Mexico reached 66,597 units in H1 2026, an 8.3% market share and 39% year-over-year growth. It concludes that Mexico's EV adoption is accelerating steadily, though still a minority of overall vehicle sales, signaling a growing but early-stage transition.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/evolucion-del-mercado-de-vehiculos-electricos-ligeros-en-mexico-enero-junio-2026/",
+    "takeaways_zh": "ICCT基于官方销售数据发现，2026年上半年墨西哥轻型电动车销量达66,597辆，市场份额为8.3%，同比增长39%。报告结论认为，墨西哥电动车普及正在稳步加速，但仍占整体汽车销售的小部分，表明其转型尚处早期阶段但势头良好。",
+    "title_zh": "墨西哥轻型电动车市场演变（2026年1月至6月）",
+    "keywords_zh": "墨西哥;轻型电动车;市场销量;市场份额;同比增长"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Trayectoria de electrificación del transporte en México hacia la neutralidad climática",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on modeling of four road transport electrification pathways to 2050, finds that accelerated electrification significantly cuts emissions, energy use, and air pollution, and concludes that such pathways are essential for Mexico's climate neutrality goals and should underpin its National Electric Mobility Strategy.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/trayectoria-de-electrificacion-del-transporte-en-mexico-hacia-la-neutralidad-climatica-dec26/",
+    "takeaways_zh": "ICCT基于对墨西哥到2050年四条道路运输电气化路径的建模分析，发现加速电气化可大幅减少碳排放、能源消耗和空气污染，并得出结论：这些路径对于墨西哥实现气候中和目标至关重要，应作为国家电动汽车战略的核心依据。",
+    "title_zh": "墨西哥交通电气化路径与气候中和目标",
+    "keywords_zh": "交通电气化;气候中和;墨西哥;碳减排;公共健康"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "NEV+Battery"
+    ],
+    "title": "Total cost of ownership analysis for battery electric construction machinery in China",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT based on total cost of ownership modeling for excavators and loaders in China finds that battery electric construction machinery achieves cost parity with diesel models by 2025–2030 under current battery price trends, and concludes that policy support for charging infrastructure and carbon pricing can accelerate adoption in high-utilization urban applications.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/tco-analysis-battery-electric-construction-machinery-china-dec26/",
+    "takeaways_zh": "ICCT基于对中国挖掘机和装载机的全生命周期成本建模发现，在现有电池价格趋势下，电动工程机械有望在2025至2030年间与柴油机型达到成本平价，并认为通过充电设施扶持和碳定价政策，可加速其在城市高利用率场景中的普及。",
+    "title_zh": "中国电池电动工程机械全生命周期成本分析",
+    "keywords_zh": "全生命周期成本；电动挖掘机；电动装载机；成本平价；中国"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Mexico’s transport electrification pathways to climate neutrality",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on scenario modeling of four road transport electrification pathways to 2050, finds that each pathway significantly cuts CO2 emissions, reduces energy consumption, and improves public health in Mexico. It concludes that accelerated electrification, especially of light-duty vehicles, is essential to achieve climate neutrality and recommends integrating these findings into the National Electromobility Strategy.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/mexico-transport-electrification-pathways-to-climate-neutrality-dec26/",
+    "takeaways_zh": "ICCT基于对墨西哥到2050年四条道路交通电动化路径的情景建模发现，每条路径均能显著减少二氧化碳排放、降低能源消耗并改善公共健康。报告结论认为，加速电动化尤其是轻型车辆是实现气候中和的关键，建议将研究成果纳入国家电动出行战略。",
+    "title_zh": "墨西哥交通电动化通往气候中和的路径",
+    "keywords_zh": "交通电动化;气候中和;墨西哥;减排路径;公共健康"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "The EU ETS 2026 revision: Aviation and maritime provisions explained",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on its policy analysis of the European Commission's proposed ETS revisions, finds that aviation and maritime shipping would face tightened emission reduction obligations and expanded coverage, and concludes that the 2026 revision aims to align these sectors more closely with the EU's net-zero trajectory.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/the-eu-ets-2026-revision-aviation-and-maritime-provisions-explained-dec26/",
+    "takeaways_zh": "ICCT基于对欧盟委员会ETS修订提案的政策分析发现，航空和海运业将面临更严格的减排义务和扩大的覆盖范围，并得出结论：2026年修订旨在使这些行业更紧密地契合欧盟的净零排放路径。",
+    "title_zh": "欧盟ETS 2026年修订：航空与海运条款解析",
+    "keywords_zh": "欧盟ETS;航空;海运;修订;减排"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "Light-duty battery electric vehicle costs in the United States, 2026–2038",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT based on cost modeling finds that declining battery and manufacturing costs will make battery electric vehicles cheaper to purchase than gasoline vehicles in the U.S. by the late 2020s, with total cost of ownership advantages growing through 2038, concluding that policy support and market forces will accelerate the transition.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/light-duty-battery-electric-vehicle-costs-in-the-us-2026-2038-dec26/",
+    "takeaways_zh": "国际清洁交通委员会（ICCT）基于成本模型发现，随着电池和制造成本下降，美国纯电动汽车的购买价格将在2020年代末低于燃油车，且到2038年全生命周期成本优势持续扩大，并得出结论：政策支持与市场力量将加速电动化转型。",
+    "title_zh": "美国轻型纯电动汽车成本（2026–2038年）",
+    "keywords_zh": "电动汽车成本;电池价格;美国市场;成本平价;购置成本"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Trends in criteria pollutant emissions from light-duty vehicles in California",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on real-world emissions testing in California, finds that the LEV III program drove substantial reductions in NMOG+NOx emissions from light-duty vehicles, achieving near-zero levels through improved catalysts, thermal management, combustion control, fuel delivery, and hybridization. It concludes that these technology refinements are effective and scalable for meeting stringent criteria pollutant standards.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/trends-in-criteria-pollutant-emissions-from-light-duty-vehicles-in-california-dec26/",
+    "takeaways_zh": "ICCT基于加州真实道路排放测试发现，LEV III计划大幅降低了轻型汽油车的NMOG+NOx排放，通过优化催化剂、热管理、燃烧控制、燃油喷射及混动技术，使污染物接近零排放，并总结认为这些技术改进可有效扩展以应对更严格的污染物标准。",
+    "title_zh": "加州轻型车标准污染物排放趋势",
+    "keywords_zh": "LEV III;加州;轻型车;NMOG+NOx;排放控制技术"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "The emissions and health effects of postponing Euro 7 for heavy-duty vehicles",
+    "source": "ICCT",
+    "keywords": "",
+    "takeaways": "ICCT, based on modeling of Euro 7 postponement scenarios, finds that a one-year delay for heavy-duty vehicles would cause thousands of additional premature deaths and significant respiratory illness costs across Europe. It concludes that maintaining the original 2027 implementation timeline is critical to avoid avoidable public health harm and emphasizes policy urgency.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/emissions-and-health-effects-of-postponing-euro-7-for-hdvs-dec26/",
+    "takeaways_zh": "ICCT基于对欧7排放标准推迟情景的建模分析发现，重型车标准若延后一年实施，将在欧洲导致数千例额外过早死亡并增加可观的呼吸系统疾病健康成本。报告结论认为，坚持2027年原定实施时间对避免可预防的公共卫生损害至关重要，凸显了政策紧迫性。",
+    "title_zh": "推迟重型车欧7排放标准的排放与健康影响",
+    "keywords_zh": "欧7标准;重型车;排放推迟;健康影响;ICCT"
+  },
+  {
+    "date": "2026-12-17",
+    "topics": [
+      "Customers",
+      "Vehicle Industry"
+    ],
+    "title": "汽车周观点：以旧换新政策有望延续，国内零售逐渐企稳",
+    "source": "国盛证券",
+    "keywords": "",
+    "takeaways": "Guosheng Securities, based on policy-tracker and retail data, finds that the trade-in subsidy policy is likely to be extended, which supports stabilizing domestic auto retail, and concludes that near-term demand should hold steady with policy continuity.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612171832822408",
+    "takeaways_zh": "国盛证券基于政策动态与零售数据观察认为，以旧换新政策有望延续，国内汽车零售正逐步企稳；在政策连贯支持下，短期需求有望保持平稳。",
+    "title_zh": "汽车周观点：以旧换新政策有望延续，国内零售逐渐企稳",
+    "keywords_zh": "以旧换新政策;汽车零售;需求企稳;政策延续;行业周报"
+  },
+  {
+    "date": "2026-12-17",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive World | News, analysis, data, and forecasts",
+    "source": "Automotiveworld",
+    "keywords": "",
+    "takeaways": "Automotiveworld, based on its industry news, analysis, data, and forecasts, finds that the global automotive sector is undergoing rapid transformation and concludes that stakeholders require continuously updated, data-driven insights to navigate evolving market conditions.",
+    "lang": "EN",
+    "link": "https://www.automotiveworld.com/",
+    "takeaways_zh": "Automotiveworld基于其行业新闻、分析、数据和预测发现，全球汽车行业正经历快速变革，并得出结论：利益相关方需要持续更新、数据驱动的洞察，以应对不断变化的市场环境。",
+    "title_zh": "汽车世界：新闻、分析、数据与预测",
+    "keywords_zh": "汽车行业；市场分析；数据预测；行业动态"
+  },
+  {
     "date": "2026-12-16",
     "topics": [
       "Vehicle Industry"
@@ -13,6 +196,36 @@
     "title_zh": "中国汽车全球化发展报告2026：从规模突破到体系竞争",
     "keywords_zh": "汽车出海；海外本地化；全球化运营；贸易壁垒；供应链本地化",
     "takeaways_zh": "华汽研究院联合罗兰贝格基于中国汽车出口数据及对中国车企的调研发现，2026年中国乘用车出海规模有望突破1000万辆，长期潜力达1200万至1300万辆，增长动力正转向欧洲、巴西等高壁垒市场。报告认为中国汽车出海已从贸易红利期进入“深水区”，竞争从产品和价格延伸至体系化的本地经营能力。报告结论是中国车企需在产品适配、本地制造、供应链、销售服务及合规等环节构建本地化能力，并重新划分总部与属地的权责分工，完成从“中国车”到“全球品牌”的跨越。注：完整版报告不公开，需邮件索取（RBChina.Marketing@rolandberger.com），本条依据公开发行稿整理。"
+  },
+  {
+    "date": "2026-12-16",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业年度投资策略：内需精品化、出海深水区、物理AI元年",
+    "source": "国信证券",
+    "keywords": "",
+    "takeaways": "Guosen Securities finds that China's auto sector is shifting toward premium domestic demand, deeper overseas expansion, and the dawn of physical AI. It concludes that 2025 marks a pivotal year where automakers must balance localization, global market penetration, and AI integration to sustain growth, though no specific figures are cited.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612161832761570",
+    "takeaways_zh": "国信证券认为，中国汽车行业正步入内需精品化、出海进入深水区以及物理AI应用元年的新阶段。报告指出，车企需在高端化、全球化布局与人工智能融合之间取得平衡，以应对竞争加剧和转型挑战。",
+    "title_zh": "汽车行业年度投资策略：内需精品化、出海深水区、物理AI元年",
+    "keywords_zh": "内需精品化；出海深水区；物理AI；汽车行业；投资策略"
+  },
+  {
+    "date": "2026-12-16",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业周报：中央定调2027年“国补”延续，汽车内需有望触底修复",
+    "source": "华龙证券",
+    "keywords": "",
+    "takeaways": "Based on policy announcements and industry data, HuaLong Securities finds that the central government's confirmation of extending national subsidies through 2027 will underpin domestic auto demand, and concludes that vehicle sales are likely to bottom out and recover.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612161832760720",
+    "takeaways_zh": "华龙证券基于政策定调与行业数据发现，中央明确2027年延续“国补”将为汽车内需提供支撑，并据此判断国内汽车销量有望触底回升。",
+    "title_zh": "汽车行业周报：中央定调2027年“国补”延续，汽车内需有望触底修复",
+    "keywords_zh": "国补延续；汽车内需；触底修复；行业周报"
   },
   {
     "date": "2026-12-15",
@@ -31,6 +244,52 @@
     "takeaways_zh": "德勤基于对全球汽车行业高管的调查发现，93%的企业预计AI将在五年内在自动驾驶等复杂领域带来决定性进展，中国和美国的AI准备度领先（平均77.7和76.0分），德国以70.7分落后。报告指出中美受访者计划将营收的5%以上投入AI（分别为32%和34%），而约半数德国受访者计划投入不足5%。报告结论是行业的问题已不是\"是否采用AI\"，而是如何负责任、规模化地嵌入AI，需要协同的人才培养、治理、数据基础与变革管理来构建持久优势。"
   },
   {
+    "date": "2026-12-15",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "整车主线周报：11月产批数据公布，本周SW商用载货车表现较好",
+    "source": "东吴证券",
+    "keywords": "",
+    "takeaways": "Dongwu Securities, based on November production and wholesale data, finds that the SW commercial vehicle segment outperformed and concludes that commercial vehicle momentum remained relatively strong during the month.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612151832733959",
+    "takeaways_zh": "东吴证券基于11月产批数据发现，SW商用载货车板块表现相对较好，并据此判断当月商用车景气度保持稳健。",
+    "title_zh": "整车主线周报：11月产批数据公布，本周SW商用载货车表现较好",
+    "keywords_zh": "11月产批数据；商用车；SW商用载货车；整车主线周报"
+  },
+  {
+    "date": "2026-12-15",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "全极耳电池行业深度：结构升级抬升功率上限，BBU打开增长、盈利空间",
+    "source": "国金证券",
+    "keywords": "",
+    "takeaways": "Based on industry structural analysis, finds that full-tab battery technology raises power output ceilings, while BBU (backup battery unit) applications create new growth and margin expansion opportunities. Concludes that full-tab batteries are positioned to benefit from both performance upgrades in power-demanding sectors and incremental demand from BBU integration.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612151832728259",
+    "takeaways_zh": "基于行业结构升级分析，全极耳电池通过提升功率上限满足高功率需求场景，同时BBU（备用电池单元）应用打开新的增长空间并改善盈利水平。结论认为，全极耳电池兼具技术升级与新增需求双重驱动，行业前景向好。",
+    "title_zh": "全极耳电池行业深度：结构升级抬升功率上限，BBU打开增长、盈利空间",
+    "keywords_zh": "全极耳电池;功率上限;BBU;结构升级;盈利空间"
+  },
+  {
+    "date": "2026-12-15",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业周报：出海扩容，智驾技术输出加速",
+    "source": "爱建证券",
+    "keywords": "",
+    "takeaways": "Aijian Securities, based on industry data, finds that automotive exports are expanding and smart-driving technology exports are accelerating, concluding that global integration in the sector is strengthening.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612151832715590",
+    "takeaways_zh": "爱建证券基于行业数据发现，中国汽车出海规模持续扩大，智能驾驶技术输出加速，并据此认为行业全球化趋势正在加强。",
+    "title_zh": "汽车行业周报：出海扩容，智驾技术输出加速",
+    "keywords_zh": "汽车出海;智能驾驶;技术输出;行业周报"
+  },
+  {
     "date": "2026-12-14",
     "topics": [
       "Vehicle Industry",
@@ -47,6 +306,116 @@
     "takeaways_zh": "爱建证券基于乘联分会周度零售与批发数据发现，12月首周新能源零售渗透率达74.6%、批发渗透率78.1%，汽车出口维持高位、新能源占比已过半。报告指出中国汽车前11个月出口首次突破1000万辆、同比增长62.4%，其中新能源出口增长超120%。报告结论是，在国内需求承压的背景下，汽车出海与智能驾驶技术输出是支撑行业景气的两大结构性增长动力。"
   },
   {
+    "date": "2026-12-14",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业周报：GPT-6.3 Astra实测表现超预期，通用模型能力大幅提升",
+    "source": "华鑫证券",
+    "keywords": "",
+    "takeaways": "Huaxin Securities, based on actual testing of GPT-6.3 Astra, finds that its performance exceeded expectations, with significant improvements in general model capabilities, and concludes that this marks a major step forward in AI model advancement for automotive applications.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612141832688913",
+    "takeaways_zh": "华鑫证券基于GPT-6.3 Astra的实测数据发现，其表现超出预期，通用模型能力大幅提升，并据此认为这标志着AI模型在汽车行业应用中的重大进步。",
+    "title_zh": "汽车行业周报：GPT-6.3 Astra实测超预期，通用模型能力显著提升",
+    "keywords_zh": "GPT-6.3 Astra;通用模型;汽车行业;AI能力提升;实测表现"
+  },
+  {
+    "date": "2026-12-14",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业周报：特斯拉辅助驾驶入华，智驾商业模式有望迎变革",
+    "source": "开源证券",
+    "keywords": "",
+    "takeaways": "Kaiyuan Securities, based on industry weekly monitoring, finds that Tesla's assisted driving entry into China could reshape the intelligent driving business model, and concludes that this move signals a potential shift in monetization and competitive dynamics for local players.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612141832680807",
+    "takeaways_zh": "开源证券基于行业周报监测发现，特斯拉辅助驾驶进入中国有望重塑智能驾驶商业模式，并据此判断该事件或将推动本地玩家在盈利模式与竞争格局上迎来变革。",
+    "title_zh": "汽车行业周报：特斯拉辅助驾驶入华，智驾商业模式有望迎变革",
+    "keywords_zh": "特斯拉;辅助驾驶;智能驾驶;商业模式;汽车行业"
+  },
+  {
+    "date": "2026-12-14",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车零部件&机器人&缺电主线周报：GPT-6.3 Astra机器人实测获96分，谷歌签约的400MW燃气电站开建",
+    "source": "东吴证券",
+    "keywords": "",
+    "takeaways": "Dongwu Securities, based on industry tracking, finds that the GPT-6.3 Astra robot scored 96 in real-world tests, indicating rapid progress in embodied AI performance, while Google's 400MW gas power plant construction highlights surging electricity demand from AI infrastructure. It concludes that robotics and power-supply chains are key investment themes.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612131832676958",
+    "takeaways_zh": "东吴证券通过行业跟踪发现，GPT-6.3 Astra机器人实测得分96，反映具身智能性能快速提升；同时谷歌签约的400MW燃气电站开建，凸显AI基础设施带来的电力需求激增。据此认为，机器人与电力供应主线成为当前产业关注焦点。",
+    "title_zh": "汽车零部件、机器人及缺电主线周报：GPT-6.3 Astra机器人实测96分，谷歌400MW燃气电站启动建设",
+    "keywords_zh": "机器人；GPT-6.3 Astra；燃气电站；电力缺口；汽车零部件"
+  },
+  {
+    "date": "2026-12-13",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业跟踪周报：物理AI周报：Robotaxi加速扩城，2027年或迎突破",
+    "source": "东吴证券",
+    "keywords": "",
+    "takeaways": "Dongwu Securities, based on industry tracking, finds that Robotaxi services are rapidly expanding into more cities and concludes that the sector may reach a breakthrough threshold by 2027, driven by operational scaling and policy support.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612131832677021",
+    "takeaways_zh": "东吴证券基于行业跟踪发现，Robotaxi正加速扩展运营城市，并据此判断该领域有望在2027年迎来关键突破，主要受规模化运营与政策推动。",
+    "title_zh": "汽车行业跟踪周报：物理AI周报——Robotaxi加速扩城，2027年或迎突破",
+    "keywords_zh": "Robotaxi;物理AI;城市扩张;2027年突破;行业跟踪"
+  },
+  {
+    "date": "2026-12-13",
+    "topics": [
+      "NEV+Battery",
+      "ICV+ADAS"
+    ],
+    "title": "中国智能移动储能充电车增长趋势2026-2032",
+    "source": "LP Information",
+    "keywords": "",
+    "takeaways": "LP Information, based on its market research methodology, finds that China's intelligent mobile energy storage charging vehicle market is projected to experience steady growth from 2026 to 2032, driven by rising EV adoption and grid flexibility needs, and concludes that this niche segment will expand notably within the forecast period.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612131832672626",
+    "takeaways_zh": "LP Information基于其市场研究方法发现，2026至2032年中国智能移动储能充电车市场将保持稳定增长，主要受电动汽车普及率提升及电网灵活性需求驱动，并预计该细分领域在预测期内将实现显著扩张。",
+    "title_zh": "中国智能移动储能充电车增长趋势2026-2032",
+    "keywords_zh": "智能移动储能充电车；中国市场；增长趋势；2026-2032；储能充电"
+  },
+  {
+    "date": "2026-12-13",
+    "topics": [
+      "Macro Economy",
+      "Vehicle Industry"
+    ],
+    "title": "汽车及汽车零部件行业周报：中央经济工作会议定调优化以旧换新政策，汽车内需有望改善",
+    "source": "国金证券",
+    "keywords": "",
+    "takeaways": "Guojin Securities, based on policy analysis of the Central Economic Work Conference, finds that the optimized trade-in policy will likely boost domestic auto demand, and concludes that 2024 auto sales are expected to improve, supporting sector stability.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612131832671816",
+    "takeaways_zh": "国金证券基于中央经济工作会议政策分析认为，优化以旧换新政策有望提振国内汽车需求，并据此判断2025年汽车内需将获得改善，行业景气度有望回升。",
+    "title_zh": "汽车及汽车零部件行业周报：中央经济工作会议定调优化以旧换新政策，汽车内需有望改善",
+    "keywords_zh": "汽车行业;以旧换新;中央经济工作会议;内需改善;国金证券"
+  },
+  {
+    "date": "2026-12-13",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "锂电产业链双周报（2026年12月第1期）：电动汽车安全要求再提升，宁德时代换电生态持续扩张",
+    "source": "国信证券",
+    "keywords": "",
+    "takeaways": "Guosen Securities, based on the latest lithium battery industry chain bi-weekly report, finds that EV safety standards are being further tightened while CATL's battery-swapping ecosystem continues to expand. It concludes that these dual trends will drive higher product compliance costs and accelerate infrastructure competition, reshaping supply chain dynamics in 2026.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612131832671115",
+    "takeaways_zh": "国信证券基于锂电产业链双周报指出，电动汽车安全要求再度升级，同时宁德时代换电生态持续扩张。报告认为，这两大趋势将推高产品合规成本，并加速换电基础设施竞争，进而重塑2026年供应链格局。",
+    "title_zh": "锂电产业链双周报（2026年12月第1期）：电动汽车安全要求再提升，宁德时代换电生态持续扩张",
+    "keywords_zh": "电动汽车安全;宁德时代;换电生态;锂电产业链;2026年12月"
+  },
+  {
     "date": "2026-12-12",
     "topics": [
       "NEV+Battery"
@@ -60,6 +429,36 @@
     "title_zh": "锂电池2027年度策略：增长驱动多元化",
     "keywords_zh": "电池需求；全球电动汽车销量；储能；钠离子电池；固态电池",
     "takeaways_zh": "东吴证券基于全球电动汽车销量预测、电池需求建模及供应链分析，预计2027年全球电动汽车销量增长11%至2455万辆，对应动力电池需求增长14.5%至2041GWh，海外市场将是主要增长来源。全球储能电池需求预计增长32%至1456GWh。报告认为钠离子电池产业化正在加速，成本已达0.4元/Wh，固态电池2027年进入小批量量产和装车示范阶段。"
+  },
+  {
+    "date": "2026-12-11",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车行业专题点评报告：智驾险落地&FSD监督版入华背景下智驾付费可期",
+    "source": "华龙证券",
+    "keywords": "",
+    "takeaways": "Hualong Securities, based on industry policy and corporate developments, finds that the rollout of smart-driving insurance and the entry of FSD supervised version into China signal growing commercialization of autonomous driving. It concludes that consumer willingness to pay for smart-driving features is set to rise, boosting industry revenue prospects.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612111832626771",
+    "takeaways_zh": "华龙证券基于政策落地与车企动态分析认为，智驾险正式落地及FSD监督版入华标志着智能驾驶商业化进程加速，消费者为智驾功能付费的意愿有望提升，行业盈利模式趋于成熟。",
+    "title_zh": "汽车行业专题点评：智驾险落地与FSD监督版入华背景下，智驾付费模式可期",
+    "keywords_zh": "智驾险；FSD监督版；智能驾驶付费；商业化；华龙证券"
+  },
+  {
+    "date": "2026-12-10",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "汽车2027年度策略（客车篇）：出海趋势不改，把握板块龙头",
+    "source": "国盛证券",
+    "keywords": "",
+    "takeaways": "Guosheng Securities, based on its annual strategy review of the bus sector, finds that the overseas expansion trend for Chinese bus makers remains intact and concludes that investors should focus on industry leaders to capture growth.",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/zw_research.jshtml?infocode=AP202612101832546544",
+    "takeaways_zh": "国盛证券基于客车行业年度策略分析，认为客车出海趋势未改，行业景气度持续，建议关注板块龙头企业的竞争优势与长期成长性。",
+    "title_zh": "汽车2027年度策略（客车篇）：出海趋势不改，把握板块龙头",
+    "keywords_zh": "客车出海;行业龙头;年度策略;国盛证券"
   },
   {
     "date": "2026-12-09",
