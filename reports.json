@@ -138,6 +138,21 @@
     "keywords_zh": "国补延续；汽车内需；触底修复；行业周报"
   },
   {
+    "date": "2026-12-16",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "MotorTrend : New Cars - Car News and Expert Reviews",
+    "source": "Motortrend",
+    "keywords": "",
+    "takeaways": "MotorTrend, based on 70+ years of automotive journalism experience, finds that it remains a trusted source for expert car reviews, rankings, and industry news, and concludes that consumers and industry professionals can rely on its comprehensive, authoritative coverage for informed vehicle decisions.",
+    "lang": "EN",
+    "link": "https://www.motortrend.com/",
+    "takeaways_zh": "MotorTrend凭借70余年汽车行业报道经验，持续提供专业的新车评测、排名与行业新闻，并据此得出结论：消费者与从业者可信任其全面、权威的报道，以辅助购车决策与行业判断。",
+    "title_zh": "MotorTrend：新车评测、汽车新闻与专家观点",
+    "keywords_zh": "汽车评测;新车新闻;行业排名;权威媒体;购车决策"
+  },
+  {
     "date": "2026-12-15",
     "topics": [
       "Vehicle Industry",
@@ -403,6 +418,21 @@
     "takeaways_zh": "华创证券基于乘联会数据发现，前11个月乘用车出口888万辆、同比增长42%，新能源出口550万辆（+87%）占比达62%，新能源批发渗透率创下70%历史新高。报告指出欧盟自12月1日起对进口混动乘用车实施临时保障措施、首期配额约19.2万辆，预计纯电增量可部分弥补混动出口缺口。报告结论是全年乘用车出口维持高位、自主品牌批发份额升至80.1%，出口与新能源仍是行业主要支撑。"
   },
   {
+    "date": "2026-12-09",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "YouTube Insider for the Latest YouTube News & Insights",
+    "source": "Blog",
+    "keywords": "",
+    "takeaways": "YouTube Insider, a blog-based industry source, synthesizes platform news, creator profiles, and trend analyses to track YouTube's evolving ecosystem. It concludes that staying informed on creator culture and platform shifts is essential for understanding digital media dynamics, though it offers no proprietary metrics or performance data beyond its editorial commentary.",
+    "lang": "EN",
+    "link": "https://blog.youtube/",
+    "takeaways_zh": "YouTube Insider 作为博客类行业资源，通过整合平台新闻、创作者动态与文化趋势分析，追踪 YouTube 生态演变。其结论认为，关注创作者文化与平台变化是理解数字媒体动态的关键，但内容仅基于编辑视角，不含专有数据或量化指标。",
+    "title_zh": "YouTube Insider：最新平台新闻与行业洞察",
+    "keywords_zh": "YouTube新闻;创作者动态;文化趋势;行业分析;博客"
+  },
+  {
     "date": "2026-12-08",
     "topics": [
       "Vehicle Industry"
@@ -446,6 +476,21 @@
     "title_zh": "中国汽车2027年展望：国内韧性，海外新增长",
     "keywords_zh": "中国汽车展望；新能源渗透率；海外本地化；车企竞争；行业盈利能力",
     "takeaways_zh": "招银国际基于中国汽车销量趋势、置换需求建模、新车型管线及海外市场分析，预计2027年国内乘用车零售降幅收窄至2.5%，批发销量恢复3.3%增长，受海外扩张持续支撑。新能源渗透率预计达零售的67.4%，中国品牌在主流和高端细分市场持续扩大份额。监管干预可能阻止价格竞争进一步升级，但补贴退坡、电池税收提高和出口退税下调可能在2027上半年挤压车企利润，下半年有望恢复。尽管贸易壁垒收紧，中国车企预计通过本地化生产、战略合作和更强产品竞争力维持海外增长。"
+  },
+  {
+    "date": "2026-12-03",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "IEA - International Energy Agency",
+    "source": "IEA",
+    "keywords": "",
+    "takeaways": "IEA, based on its global energy data and modeling, finds that energy transitions and demand patterns are shifting across major economies, and concludes that accelerated policy action and investment are needed to meet climate and security targets.",
+    "lang": "EN",
+    "link": "https://www.iea.org/",
+    "takeaways_zh": "国际能源署（IEA）基于其全球能源数据与模型分析，发现主要经济体的能源转型和需求格局正在变化，并得出结论：需加快政策行动与投资，以实现气候与安全目标。",
+    "title_zh": "国际能源署（IEA）报告要点",
+    "keywords_zh": "能源转型;需求变化;政策行动;投资;气候目标"
   },
   {
     "date": "2026-12-02",
