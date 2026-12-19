@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-19",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Humanoid Robots and Physical AI Could Automate 60% of Automotive Factory Work by 2040",
+    "source": "Roland Berger",
+    "keywords": "humanoid robots;physical AI;automotive manufacturing;automation;cost reduction;Roland Berger",
+    "takeaways": "Roland Berger, based on its manufacturing automation feasibility study, finds that humanoid robots and physical AI could technically automate up to 60% of automotive factory activities by 2040, cutting production costs by up to 25%. It concludes these technologies offer a critical lever to offset Europe's 20-30% cost disadvantage versus Chinese competitors.",
+    "lang": "EN",
+    "link": "https://www.rolandberger.com/en/media/2026/Humanoid-robots-and-physical-AI-in-Automotive",
+    "takeaways_zh": "罗兰贝格基于对制造自动化可行性的研究认为，到2040年，人形机器人与物理AI在技术上可自动完成汽车工厂多达60%的工作，使生产成本最高下降25%。研究结论指出，这些技术是弥补欧洲制造商相较中国竞争对手高出20%至30%成本劣势的关键手段。",
+    "title_zh": "人形机器人与物理AI到2040年或将接管汽车工厂六成工作",
+    "keywords_zh": "人形机器人;物理AI;汽车制造;自动化;成本削减;罗兰贝格"
+  },
+  {
     "date": "2026-12-18",
     "topics": [
       "Vehicle Industry"
@@ -62,6 +78,38 @@
     "keywords_zh": "电动汽车成本;电池价格;美国市场;成本平价;购置成本"
   },
   {
+    "date": "2026-12-18",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Electric Two-Wheelers: Stock Replacement Demand, Overseas Expansion, and Smartification Usher in New Growth",
+    "title_zh": "电动两轮车：存量更新风起，出海与智能化共启新程",
+    "source": "金元证券",
+    "keywords": "electric two-wheelers; stock replacement; overseas expansion; smartification; industry upgrading",
+    "keywords_zh": "电动两轮车;存量更新;出海;智能化;行业升级",
+    "takeaways": "Jinyuan Securities, based on industry trend analysis, finds that China's electric two-wheeler market is entering a stock-replacement phase, while overseas expansion and smartification (connectivity, IoT) emerge as key growth drivers. It concludes that these dual engines will reshape competitive dynamics and sustain industry upgrading in the coming years.",
+    "takeaways_zh": "金元证券基于行业趋势分析认为，我国电动两轮车市场正进入存量更新阶段，出海与智能化成为重要增长引擎，并判断两者将重塑竞争格局、推动行业持续升级。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612181832880322.html"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "CATARC Digital Procurement Management Platform: Multi-Subsidiary Deployment Across Goods and Services",
+    "source": "中国汽车技术研究中心 (CATARC)",
+    "keywords": "digital procurement; procurement platform; CATARC; goods procurement; service procurement; subsidiary deployment",
+    "takeaways": "CATARC, based on its digital procurement platform rollout records, finds that the platform covers both goods and services across at least five subsidiaries (Changzhou, Tianjin, Shanghai, and data units), and concludes that centralized digital procurement is being systematically extended to standardize purchasing across the group.",
+    "lang": "CN",
+    "link": "https://srm.catarc.ac.cn/",
+    "takeaways_zh": "中汽中心基于其数字化采购管理平台的部署记录发现，该平台已覆盖货物与服务两类业务，并涉及常州、天津、上海及数据公司等至少五家下属单位，由此认为集团正在系统性地推进集中化数字采购，以统一各机构的采购流程与管理标准。",
+    "title_zh": "中汽中心数字化采购管理平台：多子公司货物与服务业务覆盖情况",
+    "keywords_zh": "数字化采购;采购管理平台;中汽中心;货物采购;服务采购;子公司部署"
+  },
+  {
     "date": "2026-12-17",
     "topics": [
       "Customers",
@@ -100,7 +148,7 @@
     "title": "China Automotive Globalization Development Report 2026: From Scale Breakthrough to Systemic Competition",
     "source": "华汽研究院 × 罗兰贝格",
     "keywords": "Auto Export; Overseas Localization; Global Operations; Trade Barriers; Supply Chain Localization",
-    "takeaways": "Based on China's auto export data and interviews with Chinese automakers, the China Automobile Research Institute and Roland Berger find that Chinese passenger-vehicle overseas shipments are expected to surpass 10 million units in 2026, with long-term potential of 12-13 million, as growth shifts toward high-barrier markets such as Europe and Brazil. The report argues that export growth has moved from trade dividends to a 'deep-water' phase where competition extends from products and pricing to systemic local-operations capability. It concludes that Chinese automakers must build localized capabilities across product adaptation, manufacturing, supply chains, sales and compliance, and rebalance headquarters-versus-local responsibilities, to evolve from 'Chinese cars' to 'global brands'. Note: the full PDF is not public and must be requested by email to RBChina.Marketing@rolandberger.com; this entry is based on the public press release.",
+    "takeaways": "Based on China's auto export data and interviews with Chinese automakers, the China Automobile Research Institute and Roland Berger find that Chinese passenger-vehicle overseas shipments are expected to surpass 10 million units in 2026, with long-term potential of 12-13 million, as growth shifts toward high-barrier markets such as Europe and Brazil. The report argues that export growth has moved from trade dividends to a 'deep-water' phase where competition extends from products and pricing to systemic local-operations capability. It concludes that Chinese automakers must build localized capabilities across product adaptation, manufacturing, supply chains, sales and compliance, and rebalance headquarters-versus-local responsibilities, to evolve from 'Chinese cars' to 'global brands'. Note: the full PDF is not public and must be requested by email to ; this entry is based on the public press release.",
     "lang": "CN",
     "link": "https://news.qq.com/rain/a/20261216A0F62600",
     "title_zh": "中国汽车全球化发展报告2026：从规模突破到体系竞争",
@@ -356,6 +404,21 @@
     "keywords_zh": "智驾险；FSD监督版；智能驾驶付费；商业化；华龙证券"
   },
   {
+    "date": "2026-12-11",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Global Automotive Industry Trends: News, Analysis, Data, and Forecasts",
+    "source": "Automotiveworld",
+    "keywords": "automotive; industry trends; electrification; connectivity; autonomous driving; market analysis; forecasts",
+    "takeaways": "Automotiveworld, based on its continuous industry monitoring and expert analysis, finds that the global automotive sector is undergoing rapid transformation driven by electrification, connectivity, and autonomous technologies. It concludes that automakers must accelerate innovation and adapt to shifting consumer demands to remain competitive in a market characterized by volatile supply chains and evolving regulatory landscapes.",
+    "lang": "EN",
+    "link": "https://www.automotiveworld.com/",
+    "takeaways_zh": "汽车世界基于持续的行业监测与专家分析发现，全球汽车行业正经历由电动化、互联化及自动驾驶技术驱动的快速变革，并得出结论：车企必须加快创新并适应不断变化的消费者需求，才能在供应链波动与监管环境演变的背景下保持竞争力。",
+    "title_zh": "全球汽车行业趋势：新闻、分析、数据与预测",
+    "keywords_zh": "汽车行业;行业趋势;电动化;互联化;自动驾驶;市场分析;预测"
+  },
+  {
     "date": "2026-12-10",
     "topics": [
       "Vehicle Industry"
@@ -446,6 +509,21 @@
     "title_zh": "中国汽车2027年展望：国内韧性，海外新增长",
     "keywords_zh": "中国汽车展望；新能源渗透率；海外本地化；车企竞争；行业盈利能力",
     "takeaways_zh": "招银国际基于中国汽车销量趋势、置换需求建模、新车型管线及海外市场分析，预计2027年国内乘用车零售降幅收窄至2.5%，批发销量恢复3.3%增长，受海外扩张持续支撑。新能源渗透率预计达零售的67.4%，中国品牌在主流和高端细分市场持续扩大份额。监管干预可能阻止价格竞争进一步升级，但补贴退坡、电池税收提高和出口退税下调可能在2027上半年挤压车企利润，下半年有望恢复。尽管贸易壁垒收紧，中国车企预计通过本地化生产、战略合作和更强产品竞争力维持海外增长。"
+  },
+  {
+    "date": "2026-12-03",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "IEA - International Energy Agency",
+    "source": "IEA",
+    "keywords": "energy; clean energy transition; net-zero; policy; investment",
+    "takeaways": "IEA based on global energy data finds that the pace of clean energy transitions must accelerate to meet net-zero targets, and concludes that urgent policy action and investment are required to secure a sustainable energy future.",
+    "lang": "EN",
+    "link": "https://www.iea.org/",
+    "takeaways_zh": "国际能源署基于全球能源数据发现，清洁能源转型的进程必须加快才能实现净零目标，并得出结论：需要紧急的政策行动和投资来确保可持续的能源未来。",
+    "title_zh": "国际能源署",
+    "keywords_zh": "能源;清洁能源转型;净零;政策;投资"
   },
   {
     "date": "2026-12-02",
@@ -567,6 +645,21 @@
     "title_zh": "第26届全球汽车高管调研：驾驭新常态",
     "keywords_zh": "汽车转型；AI应用；数字信任；生态系统；地缘政治风险",
     "takeaways_zh": "毕马威基于对775位汽车高管（涵盖整车厂、供应商、经销商和出行服务商）的调研发现，52%的高管认为持续转型已成为行业常态而非有终点的项目。仅36%的AI和软件计划已超越试点阶段，50%认为数字信任将在未来三年决定胜负，仅5%认为自己完全准备好应对地缘政治和监管压力。外部生态系统创造的价值预计从当前的30%升至三年后的44%。报告识别出53家先行者，它们在相同价值转变上行动更早，结论是领先者与追随者的差距不在于看到未来，而在于更早行动。"
+  },
+  {
+    "date": "2026-11-23",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "China Automotive Technology and Research Center Co., Ltd. - CATARC",
+    "source": "中国汽车技术研究中心 (CATARC)",
+    "keywords": "automotive technology; CATARC; vehicle testing; electrification; intelligent vehicles",
+    "takeaways": "CATARC, based on its comprehensive vehicle testing and industry research data, finds that China's automotive sector is advancing rapidly in electrification and intelligent technologies, and concludes that continued R&D investment and standardized evaluation are critical to sustaining global competitiveness and safety compliance.",
+    "lang": "CN",
+    "link": "https://www.catarc.ac.cn/xxgk",
+    "takeaways_zh": "中国汽车技术研究中心基于整车测试与行业研究数据发现，中国汽车产业在电动化与智能化领域进展迅速，并认为持续加大研发投入、完善标准化评价体系是保持全球竞争力与合规安全的关键。",
+    "title_zh": "中国汽车技术研究中心有限公司——",
+    "keywords_zh": "汽车技术;中国汽车技术研究中心;车辆测试;电动化;智能汽车"
   },
   {
     "date": "2026-11-17",
