@@ -811,14 +811,13 @@ header {
       <button class="modal-close" onclick="closeExcelList()">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="excel-hint" data-i18n="excelHint">Shared file on the P: drive — you and your colleague see the same saved changes.</div>
+      <div class="excel-hint" data-i18n="excelHint">Shared file on the P: drive.</div>
       <div class="excel-path-box">
         <code id="excelPath">P:\C5-S\06 Joint Folder\01_Admin\06_Internship\1-News Letter\Weekly Selection\report list.xlsx</code>
       </div>
       <div class="excel-steps" data-i18n="excelSteps">Copy the path, paste it into File Explorer's address bar, press Enter.</div>
     </div>
     <div class="modal-footer">
-      <button class="modal-btn" onclick="openExcelDirect()" data-i18n="excelTryOpen">Try to open</button>
       <button class="modal-btn primary" onclick="copyExcelPath()" data-i18n="excelCopy">Copy path</button>
       <button class="modal-btn" onclick="closeExcelList()" data-i18n="close">Close</button>
     </div>
@@ -934,11 +933,9 @@ const i18n = {
     close: 'Close',
     excelListBtn: 'Excel List',
     excelModalTitle: 'Excel Report List (shared P: drive)',
-    excelHint: 'Shared file on the P: drive — you and your colleague see the same saved changes.',
+    excelHint: 'Shared file on the P: drive.',
     excelSteps: 'Copy the path, paste it into File Explorer\'s address bar, press Enter.',
-    excelTryOpen: 'Try to open',
     excelCopy: 'Copy path',
-    excelBlocked: 'Browsers block opening local files from a website. Please use "Copy path" and paste it into File Explorer.',
     purgePrompt: 'Enter password to permanently delete (shared by the team):',
     purgeWrong: 'Wrong password. Nothing was deleted.',
     syncOn: 'Cloud sync on',
@@ -1048,11 +1045,9 @@ const i18n = {
     close: '关闭',
     excelListBtn: 'Excel台账',
     excelModalTitle: 'Excel 报告台账（公司P盘共享文件）',
-    excelHint: 'P盘共享文件，你和同事看到的是同一份、改动互相可见。',
+    excelHint: '公司P盘共享文件。',
     excelSteps: '复制路径 → 粘贴到"此电脑"地址栏 → 回车打开。',
-    excelTryOpen: '尝试直接打开',
     excelCopy: '复制路径',
-    excelBlocked: '浏览器不允许网页直接打开本机文件。请点"复制路径"，再粘贴到"此电脑"地址栏打开。',
     purgePrompt: '请输入口令以彻底删除（团队共用）：',
     purgeWrong: '口令错误，未删除任何内容。',
     syncOn: '云端同步已开启',
@@ -1878,17 +1873,6 @@ function openExcelList() {
 }
 function closeExcelList() {
   document.getElementById('excelModal').classList.remove('visible');
-}
-function openExcelDirect() {
-  // Browsers block file:// navigation from an https page, but try anyway:
-  // on some corporate setups (local server / intranet) it may still work.
-  const fileUrl = 'file:///' + EXCEL_PATH.replace(/\\/g, '/');
-  try {
-    const w = window.open(fileUrl, '_blank');
-    if (!w || w.closed) throw new Error('blocked');
-  } catch (e) {
-    alert(i18n[currentLang].excelBlocked || 'Browsers block opening local files from a website. Please use "Copy path" and paste it into File Explorer.');
-  }
 }
 function copyExcelPath() {
   const doCopy = () => {
