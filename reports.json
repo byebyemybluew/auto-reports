@@ -1,5 +1,141 @@
 [
   {
+    "date": "2026-12-21",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry Weekly: Physical AI Report - Dense Robot Model Iterations and Accelerated L3 Testing",
+    "title_zh": "汽车行业跟踪周报：物理AI周报——机器人大模型密集迭代，测试提速",
+    "source": "东吴证券",
+    "keywords": "physical AI; robotic foundation models; L3 testing; autonomous driving; automotive industry",
+    "keywords_zh": "物理AI;机器人大模型;测试;自动驾驶;汽车行业",
+    "takeaways": "Dongwu Securities, based on weekly industry tracking of physical AI and autonomous driving, finds that robot foundation models are undergoing rapid dense iterations while L3-level testing is accelerating. It concludes that physical AI adoption and L3 deployment will likely quicken across the automotive sector, supported by maturing algorithms and expanded test programs.",
+    "takeaways_zh": "东吴证券基于对物理AI与自动驾驶的周度行业跟踪发现，机器人大模型正密集迭代，级测试明显提速。据此判断，在算法成熟与测试范围扩大的推动下，物理AI应用与级自动驾驶落地节奏有望加快。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612211832935324.html"
+  },
+  {
+    "date": "2026-12-21",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Auto Industry Weekly: Trade-In Policy Continuation Supports Domestic Demand, Exports Expected to Keep Growing",
+    "title_zh": "汽车行业周报：以旧换新政策延续内需有支撑，出口端有望继续增长",
+    "source": "开源证券",
+    "keywords": "auto industry; trade-in policy; domestic demand; exports; 2025 outlook",
+    "keywords_zh": "汽车行业;以旧换新政策;内需;出口;2025年展望",
+    "takeaways": "Kaiyuan Securities, based on policy analysis and industry trends, finds that the extended trade-in subsidy scheme sustains domestic auto demand, while export momentum remains robust. It concludes that 2025 sales will benefit from policy tailwinds and overseas expansion, cushioning cyclical slowdowns.",
+    "takeaways_zh": "开源证券基于政策分析与行业趋势研究发现，以旧换新政策的延续为国内汽车需求提供支撑，出口端有望保持增长势头。据此判断，2025年汽车销量将受益于政策托底与海外扩张，有效缓冲周期下行压力。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612211832931367.html"
+  },
+  {
+    "date": "2026-12-21",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Auto Parts, Robotics & Power Shortage Weekly: Physical Intelligence Unveils π1; Korea Adds $7.6B to US Gas Power Plants",
+    "title_zh": "汽车零部件、机器人及缺电主线周报： 发布π1，韩国向美国燃气电站追加投资76亿美元",
+    "source": "东吴证券",
+    "keywords": "Physical Intelligence; π1; robotics; gas power; auto parts; power shortage",
+    "keywords_zh": ";π1;机器人;燃气电站;汽车零部件;缺电",
+    "takeaways": "Dongwu Securities, based on industry tracking, finds that Physical Intelligence's π1 robot model and Korea's $7.6B US gas power investment signal accelerating robotics and power-equipment demand, concluding that supply-chain players in these segments face positive catalysts.",
+    "takeaways_zh": "东吴证券基于行业动态跟踪发现， 发布π1机器人模型以及韩国向美国燃气电站追加76亿美元投资，预示着机器人和电力设备需求加速，并据此判断相关产业链环节将迎来积极催化。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612211832928015.html"
+  },
+  {
+    "date": "2026-12-20",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Tesla FSD V14 Enters China, Mirroring Localization: The Grok Moment for Domestic Intelligent Driving",
+    "title_zh": "汽车行业点评：特斯拉FSD 入华复制特斯拉国产：国产智驾的时刻",
+    "source": "太平洋",
+    "keywords": "Tesla; FSD V14; China; intelligent driving; Grok moment; localization; ADAS",
+    "keywords_zh": "特斯拉;FSD ;入华;智能驾驶;时刻;国产化;ADAS",
+    "takeaways": "Pacific Securities finds that Tesla's FSD V14 entry into China, akin to Tesla's domestic production, marks a pivotal 'Grok moment' for domestic intelligent driving. This forces local players to accelerate innovation and cost reduction, likely reshaping competitive dynamics in China's ADAS market. The report concludes that domestic firms must respond swiftly to FSD's localization advantage.",
+    "takeaways_zh": "太平洋证券认为，特斯拉FSD 入华如同特斯拉国产化一样，标志着国产智能驾驶的“时刻”。这将倒逼本土企业加速创新与降本，可能重塑中国ADAS市场竞争格局。报告指出，面对FSD本地化优势，国内企业需迅速应对。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612201832924659.html"
+  },
+  {
+    "date": "2026-12-20",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Tesla Optimus: The Physical AI Moment in Automotive",
+    "title_zh": "汽车：特斯拉擎天柱的物理人工智能时刻",
+    "source": "太平洋",
+    "keywords": "Tesla;Optimus;Physical AI;Humanoid Robot;Automotive Manufacturing",
+    "keywords_zh": "特斯拉;擎天柱;物理人工智能;人形机器人;汽车制造",
+    "takeaways": "Pacific Securities, based on Tesla's Optimus development trajectory, finds that physical AI integration marks a pivotal shift in automotive manufacturing. It concludes that humanoid robotics will accelerate automation and reshape production efficiency, positioning Tesla as a leader in this emerging paradigm.",
+    "takeaways_zh": "太平洋证券基于特斯拉擎天柱机器人发展路径分析认为，物理人工智能融合标志着汽车制造的关键转折点，并得出结论：人形机器人将加速自动化进程、重塑生产效率，使特斯拉在这一新兴范式中占据领先地位。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612201832924657.html"
+  },
+  {
+    "date": "2026-12-20",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Consumption Tax Reform Drives Traditional Automakers to Shift Production to Major Consumer Provinces",
+    "title_zh": "消费税改革驱动传统汽车生产转向消费大省",
+    "source": "太平洋",
+    "keywords": "consumption tax reform; traditional vehicles; production relocation; consumer provinces; Pacific Securities",
+    "keywords_zh": "消费税改革;传统汽车;产能转移;消费大省;太平洋证券",
+    "takeaways": "Pacific Securities based on consumption tax reform analysis finds that the tax burden shift from production to consumption will incentivize traditional automakers to relocate manufacturing toward large consumer provinces, concluding that regional automotive industrial layouts will be significantly reshaped.",
+    "takeaways_zh": "太平洋证券基于消费税改革分析发现，税负由生产端转向消费端将激励传统车企向消费大省转移产能，并据此判断区域汽车产业布局将面临重大调整。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612201832924623.html"
+  },
+  {
+    "date": "2026-12-20",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Automotive: Embodied Models Accelerate Growth, Paradigm Shifts from AI Coding to Physical AI",
+    "title_zh": "汽车：具身模型加速增长 范式从AI编码走向物理AI",
+    "source": "太平洋",
+    "keywords": "embodied models; physical AI; automotive; AI coding; growth paradigm",
+    "keywords_zh": "具身模型;物理AI;汽车;AI编码;增长范式",
+    "takeaways": "Pacific Securities, based on industry trend analysis, finds that embodied models are accelerating growth in the automotive sector, with the paradigm shifting from AI coding to physical AI. It concludes that this transition will drive new applications in vehicle intelligence and robotics, reshaping the industry's growth trajectory.",
+    "takeaways_zh": "太平洋证券基于行业趋势分析发现，具身模型正加速汽车领域增长，发展范式正从AI编码转向物理AI，并据此判断这一转变将推动车辆智能与机器人应用落地，重塑汽车行业增长路径。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612201832924621.html"
+  },
+  {
+    "date": "2026-12-20",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Auto and Auto Parts Weekly: Excise Tax Postponement to Boost Auto Consumption Demand in Long Run",
+    "title_zh": "汽车及汽车零部件行业周报：汽车消费税后移，长期有望提振汽车消费需求",
+    "source": "国金证券",
+    "keywords": "auto excise tax; tax reform; consumption demand; auto industry; policy analysis",
+    "keywords_zh": "汽车消费税;税制改革;消费需求;汽车行业;政策分析",
+    "takeaways": "Guojin Securities, based on policy analysis of the proposed excise tax collection shift, finds that postponing auto excise tax levies from production to retail could reduce upfront costs for consumers and concludes that this reform will likely stimulate long-term auto consumption demand.",
+    "takeaways_zh": "国金证券基于对汽车消费税征收环节后移政策的分析，发现该调整将降低消费者购车初期成本，并据此判断长期来看有望提振汽车消费需求。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612201832923694.html"
+  },
+  {
+    "date": "2026-12-20",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Bus Industry: Exports as Growth Core, Leaders' Position Solid",
+    "title_zh": "客车行业专题：出口为增长核心，龙头地位稳固",
+    "source": "西南证券",
+    "keywords": "bus industry; exports; market leaders; growth driver; competitive landscape",
+    "keywords_zh": "客车行业;出口;龙头企业;增长动力;竞争格局",
+    "takeaways": "Southwest Securities, based on industry export trend analysis, finds that exports have become the primary growth driver for China's bus sector, while leading manufacturers maintain stable competitive advantages. It concludes that export expansion and consolidation among top players will continue shaping the industry's future, reinforcing leaders' market positions.",
+    "takeaways_zh": "西南证券基于行业出口趋势分析认为，出口已成为中国客车行业增长的核心动力，龙头企业的市场地位保持稳固，并预计出口扩张与头部集中将持续塑造行业格局，进一步巩固领先企业的竞争优势。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612201832922601.html"
+  },
+  {
     "date": "2026-12-19",
     "topics": [
       "ICV+ADAS",
