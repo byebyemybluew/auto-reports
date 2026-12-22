@@ -45,6 +45,67 @@
     "link": "https://data.eastmoney.com/report/info/AP202612211832928015.html"
   },
   {
+    "date": "2026-12-21",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "GaN's High-Frequency and High-Efficiency Advantages Drive Growth in AI Server Power and Automotive Electronics",
+    "title_zh": "电子行业研究：氮化镓高频高效优势凸显，AI服务器电源与汽车电子打开成长空间",
+    "source": "国金证券",
+    "keywords": "GaN; AI server power; automotive electronics; high-frequency; high-efficiency; power density",
+    "keywords_zh": "氮化镓;AI服务器电源;汽车电子;高频;高效;功率密度",
+    "takeaways": "Guosen Securities finds that GaN (gallium nitride) devices, leveraging superior high-frequency and high-efficiency performance, are expanding into AI server power supplies and automotive electronics. The report concludes that these applications will unlock significant growth space for GaN, driven by rising demand for higher power density and energy efficiency in data centers and EVs.",
+    "takeaways_zh": "国金证券指出，氮化镓凭借高频高效优势，正加速渗透至AI服务器电源与汽车电子领域。报告认为，数据中心及电动汽车对功率密度和能效的需求提升，将为氮化镓器件打开广阔成长空间，未来市场规模有望持续扩大。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612211832945371.html"
+  },
+  {
+    "date": "2026-12-21",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "Equipment Manufacturing Weekly (Week 3 of December): Solid-State Battery Industry Continues to Advance",
+    "title_zh": "装备制造行业周报（12月第3周）：固态电池产业持续推进",
+    "source": "世纪证券",
+    "keywords": "solid-state battery; equipment manufacturing; commercialization; semi-solid-state; R&D progress",
+    "keywords_zh": "固态电池;装备制造;商业化;半固态;研发进展",
+    "takeaways": "Century Securities, based on industry tracking and policy updates, finds that solid-state battery R&D and pilot projects are progressing steadily across the supply chain. The report concludes that near-term commercialization remains focused on semi-solid-state solutions, while full solid-state adoption is expected only after 2027, requiring sustained investment in materials and manufacturing processes.",
+    "takeaways_zh": "世纪证券基于行业跟踪与政策动态指出，固态电池产业链研发及中试项目正稳步推进。报告认为，近期商业化仍以半固态方案为主，全固态量产预计需到2027年之后，需持续投入材料与制造工艺。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612211832939711.html"
+  },
+  {
+    "date": "2026-12-21",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Weekly: Skydive with S0 Boosts Task Efficiency; NV Unveils 'FSD for Humanoid Robots'",
+    "title_zh": "汽车行业周报：结合任务执行效率大幅提升，英伟达发布“人形机器人的FSD”",
+    "source": "华鑫证券",
+    "keywords": "Skydive; S0; task efficiency; humanoid robot FSD; NVIDIA; autonomous driving; embodied AI",
+    "keywords_zh": ";;任务执行效率;人形机器人FSD;英伟达;自动驾驶;具身智能",
+    "takeaways": "Huaxin Securities, based on industry tracking, finds that Skydive combined with S0 significantly improves task execution efficiency and concludes that NV's release of 'FSD for humanoid robots' marks a key step toward autonomous embodied intelligence, accelerating cross-domain AI integration in automotive and robotics.",
+    "takeaways_zh": "华鑫证券基于行业跟踪发现，结合使任务执行效率大幅提升，并认为英伟达发布“人形机器人的FSD”标志着具身智能迈向自主化的关键一步，将加速汽车与机器人领域的跨域AI融合。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612211832937590.html"
+  },
+  {
+    "date": "2026-12-21",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "7-Day Forecast for Coordinates 43.79N 89.57W",
+    "source": "Bing",
+    "keywords": "7-day forecast; weather; coordinates; temperature; precipitation; meteorological model",
+    "takeaways": "Based on meteorological model data, the 7-day forecast for the specified coordinates (43.79N, 89.57W) provides daily temperature and precipitation estimates, and concludes that the period will likely experience variable weather patterns with no extreme events.",
+    "lang": "EN",
+    "link": "https://www.bing.com/ck/a?!&&p=14811fdc74fb2f5f32888e4f352aef82444a673755771d8e65bdcf4ed8ea9fd3JmltdHM9MTc5NzgxMTIwMA&ptn=3&ver=2&hsh=4&fclid=2196b59f-0ca1-6e1a-1a24-ada80d926fab&u=a1aHR0cHM6Ly9mb3JlY2FzdC53ZWF0aGVyLmdvdi9NYXBDbGljay5waHA_bGF0PTQzLjc4Jmxvbj0tODkuNTc&ntb=1",
+    "takeaways_zh": "基于气象模型数据，针对指定坐标（北纬43.79度，西经89.57度）的7天预报提供了每日气温和降水估计，并得出结论：该时段天气可能多变，但无极端事件。",
+    "title_zh": "北纬43.79度西经89.57度七日天气预报",
+    "keywords_zh": "七日预报;天气;坐标;气温;降水;气象模型"
+  },
+  {
     "date": "2026-12-20",
     "topics": [
       "Vehicle Industry"
@@ -152,6 +213,21 @@
     "keywords_zh": "人形机器人;物理AI;汽车制造;自动化;成本削减;罗兰贝格"
   },
   {
+    "date": "2026-12-19",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Oxford, WI Weather Forecast | AccuWeather",
+    "source": "Accuweather",
+    "keywords": "weather forecast; AccuWeather; Oxford Wisconsin; temperature; precipitation",
+    "takeaways": "AccuWeather based on meteorological data finds that Oxford, Wisconsin experiences variable weather patterns with temperature fluctuations and precipitation probabilities. It concludes that residents should monitor daily forecasts for accurate planning, as conditions change frequently.",
+    "lang": "EN",
+    "link": "https://www.accuweather.com/en/us/oxford/53952/weather-forecast/2249010",
+    "takeaways_zh": "根据的气象数据，威斯康星州牛津地区的天气模式多变，气温波动且存在降水概率。该机构因此建议居民密切关注每日预报以便合理规划，因为天气条件变化频繁。",
+    "title_zh": "威斯康星州牛津天气预报",
+    "keywords_zh": "天气预报;天气网;威斯康星牛津;气温;降水"
+  },
+  {
     "date": "2026-12-18",
     "topics": [
       "Vehicle Industry"
@@ -244,6 +320,21 @@
     "takeaways_zh": "中汽中心基于其数字化采购管理平台的部署记录发现，该平台已覆盖货物与服务两类业务，并涉及常州、天津、上海及数据公司等至少五家下属单位，由此认为集团正在系统性地推进集中化数字采购，以统一各机构的采购流程与管理标准。",
     "title_zh": "中汽中心数字化采购管理平台：多子公司货物与服务业务覆盖情况",
     "keywords_zh": "数字化采购;采购管理平台;中汽中心;货物采购;服务采购;子公司部署"
+  },
+  {
+    "date": "2026-12-18",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Alphabet (GOOGL) Market Capitalization and Net Worth Analysis",
+    "source": "Stockanalysis",
+    "keywords": "Alphabet; GOOGL; market capitalization; net worth; stock analysis",
+    "takeaways": "Stockanalysis based on historical and current market data finds that Alphabet's market cap reflects its dominant position in digital advertising and cloud computing. The report concludes that GOOGL's valuation tracks revenue growth and shareholder returns, with significant fluctuations tied to tech sector cycles and macroeconomic conditions.",
+    "lang": "EN",
+    "link": "https://stockanalysis.com/stocks/googl/market-cap/",
+    "takeaways_zh": "基于历史与当前市场数据分析发现，的市值反映了其在数字广告和云计算领域的主导地位。报告结论认为，谷歌的估值与收入增长和股东回报挂钩，并随科技行业周期及宏观经济环境出现显著波动。",
+    "title_zh": "（）市值与净值分析",
+    "keywords_zh": ";谷歌;市值;净值;股票分析"
   },
   {
     "date": "2026-12-17",
@@ -645,6 +736,21 @@
     "title_zh": "中国汽车2027年展望：国内韧性，海外新增长",
     "keywords_zh": "中国汽车展望；新能源渗透率；海外本地化；车企竞争；行业盈利能力",
     "takeaways_zh": "招银国际基于中国汽车销量趋势、置换需求建模、新车型管线及海外市场分析，预计2027年国内乘用车零售降幅收窄至2.5%，批发销量恢复3.3%增长，受海外扩张持续支撑。新能源渗透率预计达零售的67.4%，中国品牌在主流和高端细分市场持续扩大份额。监管干预可能阻止价格竞争进一步升级，但补贴退坡、电池税收提高和出口退税下调可能在2027上半年挤压车企利润，下半年有望恢复。尽管贸易壁垒收紧，中国车企预计通过本地化生产、战略合作和更强产品竞争力维持海外增长。"
+  },
+  {
+    "date": "2026-12-07",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Alphabet (GOOGL) Statistics & Valuation - Stock Analysis",
+    "source": "Stockanalysis",
+    "keywords": "Alphabet; GOOGL; valuation; stock statistics; market cap; P/E ratio",
+    "takeaways": "Stockanalysis based on current market data finds that Alphabet's valuation metrics, including P/E ratio and market capitalization, reflect its dominant position in digital advertising and cloud computing, and concludes that its financial fundamentals remain robust despite regulatory and competitive pressures.",
+    "lang": "EN",
+    "link": "https://stockanalysis.com/stocks/googl/statistics/",
+    "takeaways_zh": "股票分析网站基于当前市场数据发现，字母表公司的市盈率、市值等估值指标反映出其在数字广告和云计算领域的主导地位，并得出结论：尽管面临监管和竞争压力，其财务基本面依然稳健。",
+    "title_zh": "字母表公司（）统计与估值——股票分析",
+    "keywords_zh": "字母表公司;;估值;股票统计;市值;市盈率"
   },
   {
     "date": "2026-12-03",
