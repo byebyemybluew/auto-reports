@@ -1,5 +1,67 @@
 [
   {
+    "date": "2026-12-23",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry Deep Dive: European Market Expansion – Policy Support Boosts NEV Demand, Chinese OEMs Accelerate Localization",
+    "title_zh": "汽车行业深度：欧洲出海专题——政策加码提升新能源需求，国内车企加速本地化布局",
+    "source": "国盛证券",
+    "keywords": "Europe; NEV demand; policy support; localization; Chinese OEMs",
+    "keywords_zh": "欧洲;新能源需求;政策加码;本地化布局;国内车企",
+    "takeaways": "Guosheng Securities based on policy analysis and OEM strategies finds that European NEV demand is rising due to stricter emissions targets and subsidies, and concludes that Chinese automakers' local production will be key to capturing this growth.",
+    "takeaways_zh": "国盛证券基于对欧洲政策与车企布局的分析发现，政策加码（如碳排放目标与补贴）推动欧洲新能源需求上升，并得出结论：国内车企加速本地化生产是抢占这一市场机遇的关键。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612231833011756.html"
+  },
+  {
+    "date": "2026-12-23",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Real-World Motor Vehicle Exhaust Emissions in Ludhiana Using Remote Sensing",
+    "source": "ICCT",
+    "keywords": "remote sensing; real-world emissions; Ludhiana; air pollution; policy recommendations",
+    "takeaways": "ICCT based on remote sensing data of over 10,000 vehicles in Ludhiana finds that older diesel trucks and buses emit disproportionately high NOx and PM, while newer BS-VI vehicles show significant reductions. It concludes that targeted scrappage incentives, stricter enforcement, and fuel quality improvements can cut transport emissions by up to 30% by 2030.",
+    "lang": "EN",
+    "link": "https://theicct.org/publication/real-world-motor-vehicle-exhaust-emissions-ludhiana-remote-sensing-dec26/",
+    "takeaways_zh": "国际清洁交通委员会基于对卢迪亚纳市超过一万辆车的遥感监测数据发现，老旧柴油卡车和公交车的氮氧化物及颗粒物排放占比过高，而新一代标准车辆排放显著降低。报告结论指出，通过针对性的报废补贴、加强执法和改善燃油质量，到2030年可削减交通排放约30%。",
+    "title_zh": "基于遥感技术的卢迪亚纳市机动车实际道路尾气排放研究",
+    "keywords_zh": "遥感技术;实际道路排放;卢迪亚纳;空气污染;政策建议"
+  },
+  {
+    "date": "2026-12-22",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Auto Parts Weekly: Large Model Breakthroughs Expand Robot Capability Boundaries",
+    "title_zh": "汽车零部件周观点：大模型持续突破，打破机器人能力边界",
+    "source": "国盛证券",
+    "keywords": "large model; robotics; auto parts; intelligent driving; sensors",
+    "keywords_zh": "大模型;机器人;汽车零部件;智能驾驶;传感器",
+    "takeaways": "Guosheng Securities, based on recent large model advancements, finds that breakthroughs in AI models are pushing robot capability limits, enabling more complex tasks and broader applications. The report concludes that this trend will accelerate demand for high-precision auto parts and sensor components in robotic and intelligent driving systems.",
+    "takeaways_zh": "国盛证券基于近期大模型技术进展指出，大模型的持续突破正不断打破机器人的能力边界，使其能完成更复杂任务并拓展应用场景。报告认为，这一趋势将加速推动高精度汽车零部件及传感器组件在机器人与智能驾驶系统中的需求增长。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612221832985253.html"
+  },
+  {
+    "date": "2026-12-22",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Weekly Automotive Report: Exports and Intelligence Acceleration, Valuing the Vehicle Assembly Window",
+    "title_zh": "汽车行业周报：出口与智能化加速，重视整车配置窗口",
+    "source": "爱建证券",
+    "keywords": "automotive; exports; intelligence; ADAS; vehicle manufacturers; window;",
+    "keywords_zh": "汽车;出口;智能化;智能驾驶;整车企业;配置窗口;",
+    "takeaways": "Aijian Securities, based on industry trend analysis, finds that vehicle exports and intelligent driving are accelerating, and concludes that the current window for valuing complete vehicle manufacturers is favorable. The report emphasizes structural opportunities in export growth and smart features, without providing specific numerical forecasts.",
+    "takeaways_zh": "爱建证券基于行业趋势分析认为，汽车出口与智能化进程正在加速，并据此判断当前正值整车企业的配置窗口期。报告强调出口增长与智能功能带来的结构性机遇，但未给出具体数值预测。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612221832975355.html"
+  },
+  {
     "date": "2026-12-21",
     "topics": [
       "Vehicle Industry"
