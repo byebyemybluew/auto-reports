@@ -15,6 +15,67 @@
     "keywords_zh": "重型卡车;电动化;中国;总拥有成本;市场评估;政策;"
   },
   {
+    "date": "2026-12-24",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Unitree's Self-Developed Embodied Model Deployed on Auto Parts Production Line: Embodied Industrial Solutions",
+    "title_zh": "汽车行业点评：宇树自研具身模型落地汽配产线，具身工业解决方案加速",
+    "source": "太平洋",
+    "keywords": "embodied AI; embodied intelligence; auto parts production line; Unitree; industrial automation; automotive manufacturing",
+    "keywords_zh": "具身智能;具身模型;汽车零部件产线;宇树;工业自动化;汽车制造",
+    "takeaways": "Pacific Securities based on industry tracking finds that Unitree's self-developed embodied model has been applied to auto parts production lines, marking a milestone in embodied industrial solutions, and concludes that this accelerates intelligent automation in automotive manufacturing.",
+    "takeaways_zh": "太平洋证券基于行业跟踪发现，宇树自研具身模型已落地汽车零部件产线，标志着具身工业解决方案取得进展，并认为这将加速汽车制造领域的智能化自动化进程。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612241833102865.html"
+  },
+  {
+    "date": "2026-12-24",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Quality Performance and Market Sales: A Market Validation Based on Eight Years of Data",
+    "title_zh": "汽车质量表现与市场销量：基于八年数据的市场验证",
+    "source": "凯睿赛驰咨询(北京)",
+    "keywords": "quality performance; market sales; eight-year data; automotive industry; market validation",
+    "keywords_zh": "质量表现;市场销量;八年数据;汽车行业;市场验证",
+    "takeaways": "Kairui Chase Consulting, based on eight years of automotive quality and sales data, finds that quality performance correlates with market sales and concludes that sustained quality improvement is a key driver of sales success, with data validation showing consistent patterns across model segments.",
+    "takeaways_zh": "凯睿赛驰咨询基于八年汽车质量与销量数据发现，质量表现与市场销量存在关联，并得出结论：持续的质量提升是销量成功的关键驱动因素，数据验证显示不同车型细分市场呈现一致规律。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612241833088983.html"
+  },
+  {
+    "date": "2026-12-24",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Tesla FSD to Start Domestic Rollout, Horizon Journey 7P to Hit Market in 2027",
+    "title_zh": "汽车智能化月报系列（四十二）：特斯拉FSD即将启动国内推送，地平线征程7将于2027年推向市场",
+    "source": "国信证券",
+    "keywords": "Tesla; FSD; Horizon Robotics; Journey 7P; smart driving; AI; autonomous driving",
+    "keywords_zh": "特斯拉;FSD;地平线;征程7;智能驾驶;人工智能;自动驾驶",
+    "takeaways": "Guosen Securities, based on industry tracking and company releases, finds that Tesla's FSD is set to begin domestic deployment in China, while Horizon's Journey 7P chip is scheduled for market introduction in 2027, and concludes that these milestones mark accelerating AI-driven smart driving commercialization.",
+    "takeaways_zh": "国信证券基于行业跟踪与公司公告发现，特斯拉FSD即将启动国内推送，地平线征程7芯片计划于2027年推向市场，并据此认为这些关键节点标志着AI驱动智能驾驶商业化进程加速。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612241833072775.html"
+  },
+  {
+    "date": "2026-12-24",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "China Automotive Technology and Research Center Co., Ltd. - Automotive Technology Overview",
+    "source": "Aiqicha",
+    "keywords": "CATARC; automotive technology; R&D; testing; standards; China",
+    "takeaways": "China Automotive Technology and Research Center (CATARC), based on its corporate profile on Aiqicha, finds that it is a state-backed institution specializing in automotive technology R&D, testing, and standards, and concludes that it serves as a key technical support hub for China's auto industry.",
+    "lang": "CN",
+    "link": "https://aiqicha.baidu.com/company_detail_30581001706621",
+    "takeaways_zh": "中国汽车技术研究中心（）基于爱企查上的企业信息显示，其为国有背景的汽车技术研发、测试与标准制定机构，结论是其是中国汽车行业的关键技术支撑平台。",
+    "title_zh": "中国汽车技术研究中心有限公司——汽车技术概览",
+    "keywords_zh": "中国汽车技术研究中心;汽车技术;研发;测试;标准;中国"
+  },
+  {
     "date": "2026-12-23",
     "topics": [
       "NEV+Battery",
@@ -90,6 +151,36 @@
     "takeaways_zh": "盖世汽车基于其实时新闻和销量数据汇编，发现自身已成为汽车行业信息的主要来源，并得出结论：通过其平台掌握最新动态对行业观察者至关重要。",
     "title_zh": "盖世汽车新闻：最新行业动态与销量数据",
     "keywords_zh": "汽车行业新闻;销量数据;盖世汽车;实时资讯;汽车媒体"
+  },
+  {
+    "date": "2026-12-23",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry and Car News: Latest Analysis",
+    "source": "Wsj",
+    "keywords": "automotive industry; car news; electrification; regulatory pressure; technology transition",
+    "takeaways": "WSJ based on its news coverage and industry analysis finds that the automotive sector faces shifting consumer demand, regulatory pressure, and technology transitions, concluding that automakers must accelerate electrification and software-driven innovation to remain competitive.",
+    "lang": "EN",
+    "link": "https://www.wsj.com/business/autos?msockid=1e40e016c85469b2007df82cc90b682b",
+    "takeaways_zh": "《华尔街日报》基于其新闻报道与行业分析发现，汽车行业正面临消费需求变化、监管压力与技术转型，并得出结论：车企必须加快电动化与软件驱动创新以保持竞争力。",
+    "title_zh": "汽车行业与车闻：最新动态分析",
+    "keywords_zh": "汽车行业;车闻;电动化;监管压力;技术转型"
+  },
+  {
+    "date": "2026-12-23",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry and Car News - Latest News and Analysis",
+    "source": "Wsj",
+    "keywords": "automotive industry; car news; electrification; software; supply chain; trends",
+    "takeaways": "Wall Street Journal based on its recent coverage finds that the automotive sector is increasingly driven by electrification, software integration, and supply chain realignment, and concludes that traditional automakers must accelerate digital transformation to stay competitive amid shifting consumer demand and regulatory pressure.",
+    "lang": "EN",
+    "link": "https://www.wsj.com/business/autos?msockid=012a8896177b666e384690ac16d1673c",
+    "takeaways_zh": "《华尔街日报》基于近期报道发现，汽车行业正日益受电气化、软件集成和供应链重构驱动，并得出结论：传统车企必须加快数字化转型，以在消费需求变化和监管压力下保持竞争力。",
+    "title_zh": "汽车行业与车闻 - 最新动态与分析",
+    "keywords_zh": "汽车行业;车闻;电气化;软件;供应链;趋势"
   },
   {
     "date": "2026-12-22",
