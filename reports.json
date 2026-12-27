@@ -1,5 +1,20 @@
 [
   {
+    "date": "2027-01-01",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "NFL Draft Buzz Home: Player Reviews, Position Rankings, and Articles",
+    "source": "Nfldraftbuzz",
+    "keywords": "NFL Draft; Player Reviews; Position Rankings; Scouting; Draft Coverage",
+    "takeaways": "Nfldraftbuzz, based on scouting analysis and player evaluations, finds comprehensive draft coverage including position rankings and reviews, and concludes that its platform serves as a central resource for NFL draft enthusiasts seeking consolidated insights.",
+    "lang": "EN",
+    "link": "https://www.nfldraftbuzz.com/",
+    "takeaways_zh": "基于球探分析和球员评估，提供全面的选秀报道，包括位置排名与球员评述，并得出结论：该平台是选秀爱好者获取综合信息的核心资源。",
+    "title_zh": "选秀动态主页：球员评述、位置排名与文章",
+    "keywords_zh": "选秀;球员评述;位置排名;球探分析;选秀报道"
+  },
+  {
     "date": "2026-12-26",
     "topics": [
       "Vehicle Industry"
@@ -1252,6 +1267,21 @@
     "title_zh": "洞察：中国国内汽车需求将延续疲软至2027年；出口走弱",
     "keywords_zh": "国内需求；汽车出口；市场复苏",
     "takeaways_zh": "分析发现，中国高新能源渗透率部分由燃油车需求更大幅收缩驱动，同时出口正在失去动力。国内疲软因此可能持续到2027年，外部缓冲减少。"
+  },
+  {
+    "date": "2026-11-12",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Why Kirk Cousins Made Decision to Return to Minnesota, Reunite with Team",
+    "source": "Cbssports",
+    "keywords": "Kirk Cousins; NFL; Minnesota Vikings; decision; phone call",
+    "takeaways": "CBS Sports based on Cousins' statement finds that a single phone call on Tuesday was decisive in his choice to return to Minnesota and reunite with the team, concluding that personal communication outweighed other factors.",
+    "lang": "EN",
+    "link": "https://www.cbssports.com/nfl/news/kirk-cousins-traded-vikings-raiders-gave-option-stay-leave-franchise-per-report/",
+    "takeaways_zh": "据体育基于考辛斯的表态，发现周二的一通电话对他决定重返明尼苏达并与球队重聚起到了决定性作用，并得出结论：个人沟通胜过其他因素。",
+    "title_zh": "考辛斯为何决定重返明尼苏达并与球队重聚",
+    "keywords_zh": "柯克·考辛斯;美国橄榄球联盟;明尼苏达维京人;决定;电话"
   },
   {
     "date": "2026-11-11",
