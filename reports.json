@@ -15,6 +15,98 @@
     "keywords_zh": "选秀;球员评述;位置排名;球探分析;选秀报道"
   },
   {
+    "date": "2026-12-29",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Embracing the Inflection Point: 2027 Smart Vehicle Strategy Report",
+    "title_zh": "迎接大拐点：2027年智能汽车策略报告",
+    "source": "东吴证券",
+    "keywords": "smart vehicles; inflection point; 2027; strategy; software-defined vehicles; ADAS",
+    "keywords_zh": "智能汽车;大拐点;2027年;策略;软件定义汽车;高级驾驶辅助",
+    "takeaways": "Soochow Securities, based on industry trend analysis, finds that 2027 marks a critical inflection for smart vehicles, with mass adoption of advanced driver assistance and connectivity expected to accelerate. It concludes that automakers and suppliers must pivot strategies toward software-defined architectures and ecosystem integration to remain competitive.",
+    "takeaways_zh": "东吴证券基于行业趋势分析发现，2027年将是智能汽车发展的关键拐点，高级驾驶辅助与网联化有望加速普及。报告认为，车企与供应商需转向软件定义架构与生态整合，方能在竞争中保持优势。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612291833246114.html"
+  },
+  {
+    "date": "2026-12-28",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Auto Industry Weekly: Physical AI Report - Large Models Accelerate Robotics, Robotaxi Expansion Gains Pace",
+    "title_zh": "汽车行业跟踪周报：物理AI周报——大模型加速机器人，Robotaxi扩张提速",
+    "source": "东吴证券",
+    "keywords": "Physical AI; Large Models; Robotics; Robotaxi; Automotive Industry",
+    "keywords_zh": "物理AI;大模型;机器人;Robotaxi;汽车行业",
+    "takeaways": "Dongwu Securities based on industry tracking finds that large models are accelerating robotics development and Robotaxi expansion is picking up speed, concluding that physical AI is driving automotive intelligence transformation.",
+    "takeaways_zh": "东吴证券基于行业跟踪发现，大模型正加速机器人发展，Robotaxi扩张提速，并据此认为物理AI正推动汽车行业智能化转型。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612281833241959.html"
+  },
+  {
+    "date": "2026-12-28",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Full-Chain Auto Consumption Expansion: Policy Support Drives Demand Recovery",
+    "title_zh": "全链条扩大汽车消费，政策加码推动需求修复",
+    "source": "爱建证券",
+    "keywords": "automobile consumption; policy support; demand recovery; auto industry; China market",
+    "keywords_zh": "汽车消费；政策加码；需求修复；汽车行业；中国市场",
+    "takeaways": "Aijian Securities, based on policy announcements and industry data, finds that full-chain measures to expand automobile consumption are intensifying, which will accelerate demand recovery and support the sector's near-term performance.",
+    "takeaways_zh": "爱建证券基于政策公告与行业数据发现，全链条扩大汽车消费的政策持续加码，将推动需求修复提速，并支撑行业近期表现。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612281833238251.html"
+  },
+  {
+    "date": "2026-12-28",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "2027 Auto Parts Investment Strategy: Seizing Certainty, Bullish on Physical AI (Robotics + Autonomous Driving) and Globalization",
+    "title_zh": "2027年汽车零部件投资策略：把握确定性，看好物理AI（机器人+智驾）与全球化机遇",
+    "source": "东吴证券",
+    "keywords": "auto parts; physical AI; robotics; autonomous driving; globalization; investment strategy",
+    "keywords_zh": "汽车零部件；物理AI；机器人；智能驾驶；全球化；投资策略",
+    "takeaways": "Dongwu Securities, based on industry trend analysis, finds that physical AI (robotics and autonomous driving) and globalization are the key growth drivers for auto parts through 2027. It concludes that investors should prioritize companies with high certainty in these areas, while noting structural shifts toward intelligent and global supply chains.",
+    "takeaways_zh": "东吴证券基于行业趋势分析认为，物理AI（机器人与智能驾驶）和全球化是2027年前汽车零部件领域的核心增长动力，并据此判断投资者应优先布局具备高确定性的相关企业，同时关注供应链向智能化与全球化方向的结构性转变。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612281833218615.html"
+  },
+  {
+    "date": "2026-12-28",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Auto Industry Weekly: GPT-Ada Enables Invitation-Only Access, Opus 5.6 Robot Control Capabilities Impressive",
+    "title_zh": "汽车行业周报：实施邀请制， 5.6机器人操控能力亮眼",
+    "source": "华鑫证券",
+    "keywords": "GPT-Ada; Opus 5.6; robot control; automotive AI; weekly report",
+    "keywords_zh": "; 5.6; 机器人操控; 汽车人工智能; 周报",
+    "takeaways": "Huaxin Securities, based on industry tracking, finds that GPT-Ada has shifted to an invitation-only rollout, signaling cautious AI adoption in automotive use cases, while Opus 5.6 demonstrates standout robotic manipulation skills. It concludes that AI-driven robotics and smart cockpit features are accelerating, with near-term commercialization focused on niche high-value applications.",
+    "takeaways_zh": "华鑫证券基于行业跟踪发现，已改为邀请制推广，表明汽车领域对人工智能应用趋于谨慎；同时 5.6机器人操控能力表现亮眼。据此判断，AI驱动的机器人与智能座舱功能正在加速落地，近期商业化将集中于高价值细分场景。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612281833216255.html"
+  },
+  {
+    "date": "2026-12-28",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Truck Industry Weekly: Heavy Truck Exports Strong in November, SW Commercial Truck Sector Outperforms",
+    "title_zh": "整车主线周报：重卡11月出口表现出色，本周SW商用载货车表现较好",
+    "source": "东吴证券",
+    "keywords": "heavy truck; export; commercial truck; SW sector; weekly report",
+    "keywords_zh": "重卡;出口;商用载货车;申万板块;周报",
+    "takeaways": "Dongwu Securities, based on November export data, finds that heavy truck exports performed strongly and concludes that the SW commercial truck sector showed relatively better weekly performance.",
+    "takeaways_zh": "东吴证券根据11月出口数据发现，重卡出口表现出色，并据此认为本周申万商用载货车板块表现相对较好。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612281833215067.html"
+  },
+  {
     "date": "2026-12-27",
     "topics": [
       "Vehicle Industry"
@@ -166,6 +258,22 @@
     "takeaways_zh": "中国汽车技术研究中心（）基于爱企查上的企业信息显示，其为国有背景的汽车技术研发、测试与标准制定机构，结论是其是中国汽车行业的关键技术支撑平台。",
     "title_zh": "中国汽车技术研究中心有限公司——汽车技术概览",
     "keywords_zh": "中国汽车技术研究中心;汽车技术;研发;测试;标准;中国"
+  },
+  {
+    "date": "2026-12-24",
+    "topics": [
+      "Macro Economy",
+      "Vehicle Industry"
+    ],
+    "title": "Discovery Reports: Research Reports, Industry Insights and Market Perspectives",
+    "source": "Fxbaogao",
+    "keywords": "research reports; industry insights; market perspectives; macro analysis; company research",
+    "takeaways": "Fxbaogao based on its aggregated research database finds that coverage spans macro, industry, company, and market topics, and concludes that the platform enables efficient retrieval by time and theme, supporting analysts and investors in navigating the full research ecosystem.",
+    "lang": "CN",
+    "link": "https://www.fxbaogao.com/archives/organization/%E5%8F%91%E7%8E%B0%E6%8A%A5%E5%91%8A",
+    "takeaways_zh": "发现报告基于其聚合的研究数据库发现，平台内容覆盖宏观、行业、公司及市场主题，并得出结论：该平台支持按时间与主题高效检索，帮助分析师和投资者全面把握研究生态。",
+    "title_zh": "发现报告：研究报告、行业观点与市场洞察",
+    "keywords_zh": "研究报告;行业观点;市场洞察;宏观分析;公司研究"
   },
   {
     "date": "2026-12-23",
@@ -824,6 +932,21 @@
     "takeaways_zh": "爱建证券基于行业数据发现，中国汽车出海规模持续扩大，智能驾驶技术输出加速，并据此认为行业全球化趋势正在加强。",
     "title_zh": "汽车行业周报：出海扩容，智驾技术输出加速",
     "keywords_zh": "汽车出海;智能驾驶;技术输出;行业周报"
+  },
+  {
+    "date": "2026-12-15",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Car and Driver: New Car Reviews, Buying Advice and News",
+    "source": "Caranddriver",
+    "keywords": "car reviews; buying advice; automotive news; road tests; vehicle analysis",
+    "takeaways": "Car and Driver, based on decades of automotive testing since 1955, finds that its independent road tests and expert evaluations provide reliable new-car reviews and buying guidance, and concludes that consumers benefit from its comprehensive analysis of performance, safety, and value across mainstream and enthusiast vehicles.",
+    "lang": "EN",
+    "link": "https://www.caranddriver.com/",
+    "takeaways_zh": "《 》基于自1955年以来的长期专业测试与评析，发现其独立路测和专家评估能为消费者提供可靠的新车评价与选购参考，并得出结论：其涵盖性能、安全与性价比的全面分析，对主流及性能车型的购车者具有实用价值。",
+    "title_zh": "《 》：新车评测、购车建议与行业新闻",
+    "keywords_zh": "汽车评测;购车建议;行业新闻;路测;车型分析"
   },
   {
     "date": "2026-12-14",
