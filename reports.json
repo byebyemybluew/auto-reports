@@ -15,6 +15,21 @@
     "keywords_zh": "选秀;球员评述;位置排名;球探分析;选秀报道"
   },
   {
+    "date": "2026-12-30",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry 2026: Inventory Game Intensifies, Xiaohongshu Becomes Core for New-Force Automakers' Integrated Brand-Building and Sales Conversion",
+    "title_zh": "汽车行业2026年车市存量博弈，小红书成新势力汽车种收一体经营核心",
+    "source": "行吟信息科技",
+    "keywords": "automotive industry; stock market competition; Xiaohongshu; new energy vehicles; seed-to-revenue; customer acquisition",
+    "keywords_zh": "汽车行业;存量博弈;小红书;新能源车;种收一体;获客转化",
+    "takeaways": "Xingyin Information Technology, based on Xiaohongshu platform data, finds that China's auto market in 2026 will be a zero-sum inventory battle. It concludes that new-energy vehicle startups must adopt an integrated seeding-to-revenue strategy on Xiaohongshu to remain competitive, making the platform a core operational channel for customer acquisition and conversion.",
+    "takeaways_zh": "行吟信息科技基于小红书平台数据分析发现，2026年中国车市将进入存量博弈阶段，新势力车企须借助小红书实现种收一体的经营模式，将内容种草与销售转化深度融合，以提升获客与转化效率，小红书因此成为新势力车企经营的核心阵地。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612301833337530.html"
+  },
+  {
     "date": "2026-12-29",
     "topics": [
       "ICV+ADAS",
@@ -29,6 +44,22 @@
     "takeaways_zh": "东吴证券基于行业趋势分析发现，2027年将是智能汽车发展的关键拐点，高级驾驶辅助与网联化有望加速普及。报告认为，车企与供应商需转向软件定义架构与生态整合，方能在竞争中保持优势。",
     "lang": "CN",
     "link": "https://data.eastmoney.com/report/info/AP202612291833246114.html"
+  },
+  {
+    "date": "2026-12-29",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Yole 2026 Automotive Report: Hesai Ranked First in Global ADAS Primary LiDAR Shipments",
+    "source": "Hesaitech",
+    "keywords": "ADAS; LiDAR; Hesai; automotive market; Yole Group; market share",
+    "takeaways": "Yole Group, based on its 2026 Automotive ADAS market study, finds that Hesai holds 43% global market share in ADAS primary LiDAR shipments, ranking first. The report concludes that Hesai's leadership stems from deep involvement in high-volume passenger vehicle ADAS programs and stable mass production, reinforced by scaling projects with Li Auto, Xiaomi, and BYD.",
+    "lang": "CN",
+    "link": "https://www.hesaitech.com/cn/news/1463",
+    "takeaways_zh": "国际权威机构 发布的《2026年全球车载市场报告》显示，禾赛以43%的市占率位居全球ADAS主激光雷达出货量第一。报告认为，禾赛的领先优势源于其在高规模乘用车ADAS项目中的深度布局及稳定的车规级量产能力，并受益于理想、小米等头部车企项目放量及比亚迪“天神之眼”推动的ADAS规模化普及。",
+    "title_zh": "2026车载报告：禾赛ADAS主激光雷达出货量全球第一",
+    "keywords_zh": "ADAS;激光雷达;禾赛;车载市场; ;市占率"
   },
   {
     "date": "2026-12-28",
