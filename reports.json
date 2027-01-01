@@ -30,6 +30,83 @@
     "link": "https://data.eastmoney.com/report/info/AP202612311833420443.html"
   },
   {
+    "date": "2026-12-31",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Auto Industry Deep Dive: 2027 Strategy - Musk's Physical AI Flywheel: Optimus + FSD",
+    "title_zh": "汽车行业深度报告——汽车2027年度策略：马斯克物理AI飞轮：+FSD",
+    "source": "太平洋",
+    "keywords": "Physical AI; Optimus; FSD; Tesla; humanoid robot; autonomous driving; flywheel effect; 2027 strategy",
+    "keywords_zh": "物理AI；；FSD；特斯拉；人形机器人；自动驾驶；飞轮效应；2027策略",
+    "takeaways": "Pacific Securities, based on its forward-looking analysis of Tesla's roadmap, finds that the synergy between Optimus humanoid robots and FSD autonomous driving forms a physical AI flywheel, driving data accumulation and cost reduction. It concludes that by 2027 this ecosystem will redefine automotive value chains, accelerating the shift from transportation to embodied intelligence platforms.",
+    "takeaways_zh": "太平洋证券基于对特斯拉技术路线的前瞻分析，发现人形机器人与FSD自动驾驶的协同效应构成物理AI飞轮，推动数据积累与成本下降，并据此判断到2027年该生态将重塑汽车价值链，加速从交通工具向具身智能平台的转型。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612311833526492.html"
+  },
+  {
+    "date": "2026-12-31",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "Shanghai Auto Market License Plate Registrations and Consumer Characteristics in November 2026",
+    "title_zh": "2026年11月上海汽车市场上牌情况及消费特点分析",
+    "source": "上海中经互联网络",
+    "keywords": "Shanghai auto market; license plate registrations; consumer characteristics; new energy vehicles; November 2026",
+    "keywords_zh": "上海汽车市场；上牌情况；消费特点；新能源汽车；2026年11月",
+    "takeaways": "Shanghai Zhongjing Internet, based on license plate registration data, finds that November 2026 Shanghai auto market registrations reflect distinctive local consumer preferences, emphasizing new energy vehicles and premium brands. The data concludes that Shanghai's market increasingly favors tech-equipped, eco-friendly models, while traditional fuel vehicles continue to decline in share.",
+    "takeaways_zh": "上海中经互联网络基于上牌数据发现，2026年11月上海汽车市场上牌情况呈现出鲜明的本地消费特点，新能源车型与高端品牌更受青睐。数据结论表明，上海市场日益偏好智能化与环保车型，传统燃油车份额持续走低。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612311833467907.html"
+  },
+  {
+    "date": "2026-12-31",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "2026 Used Car Market Insights",
+    "title_zh": "2026年二手车市场洞察",
+    "source": "汽车之家",
+    "keywords": "used car market; China; 2026; digitalization; consumer trends",
+    "keywords_zh": "二手车市场;中国;2026;数字化;消费趋势",
+    "takeaways": "Auto Home, based on its platform data, finds that China's used car market will sustain steady growth into 2026, driven by rising consumer acceptance and policy support. It concludes that digitalization and certification standards will become key competitive factors, with transaction volumes expected to expand moderately year-over-year.",
+    "takeaways_zh": "汽车之家基于其平台数据发现，中国二手车市场在2026年将保持稳步增长，主要受消费者接受度提升和政策支持推动。报告认为数字化和认证标准将成为核心竞争力，交易量预计同比温和扩大。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612311833467251.html"
+  },
+  {
+    "date": "2026-12-31",
+    "topics": [
+      "NEV+Battery",
+      "Vehicle Industry"
+    ],
+    "title": "Sodium-Ion Battery Industry Research Report: From Cathode Materials and Cell Manufacturing to Global Energy Storage Projects",
+    "title_zh": "钠离子电池行业研究报告：从正极材料、电芯制造到全球储能项目",
+    "source": "南京向山数字科技",
+    "keywords": "sodium-ion battery; cathode materials; cell manufacturing; energy storage; supply chain; cost advantage",
+    "keywords_zh": "钠离子电池;正极材料;电芯制造;储能;供应链;成本优势",
+    "takeaways": "Nanjing Xiangshan Digital Technology, based on industry research on cathode materials, cell manufacturing, and global storage projects, finds that sodium-ion batteries offer cost and resource advantages over lithium-ion alternatives, and concludes they are positioned for rapid adoption in large-scale energy storage, with growing supply chain maturity and projected gigawatt-scale deployment by 2030.",
+    "takeaways_zh": "南京向山数字科技基于对正极材料、电芯制造及全球储能项目的产业研究，发现钠离子电池在成本与资源禀赋上优于锂离子电池，并判断其有望在大型储能领域快速渗透；随着供应链日趋成熟，预计到2030年将实现吉瓦级规模化部署。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612311833466887.html"
+  },
+  {
+    "date": "2026-12-31",
+    "topics": [
+      "ICV+ADAS",
+      "Vehicle Industry"
+    ],
+    "title": "Automotive Industry: White Paper on Full-Domain Vehicle Safety in the Embodied Intelligence Era",
+    "title_zh": "汽车行业：具身智能时代的汽车全域安全白皮书",
+    "source": "中汽中心",
+    "keywords": "embodied intelligence; vehicle safety; full-domain safety; ADAS; AI safety; cyber security",
+    "keywords_zh": "具身智能;汽车安全;全域安全;高级驾驶辅助系统;人工智能安全;网络安全",
+    "takeaways": "China Automotive Technology and Research Center (CATARC), based on its industry-wide safety framework study, finds that embodied intelligence introduces new risks across perception, decision-making, and actuation domains. It concludes that automakers must adopt a full-domain safety architecture integrating functional, cyber, and AI safety to ensure reliable operation in complex real-world scenarios.",
+    "takeaways_zh": "中汽中心基于行业全域安全框架研究指出，具身智能技术为汽车感知、决策与执行环节带来新型安全风险，并得出结论：车企需构建融合功能安全、网络安全与人工智能安全的全域安全体系，以保障复杂现实场景下的可靠运行。",
+    "lang": "CN",
+    "link": "https://data.eastmoney.com/report/info/AP202612311833465984.html"
+  },
+  {
     "date": "2026-12-30",
     "topics": [
       "Vehicle Industry"
@@ -273,6 +350,22 @@
     "takeaways_zh": "中邮证券根据本周市场数据发现，工业级碳酸锂、电池级碳酸锂、兰炭、草酸和丁二烯价格涨幅居前。其结论认为，上游化工材料短期呈现上行态势，受供需调整及成本支撑影响，相关细分领域值得关注。",
     "lang": "CN",
     "link": "https://data.eastmoney.com/report/info/AP202612251833140810.html"
+  },
+  {
+    "date": "2026-12-25",
+    "topics": [
+      "Macro Economy",
+      "Vehicle Industry"
+    ],
+    "title": "China Automotive Technology and Research Center Co., Ltd. - CATARC",
+    "source": "中国汽车技术研究中心 (CATARC)",
+    "keywords": "automotive technology; research center; China; CATARC; industry analysis",
+    "takeaways": "CATARC, as China's leading automotive research authority, based on its comprehensive industry studies, finds that China's automotive technology innovation is accelerating and concludes that continued policy support and R&D investment are critical for global competitiveness.",
+    "lang": "CN",
+    "link": "https://www.catarc.ac.cn/?locale=en_US",
+    "takeaways_zh": "中国汽车技术研究中心作为中国权威的汽车研究机构，基于其全面行业研究，发现中国汽车技术创新正加速发展，并得出结论：持续的政策支持和研发投入对提升全球竞争力至关重要。",
+    "title_zh": "中国汽车技术研究中心有限公司 -",
+    "keywords_zh": "汽车技术;研究中心;中国;汽车技术研究中心;行业分析"
   },
   {
     "date": "2026-12-24",
@@ -1179,6 +1272,36 @@
     "title_zh": "锂电池2027年度策略：增长驱动多元化",
     "keywords_zh": "电池需求；全球电动汽车销量；储能；钠离子电池；固态电池",
     "takeaways_zh": "东吴证券基于全球电动汽车销量预测、电池需求建模及供应链分析，预计2027年全球电动汽车销量增长11%至2455万辆，对应动力电池需求增长14.5%至2041GWh，海外市场将是主要增长来源。全球储能电池需求预计增长32%至1456GWh。报告认为钠离子电池产业化正在加速，成本已达0.4元/Wh，固态电池2027年进入小批量量产和装车示范阶段。"
+  },
+  {
+    "date": "2026-12-12",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "10 Best Electricians in Howe, TX - Dec 2026 (Verified Reviews) | Angi",
+    "source": "Angi",
+    "keywords": "electricians; Howe TX; Angi; verified reviews; top 10; electrical services",
+    "takeaways": "Angi based on verified customer reviews finds that the top 10 electricians in Howe, TX maintain an average rating above 4.8 out of 5, with response times under 24 hours, and concludes that these providers offer reliable, licensed electrical services for residential and commercial needs.",
+    "lang": "EN",
+    "link": "https://www.angi.com/companylist/us/tx/howe/electrical.htm?msockid=323f1a07efe361cf23550246eebf6009",
+    "takeaways_zh": "安吉（）基于经过验证的客户评论发现，得克萨斯州豪市排名前10的电工平均评分超过4.8分（满分5分），响应时间在24小时内，并得出结论：这些服务商为住宅和商业需求提供可靠且持证的电工服务。",
+    "title_zh": "美国得州豪市十大最佳电工（2026年12月，经过验证的评论）| 安吉",
+    "keywords_zh": "电工;豪市;安吉;已验证评论;前十;电气服务"
+  },
+  {
+    "date": "2026-12-12",
+    "topics": [
+      "Vehicle Industry"
+    ],
+    "title": "10 Best Electricians in Howe, TX - Dec 2026 (Verified Reviews) | Angi",
+    "source": "Angi",
+    "keywords": "electricians; Howe TX; Angi; verified reviews; best rated; top 10",
+    "takeaways": "Angi, based on verified customer reviews from December 2026, identifies the top 10 electricians in Howe, TX, highlighting their service quality, reliability, and professionalism. It concludes that these vetted providers offer trustworthy electrical solutions for residential and commercial needs, with ratings and feedback serving as key selection criteria.",
+    "lang": "EN",
+    "link": "https://www.angi.com/companylist/us/tx/howe/electrical.htm?msockid=25adf0e985ce6ddb2d7be8a884226cb0",
+    "takeaways_zh": "安吉（）基于2026年12月的经过验证的客户评论，评选出得克萨斯州豪伊市排名前十的电工，突出其服务质量、可靠性和专业性。结论认为，这些经过审核的服务商可为住宅和商业需求提供值得信赖的电气解决方案，评分和用户反馈是选择的关键依据。",
+    "title_zh": "2026年12月得克萨斯州豪伊市十大最佳电工（验证评论）| 安吉",
+    "keywords_zh": "电工;豪伊市;安吉;验证评论;最佳评级;前十名"
   },
   {
     "date": "2026-12-11",
